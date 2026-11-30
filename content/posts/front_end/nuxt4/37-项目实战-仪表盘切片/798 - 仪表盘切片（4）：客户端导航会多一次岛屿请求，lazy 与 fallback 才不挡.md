@@ -1,8 +1,8 @@
 ---
 url: /posts/c24ab414eeafab5f696b479c4a8b3d4e/
 title: 798 - 仪表盘切片（4）：客户端导航会多一次岛屿请求，lazy 与 fallback 才不挡
-date: 2026-10-29T12:00:00+08:00
-updated: 2026-10-29T12:00:00+08:00
+date: 2028-12-06T09:00:00+08:00
+updated: 2028-12-06T09:00:00+08:00
 author: cmdragon
 
 summary:

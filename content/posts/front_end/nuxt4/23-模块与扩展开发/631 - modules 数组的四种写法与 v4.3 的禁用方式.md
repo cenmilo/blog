@@ -1,8 +1,8 @@
 ---
 url: /posts/206033e9d193f583f09d96751bd5523b/
 title: 631 - modules 数组的四种写法与 v4.3 的禁用方式
-date: 2027-05-10T10:00:00+08:00
-updated: 2027-05-10T10:00:00+08:00
+date: 2028-06-22T09:00:00+08:00
+updated: 2028-06-22T09:00:00+08:00
 author: cmdragon
 
 summary:

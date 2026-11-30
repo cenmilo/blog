@@ -1,8 +1,8 @@
 ---
 url: /posts/cd5c237284a421b8b5def19545cffb37/
 title: 345 - 配置从哪来：nuxt.config、.nuxtrc 与环境变量的优先级
-date: 2027-02-04T09:00:00+08:00
-updated: 2027-02-04T09:00:00+08:00
+date: 2027-09-10T09:00:00+08:00
+updated: 2027-09-10T09:00:00+08:00
 author: cmdragon
 
 summary:

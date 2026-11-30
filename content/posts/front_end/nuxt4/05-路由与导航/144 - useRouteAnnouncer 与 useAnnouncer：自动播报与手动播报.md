@@ -1,8 +1,8 @@
 ---
 url: /posts/c745af455cdf1286b147024440524734/
 title: 144 - useRouteAnnouncer 与 useAnnouncer：自动播报与手动播报
-date: 2026-11-29T09:00:00+08:00
-updated: 2026-11-29T09:00:00+08:00
+date: 2027-02-21T09:00:00+08:00
+updated: 2027-02-21T09:00:00+08:00
 author: cmdragon
 
 summary:

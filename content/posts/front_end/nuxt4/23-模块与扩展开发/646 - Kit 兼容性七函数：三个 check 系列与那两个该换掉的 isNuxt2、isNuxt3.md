@@ -1,8 +1,8 @@
 ---
 url: /posts/d2745a9467b6a25dbb3a91c74832441f/
 title: 646 - Kit 兼容性七函数：三个 check 系列与那两个该换掉的 isNuxt2、isNuxt3
-date: 2027-05-15T10:00:00+08:00
-updated: 2027-05-15T10:00:00+08:00
+date: 2028-07-07T09:00:00+08:00
+updated: 2028-07-07T09:00:00+08:00
 author: cmdragon
 
 summary:

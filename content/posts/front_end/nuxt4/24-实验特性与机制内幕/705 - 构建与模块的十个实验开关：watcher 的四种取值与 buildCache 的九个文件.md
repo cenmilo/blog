@@ -1,8 +1,8 @@
 ---
 url: /posts/8e3139986ad354ef8a64c50eb41c5ac6/
 title: 705 - 构建与模块的十个实验开关：watcher 的四种取值与 buildCache 的九个文件
-date: 2027-06-04T09:00:00+08:00
-updated: 2027-06-04T09:00:00+08:00
+date: 2028-09-04T09:00:00+08:00
+updated: 2028-09-04T09:00:00+08:00
 author: cmdragon
 
 summary:

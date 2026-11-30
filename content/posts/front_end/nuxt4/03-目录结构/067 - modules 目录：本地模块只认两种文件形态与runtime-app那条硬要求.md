@@ -1,9 +1,11 @@
 ---
 url: /posts/8831d4d6ce53a25cb230285136cb8c90/
 title: 067 - modules 目录：本地模块只认两种文件形态，以及 runtime/app 那条硬要求
-date: 2026-11-03T10:00:00+08:00
-updated: 2026-11-03T10:00:00+08:00
+date: 2026-12-06T09:00:00+08:00
+updated: 2026-12-06T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary:
   摘要：modules/ 目录用来在你的应用里自动注册本地模块，官方说它"是放置你在构建应用过程中开发的任何本地模块的好地方"，而自动注册只认两种文件形态：modules/*/index.ts 与 modules/*.ts，其它形态不会被自动注册，你也无需把这些本地模块另外加进 nuxt.config.ts。官方给的那段注释纠正了一个常见误会：nuxt/kit 是一个"辅助子路径导入"，在你定义本地模块时可以直接用，这意味着你不需要把 @nuxt/kit 加进项目的依赖。这一节最容易被忽略、也最该遵守的是那条 note：所有本来该放在你 app/ 目录里的组件、页面、组合式函数以及其它文件，都必须放在 modules/your-module/runtime/app/ 下面，因为这样才能保证它们被正确类型检查。执行顺序官方给的是两步——先加载在 nuxt.config.ts 里定义的模块，然后执行 modules/ 目录里找到的模块且它们按字母序加载；要改本地模块的顺序，就在每个目录名前面加一个数字（1.first-module/index.ts 与 2.second-module.ts）。
@@ -24,6 +26,8 @@ tags:
 
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
+
+<img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="067 封面：本地模块" alt="笔记本电脑上的架构草图" style="max-width:100%;border-radius:8px;"/>
 
 045 讲的是装别人的模块。这一篇讲在你自己项目里写模块，`modules/` 目录。它只有三条规则，但其中一条不遵守就会类型报错。
 
@@ -70,7 +74,7 @@ export default defineEventHandler(() => {
 })
 ```
 
-官方说，启动 Nuxt 时，`hello` 模块会被注册，而 `/api/hello` 路由将可用。
+启动 Nuxt 时，`hello` 模块会被注册，而 `/api/hello` 路由将可用。
 
 这段里有四处值得学。
 
@@ -99,7 +103,7 @@ modules/hello/
 
 `runtime/app/components` 这个路径不是随便起的，它就是上面那段示例代码里 `addComponentsDir` 的 `path`。
 
-执行顺序，`nuxt.config` 里的先跑，目录里的按字母序。官方原话，模块按以下顺序执行，首先，加载在 `nuxt.config.ts` 里定义的模块，然后，执行在 `modules/` 目录里找到的模块，且它们按字母序加载。
+执行顺序：模块按以下顺序执行——首先，加载在 `nuxt.config.ts` 里定义的模块；然后，执行在 `modules/` 目录里找到的模块，且它们按字母序加载。
 
 这一条对调试很关键，本地模块永远跑在你显式声明的那些模块之后。如果你的本地模块依赖某个第三方模块先完成初始化，它在 `nuxt.config` 的 `modules` 数组里时顺序是安全的，如果你把它放进 `modules/` 目录，它就退到后面去了。
 

@@ -1,8 +1,8 @@
 ---
 url: /posts/ee956f303471aa0bbfa2ccb898213343/
 title: 148 - defineNuxtLink：用八个选项造一个自带默认值的链接组件
-date: 2026-11-30T10:00:00+08:00
-updated: 2026-11-30T10:00:00+08:00
+date: 2027-02-25T09:00:00+08:00
+updated: 2027-02-25T09:00:00+08:00
 author: cmdragon
 
 summary: >-

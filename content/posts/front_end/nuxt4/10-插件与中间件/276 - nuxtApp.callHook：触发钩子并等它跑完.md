@@ -1,8 +1,8 @@
 ---
 url: /posts/c5e954ad45ca6846bcef0d93800e6977/
 title: 276 - nuxtApp.callHook：触发钩子并等它跑完
-date: 2027-01-12T09:00:00+08:00
-updated: 2027-01-12T09:00:00+08:00
+date: 2027-07-03T09:00:00+08:00
+updated: 2027-07-03T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/b07bf0eb8514490f5d017a1bf575def4/
 title: 496 - test 配置节：它只是一个布尔值
-date: 2027-03-26T10:00:00+08:00
-updated: 2027-03-26T10:00:00+08:00
+date: 2028-02-08T09:00:00+08:00
+updated: 2028-02-08T09:00:00+08:00
 author: cmdragon
 
 summary:

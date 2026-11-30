@@ -1,8 +1,8 @@
 ---
 url: /posts/efbfef1156457e630e26511007e7a766/
 title: 659 - Kit 日志两函数：useLogger 的 tag 与 level、useTerminal 的五项能力
-date: 2027-05-19T11:00:00+08:00
-updated: 2027-05-19T11:00:00+08:00
+date: 2028-07-20T09:00:00+08:00
+updated: 2028-07-20T09:00:00+08:00
 author: cmdragon
 
 summary: >-

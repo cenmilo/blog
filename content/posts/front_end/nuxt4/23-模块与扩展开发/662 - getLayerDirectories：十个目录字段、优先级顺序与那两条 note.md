@@ -1,8 +1,8 @@
 ---
 url: /posts/501ae02abf4a68d635a5f8e3896f6cd6/
 title: 662 - getLayerDirectories：十个目录字段、优先级顺序与那两条 note
-date: 2027-05-20T11:00:00+08:00
-updated: 2027-05-20T11:00:00+08:00
+date: 2028-07-23T09:00:00+08:00
+updated: 2028-07-23T09:00:00+08:00
 author: cmdragon
 
 summary:

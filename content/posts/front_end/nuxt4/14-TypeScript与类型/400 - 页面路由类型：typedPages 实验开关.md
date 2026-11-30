@@ -1,8 +1,8 @@
 ---
 url: /posts/20e075373da46aad5b8a5bd27acd6799/
 title: 400 - 页面路由类型：typedPages 实验开关
-date: 2027-02-22T10:00:00+08:00
-updated: 2027-02-22T10:00:00+08:00
+date: 2027-11-04T09:00:00+08:00
+updated: 2027-11-04T09:00:00+08:00
 author: cmdragon
 
 summary:

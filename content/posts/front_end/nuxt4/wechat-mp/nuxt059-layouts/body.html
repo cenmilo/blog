@@ -1,0 +1,78 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="桌面上的网页设计草图" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">026 那篇我讲了要不要用布局这个判断。这一篇讲剩下的三件工程事，布局名是怎么从文件路径算出来的、props 怎么传进去、以及怎么在配置里集中管理而不是逐页写。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">布局是异步导入的</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">先看性能那条 tip，很多人读布局文档会直接跳过：<strong>布局是异步导入的，用到时才加载</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这条把 012 讲过的分包落到了布局上：布局不打进主块让每个页面都背上它，而是用到才取。所以很重的公共 UI 放布局，代价比放 app.vue 小——054 那条 note 说 app.vue 里的 JS 与 CSS 会全局进每个页面，布局这层是按需的。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">布局名怎么生成</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方先给了条规范化：布局名会转成 kebab-case，someLayout 变成 some-layout。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">嵌套路径有专门规则：<strong>名字由路径目录与文件名共同决定，重复的段会被去掉</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">三种落法放一起看：~/layouts/desktop/default.vue 得到 desktop-default，~/layouts/desktop-base/base.vue 得到 desktop-base，~/layouts/desktop/index.vue 得到 desktop。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">第一种是目录名加文件名，default 不消失，它在子目录里就是具体那个布局。第二种最有意思，desktop-base/base.vue 的文件名 base 和目录后缀 base 重复，重复段被去掉，正好是官方那句 duplicate segments being removed 的落点。第三种 index.vue 被吃掉，只剩目录名 desktop。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方配套给了条建议：<strong>让文件名和它生成的名字一致</strong>。~/layouts/desktop/DesktopDefault.vue 得到 desktop-default，~/layouts/desktop-base/DesktopBase.vue 得到 desktop-base，~/layouts/desktop/Desktop.vue 得到 desktop。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">两张表并排看，差别就一个：文件名要不要长得像结果名。官方推荐后者——DesktopDefault.vue 生成 desktop-default，一眼能预期；default.vue 就看运气了，在不在子目录决定它变成 desktop-default 还是 desktop。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">三种指定方式</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">用布局有三种入口：页面里用 definePageMeta 设 layout 属性、&lt;NuxtLayout&gt; 的 name prop、路由规则里的 <strong>appLayout</strong> 属性。没指定的话，默认用 app/layouts/default.vue。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">前两种 026 讲过。这里补第三种：</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;routeRules: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;// 给特定路由设布局<br/>&nbsp;&nbsp;&nbsp;&nbsp;'/admin': { appLayout: 'admin' },<br/>&nbsp;&nbsp;&nbsp;&nbsp;// 给一批路由设布局<br/>&nbsp;&nbsp;&nbsp;&nbsp;'/dashboard/**': { appLayout: 'dashboard' },<br/>&nbsp;&nbsp;&nbsp;&nbsp;// 关掉某个路由的布局<br/>&nbsp;&nbsp;&nbsp;&nbsp;'/landing': { appLayout: false },<br/>&nbsp;&nbsp;},<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方给的适用理由很具体：想在配置里集中管理、不逐页写；或者要把布局套到<strong>没有对应页面组件的路由</strong>上——比如一个 catch-all 匹配一大片路径。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">后半句是 appLayout 独有的能力：/dashboard/** 这种通配、catch-all 匹配到的众多路径，逐页的 definePageMeta 覆盖不到——catch-all 就一个文件，却匹配很多路径。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">另外注意示例里 appLayout: false 这一行，它能关掉布局，与下一节的 layout: false 是同一语义的两种入口。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">运行时切换与页面内布局</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">运行时切换用 <strong>setPageLayout</strong>。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;script setup lang="ts"&gt;<br/>function enableCustomLayout () {<br/>&nbsp;&nbsp;setPageLayout('custom')<br/>}<br/><br/>definePageMeta({<br/>&nbsp;&nbsp;layout: false,<br/>})<br/>&lt;/script&gt;<br/><br/>&lt;template&gt;<br/>&nbsp;&nbsp;&lt;div&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;button @click="enableCustomLayout"&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Update layout<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/button&gt;<br/>&nbsp;&nbsp;&lt;/div&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">注意这两行的搭配，definePageMeta({ layout: false }) 加事件里 setPageLayout('custom')。先声明这个页面默认不套布局，再在运行时决定套哪个。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">页面也可以自己套布局：设 layout: false，然后在页面内部用 &lt;NuxtLayout&gt; 组件，完全控制。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">&lt;!-- app/pages/index.vue --&gt;<br/>&lt;template&gt;<br/>&nbsp;&nbsp;&lt;div&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;NuxtLayout name="custom"&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;template #header&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Some header template content.<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/template&gt;<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The rest of the page<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/NuxtLayout&gt;<br/>&nbsp;&nbsp;&lt;/div&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;!-- app/layouts/custom.vue --&gt;<br/>&lt;template&gt;<br/>&nbsp;&nbsp;&lt;div&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;header&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;slot name="header"&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Default header content<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/slot&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/header&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;main&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;slot /&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/main&gt;<br/>&nbsp;&nbsp;&lt;/div&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">有条 important 要求别漏：<strong>页面里用 &lt;NuxtLayout&gt; 时，它不能是根元素</strong>，除非禁用布局与页面过渡。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这和 026 那条布局必须有单一根元素、且根不能是 &lt;slot /&gt; 是两条不同层面的规则，一条管布局文件本身，一条管布局组件在页面里的位置。上面这对示例正好同时满足两条，custom.vue 的根是 &lt;div&gt;，而 index.vue 里的 &lt;NuxtLayout&gt; 被包在 &lt;div&gt; 里。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">05</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">给布局传 props（v4.4）</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">第一种写法是 definePageMeta 里把 layout 写成对象。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">// app/pages/dashboard.vue<br/>definePageMeta({<br/>&nbsp;&nbsp;layout: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;name: 'panel',<br/>&nbsp;&nbsp;&nbsp;&nbsp;props: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sidebar: true,<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;title: 'Dashboard',<br/>&nbsp;&nbsp;&nbsp;&nbsp;},<br/>&nbsp;&nbsp;},<br/>})</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">// app/layouts/panel.vue<br/>&lt;script setup lang="ts"&gt;<br/>const props = defineProps&lt;{<br/>&nbsp;&nbsp;sidebar?: boolean<br/>&nbsp;&nbsp;title?: string<br/>}&gt;()<br/>&lt;/script&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方 tip：<strong>props 会按布局自己的 defineProps 完整定型</strong>，编辑器里直接有自动补全和类型检查。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这一条把类型闭环做上了，布局文件里 defineProps 写什么类型，页面里那个 props 对象就只能填什么，填错键名会在编辑器里被标出来。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">第二种在运行时：setPageLayout 动态切换布局时直接带 props。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">setPageLayout('panel', { sidebar: true, title: 'Dashboard' })</p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（059 节）的阅读笔记，布局命名与 props 机制以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

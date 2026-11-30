@@ -1,8 +1,8 @@
 ---
 url: /posts/4e4de8a0e4d40dce7467d43589d2c5ec/
 title: 351 - compatibilityDate：每个项目都该显式写的原因
-date: 2027-02-06T09:00:00+08:00
-updated: 2027-02-06T09:00:00+08:00
+date: 2027-09-16T09:00:00+08:00
+updated: 2027-09-16T09:00:00+08:00
 author: cmdragon
 
 summary: >-

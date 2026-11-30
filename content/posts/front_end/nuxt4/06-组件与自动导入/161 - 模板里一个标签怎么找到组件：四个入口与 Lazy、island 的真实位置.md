@@ -1,8 +1,8 @@
 ---
 url: /posts/2afaa85590039e96acb856b460514de3/
 title: 161 - 模板里一个标签怎么找到组件：四个入口与 Lazy、island 的真实位置
-date: 2026-12-04T11:00:00+08:00
-updated: 2026-12-04T11:00:00+08:00
+date: 2027-03-10T09:00:00+08:00
+updated: 2027-03-10T09:00:00+08:00
 author: cmdragon
 
 summary: >-

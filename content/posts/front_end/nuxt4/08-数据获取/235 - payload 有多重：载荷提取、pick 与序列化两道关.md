@@ -1,8 +1,8 @@
 ---
 url: /posts/e705a320aa7292998016bdef50d2ec39/
 title: 235 - payload 有多重：载荷提取、pick 与序列化两道关
-date: 2026-12-29T10:00:00+08:00
-updated: 2026-12-29T10:00:00+08:00
+date: 2027-05-23T09:00:00+08:00
+updated: 2027-05-23T09:00:00+08:00
 author: cmdragon
 
 summary: >-

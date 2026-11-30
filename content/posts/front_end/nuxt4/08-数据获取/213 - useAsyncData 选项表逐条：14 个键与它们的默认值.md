@@ -1,8 +1,8 @@
 ---
 url: /posts/b2d0248b9168ba8747cd8cf2c329bb5f/
 title: 213 - useAsyncData 选项表逐条：14 个键与它们的默认值
-date: 2026-12-22T09:00:00+08:00
-updated: 2026-12-22T09:00:00+08:00
+date: 2027-05-01T09:00:00+08:00
+updated: 2027-05-01T09:00:00+08:00
 author: cmdragon
 
 summary: >-

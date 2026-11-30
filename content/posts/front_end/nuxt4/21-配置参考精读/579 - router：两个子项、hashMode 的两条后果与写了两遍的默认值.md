@@ -1,8 +1,8 @@
 ---
 url: /posts/46bafd6c48f20d476b887280b9fb7a0f/
 title: 579 - router：两个子项、hashMode 的两条后果与写了两遍的默认值
-date: 2027-04-23T09:00:00+08:00
-updated: 2027-04-23T09:00:00+08:00
+date: 2028-05-01T09:00:00+08:00
+updated: 2028-05-01T09:00:00+08:00
 author: cmdragon
 
 summary:

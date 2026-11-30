@@ -1,8 +1,8 @@
 ---
 url: /posts/0809bca5f6da430369884c9bb4014cec/
 title: 830 - 订阅状态机与幂等入账（1）：先把两张表放进迁移链，主键用 Stripe 给的 id
-date: 2026-11-04T09:00:00+08:00
-updated: 2026-11-04T09:00:00+08:00
+date: 2029-01-07T09:00:00+08:00
+updated: 2029-01-07T09:00:00+08:00
 author: cmdragon
 
 summary:

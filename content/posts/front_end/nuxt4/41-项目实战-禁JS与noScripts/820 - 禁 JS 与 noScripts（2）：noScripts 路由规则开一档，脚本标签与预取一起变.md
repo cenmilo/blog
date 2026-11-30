@@ -1,8 +1,8 @@
 ---
 url: /posts/9ba4ad19738415676069389f3c8328ee/
 title: 820 - 禁 JS 与 noScripts（2）：noScripts 路由规则开一档，脚本标签与预取一起变
-date: 2026-11-02T10:00:00+08:00
-updated: 2026-11-02T10:00:00+08:00
+date: 2028-12-28T09:00:00+08:00
+updated: 2028-12-28T09:00:00+08:00
 author: cmdragon
 
 summary:

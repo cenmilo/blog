@@ -1,8 +1,8 @@
 ---
 url: /posts/026fe017d7c50a5bf4c6691e2dc0d7de/
 title: 267 - stripNeverHydratedData：不水合的组件别把数据塞进 payload
-date: 2027-01-09T09:00:00+08:00
-updated: 2027-01-09T09:00:00+08:00
+date: 2027-06-24T09:00:00+08:00
+updated: 2027-06-24T09:00:00+08:00
 author: cmdragon
 
 summary:

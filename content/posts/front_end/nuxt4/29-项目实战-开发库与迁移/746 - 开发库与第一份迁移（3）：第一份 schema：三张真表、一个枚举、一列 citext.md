@@ -1,8 +1,8 @@
 ---
 url: /posts/a198dbf106c4854fbc6e0062a5dbe0da/
 title: 746 - 开发库与第一份迁移（3）：第一份 schema：三张真表、一个枚举、一列 citext
-date: 2026-10-21T11:00:00+08:00
-updated: 2026-10-21T11:00:00+08:00
+date: 2028-10-15T09:00:00+08:00
+updated: 2028-10-15T09:00:00+08:00
 author: cmdragon
 
 summary:

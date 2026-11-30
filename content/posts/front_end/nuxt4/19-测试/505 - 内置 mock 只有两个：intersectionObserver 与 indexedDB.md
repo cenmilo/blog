@@ -1,8 +1,8 @@
 ---
 url: /posts/d28b274ae90f03d9be3616f0c71fd7f0/
 title: 505 - 内置 mock 只有两个：intersectionObserver 与 indexedDB
-date: 2027-03-29T10:00:00+08:00
-updated: 2027-03-29T10:00:00+08:00
+date: 2028-02-17T09:00:00+08:00
+updated: 2028-02-17T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/8ad4fdb5ba9f608aa919453ce5142bb6/
 title: 189 - useHeadSafe：六组白名单、被剥掉的 innerHTML 与 http-equiv
-date: 2026-12-14T09:00:00+08:00
-updated: 2026-12-14T09:00:00+08:00
+date: 2027-04-07T09:00:00+08:00
+updated: 2027-04-07T09:00:00+08:00
 author: cmdragon
 
 summary: >-

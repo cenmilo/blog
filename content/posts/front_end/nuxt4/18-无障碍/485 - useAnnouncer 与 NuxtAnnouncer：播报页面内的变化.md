@@ -1,8 +1,8 @@
 ---
 url: /posts/1c1077035663d9afd41b0b19ad2620ca/
 title: 485 - useAnnouncer 与 NuxtAnnouncer：播报页面内的变化
-date: 2027-03-22T11:00:00+08:00
-updated: 2027-03-22T11:00:00+08:00
+date: 2028-01-28T09:00:00+08:00
+updated: 2028-01-28T09:00:00+08:00
 author: cmdragon
 
 summary:

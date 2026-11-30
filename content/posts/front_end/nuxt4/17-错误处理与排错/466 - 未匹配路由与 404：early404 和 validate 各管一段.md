@@ -1,8 +1,8 @@
 ---
 url: /posts/cd37f255017a90e206a01867e9a65c6a/
 title: 466 - 未匹配路由与 404：early404 和 validate 各管一段
-date: 2027-03-16T10:00:00+08:00
-updated: 2027-03-16T10:00:00+08:00
+date: 2028-01-09T09:00:00+08:00
+updated: 2028-01-09T09:00:00+08:00
 author: cmdragon
 
 summary:

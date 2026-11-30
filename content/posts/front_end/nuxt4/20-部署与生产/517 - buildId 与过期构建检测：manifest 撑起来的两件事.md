@@ -1,8 +1,8 @@
 ---
 url: /posts/563b713fbb9db646eb0652229a56ebd5/
 title: 517 - buildId 与过期构建检测：manifest 撑起来的两件事
-date: 2027-04-02T10:00:00+08:00
-updated: 2027-04-02T10:00:00+08:00
+date: 2028-02-29T09:00:00+08:00
+updated: 2028-02-29T09:00:00+08:00
 author: cmdragon
 
 summary:

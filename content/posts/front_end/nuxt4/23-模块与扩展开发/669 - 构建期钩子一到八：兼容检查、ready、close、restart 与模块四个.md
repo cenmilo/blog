@@ -1,8 +1,8 @@
 ---
 url: /posts/986288266d26f0d6a3d01f10a08d88e6/
 title: 669 - 构建期钩子一到八：兼容检查、ready、close、restart 与模块四个
-date: 2027-05-23T09:00:00+08:00
-updated: 2027-05-23T09:00:00+08:00
+date: 2028-07-30T09:00:00+08:00
+updated: 2028-07-30T09:00:00+08:00
 author: cmdragon
 
 summary:

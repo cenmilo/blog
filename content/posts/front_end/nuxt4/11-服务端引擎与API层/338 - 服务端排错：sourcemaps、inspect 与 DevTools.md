@@ -1,8 +1,8 @@
 ---
 url: /posts/87ba115df65308e6ada38d24d45b6494/
 title: 338 - 服务端排错：sourcemaps、inspect 与 DevTools
-date: 2027-02-01T11:00:00+08:00
-updated: 2027-02-01T11:00:00+08:00
+date: 2027-09-03T09:00:00+08:00
+updated: 2027-09-03T09:00:00+08:00
 author: cmdragon
 
 summary: >-

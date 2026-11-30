@@ -1,8 +1,8 @@
 ---
 url: /posts/77546685d844efcf6e22d51233c316d1/
 title: 564 - 写进 nitro 节的东西，记载全在别的页
-date: 2027-04-18T09:00:00+08:00
-updated: 2027-04-18T09:00:00+08:00
+date: 2028-04-16T09:00:00+08:00
+updated: 2028-04-16T09:00:00+08:00
 author: cmdragon
 
 summary:

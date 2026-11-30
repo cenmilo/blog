@@ -1,8 +1,8 @@
 ---
 url: /posts/d0ed79b125d92e7a7702e1efe27de08f/
 title: 632 - 模块 starter：四条创建命令与 dev、test、prepack、release 四个脚本
-date: 2027-05-10T11:00:00+08:00
-updated: 2027-05-10T11:00:00+08:00
+date: 2028-06-23T09:00:00+08:00
+updated: 2028-06-23T09:00:00+08:00
 author: cmdragon
 
 summary:

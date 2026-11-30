@@ -1,8 +1,8 @@
 ---
 url: /posts/1f311fcf423529bbc5396a872c9caf3c/
 title: 692 - 实战模块（四）：E2E 五步、npm pack 手测与 release 的六步
-date: 2027-05-30T11:00:00+08:00
-updated: 2027-05-30T11:00:00+08:00
+date: 2028-08-22T09:00:00+08:00
+updated: 2028-08-22T09:00:00+08:00
 author: cmdragon
 
 summary:

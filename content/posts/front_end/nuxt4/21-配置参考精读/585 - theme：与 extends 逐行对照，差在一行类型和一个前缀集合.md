@@ -1,8 +1,8 @@
 ---
 url: /posts/39c89fd4f9627715a338db0b8810c778/
 title: 585 - theme：与 extends 逐行对照，差在一行类型和一个前缀集合
-date: 2027-04-25T09:00:00+08:00
-updated: 2027-04-25T09:00:00+08:00
+date: 2028-05-07T09:00:00+08:00
+updated: 2028-05-07T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/711805160f086fd4798f30cc3d3e5c37/
 title: 237 - 缓存命中时取数还跑吗：swr、isr 与 payload 文件
-date: 2026-12-30T09:00:00+08:00
-updated: 2026-12-30T09:00:00+08:00
+date: 2027-05-25T09:00:00+08:00
+updated: 2027-05-25T09:00:00+08:00
 author: cmdragon
 
 summary: >-

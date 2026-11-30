@@ -1,8 +1,8 @@
 ---
 url: /posts/9c1a49ff804a4169b3a451a6c435fd94/
 title: 354 - telemetry：数据上报开关与怎么看它上报什么
-date: 2027-02-07T09:00:00+08:00
-updated: 2027-02-07T09:00:00+08:00
+date: 2027-09-19T09:00:00+08:00
+updated: 2027-09-19T09:00:00+08:00
 author: cmdragon
 
 summary:

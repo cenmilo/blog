@@ -1,8 +1,8 @@
 ---
 url: /posts/9ab5a7fec357dd2c10c7c1215d11515d/
 title: 712 - DevTools 深入：命令与 devtools 配置的各节
-date: 2027-06-06T10:00:00+08:00
-updated: 2027-06-06T10:00:00+08:00
+date: 2028-09-11T09:00:00+08:00
+updated: 2028-09-11T09:00:00+08:00
 author: cmdragon
 
 summary:

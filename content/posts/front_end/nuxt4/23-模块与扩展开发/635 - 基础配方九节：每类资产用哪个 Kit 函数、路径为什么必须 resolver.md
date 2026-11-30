@@ -1,8 +1,8 @@
 ---
 url: /posts/c17157c69265d79bf4ca2e37418c4fec/
 title: 635 - 基础配方九节：每类资产用哪个 Kit 函数、路径为什么必须 resolver
-date: 2027-05-11T11:00:00+08:00
-updated: 2027-05-11T11:00:00+08:00
+date: 2028-06-26T09:00:00+08:00
+updated: 2028-06-26T09:00:00+08:00
 author: cmdragon
 
 summary:

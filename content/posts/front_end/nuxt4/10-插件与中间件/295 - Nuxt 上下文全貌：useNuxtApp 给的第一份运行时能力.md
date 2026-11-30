@@ -1,8 +1,8 @@
 ---
 url: /posts/3bbe37248497026591efdcba8a006653/
 title: 295 - Nuxt 上下文全貌：useNuxtApp 给的第一份运行时能力
-date: 2027-01-18T10:00:00+08:00
-updated: 2027-01-18T10:00:00+08:00
+date: 2027-07-22T09:00:00+08:00
+updated: 2027-07-22T09:00:00+08:00
 author: cmdragon
 
 summary:

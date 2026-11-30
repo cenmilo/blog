@@ -1,8 +1,8 @@
 ---
 url: /posts/bad0b73402e6b30f993537fb1fbe08db/
 title: 684 - 模块的配置校验与错误提示：schema 那一行、defaults 的两种写法与三种提示位置
-date: 2027-05-28T09:00:00+08:00
-updated: 2027-05-28T09:00:00+08:00
+date: 2028-08-14T09:00:00+08:00
+updated: 2028-08-14T09:00:00+08:00
 author: cmdragon
 
 summary:

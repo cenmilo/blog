@@ -1,8 +1,8 @@
 ---
 url: /posts/f66b9c31fdb5ba094c5b2c637fc732de/
 title: 647 - Kit 自动导入三函数：addImports 的八字段、Dir 与 Sources
-date: 2027-05-15T11:00:00+08:00
-updated: 2027-05-15T11:00:00+08:00
+date: 2028-07-08T09:00:00+08:00
+updated: 2028-07-08T09:00:00+08:00
 author: cmdragon
 
 summary:

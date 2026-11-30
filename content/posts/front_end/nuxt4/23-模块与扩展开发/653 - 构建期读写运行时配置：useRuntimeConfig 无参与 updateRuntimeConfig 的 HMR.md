@@ -1,8 +1,8 @@
 ---
 url: /posts/5b5324c0014c4f9c210a516f6740dfc4/
 title: 653 - 构建期读写运行时配置：useRuntimeConfig 无参与 updateRuntimeConfig 的 HMR
-date: 2027-05-17T11:00:00+08:00
-updated: 2027-05-17T11:00:00+08:00
+date: 2028-07-14T09:00:00+08:00
+updated: 2028-07-14T09:00:00+08:00
 author: cmdragon
 
 summary:

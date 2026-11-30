@@ -1,8 +1,8 @@
 ---
 url: /posts/3446ec6137bbb012fe6e8e0cb8d8358c/
 title: 527 - 同一份构建服务多个公开路径：baseURL 与保留浏览器地址的插件
-date: 2027-04-05T11:00:00+08:00
-updated: 2027-04-05T11:00:00+08:00
+date: 2028-03-10T09:00:00+08:00
+updated: 2028-03-10T09:00:00+08:00
 author: cmdragon
 
 summary:

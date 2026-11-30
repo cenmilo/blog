@@ -1,8 +1,8 @@
 ---
 url: /posts/11b946b51306fb86fc9fb005f9e870a9/
 title: 279 - payload：nuxtApp 读写服务端到客户端的数据
-date: 2027-01-13T09:00:00+08:00
-updated: 2027-01-13T09:00:00+08:00
+date: 2027-07-06T09:00:00+08:00
+updated: 2027-07-06T09:00:00+08:00
 author: cmdragon
 
 summary:

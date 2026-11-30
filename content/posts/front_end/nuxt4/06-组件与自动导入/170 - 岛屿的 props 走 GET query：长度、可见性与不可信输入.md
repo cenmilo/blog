@@ -1,8 +1,8 @@
 ---
 url: /posts/9d6118f911540048c31d574dcd06fde2/
 title: 170 - 岛屿的 props 走 GET query：长度、可见性与不可信输入
-date: 2026-12-07T11:00:00+08:00
-updated: 2026-12-07T11:00:00+08:00
+date: 2027-03-19T09:00:00+08:00
+updated: 2027-03-19T09:00:00+08:00
 author: cmdragon
 
 summary: >-

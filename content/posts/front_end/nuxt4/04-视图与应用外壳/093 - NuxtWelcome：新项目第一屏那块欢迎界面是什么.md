@@ -1,8 +1,8 @@
 ---
 url: /posts/d38d11e20bbe621d390acb7698da2e97/
 title: 093 - NuxtWelcome：新项目第一屏那块欢迎界面是什么
-date: 2026-11-12T09:00:00+08:00
-updated: 2026-11-12T09:00:00+08:00
+date: 2027-01-01T09:00:00+08:00
+updated: 2027-01-01T09:00:00+08:00
 author: cmdragon
 
 summary:

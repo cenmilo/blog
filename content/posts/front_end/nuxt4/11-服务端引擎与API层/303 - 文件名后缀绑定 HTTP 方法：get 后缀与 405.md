@@ -1,8 +1,8 @@
 ---
 url: /posts/7e27407329fe4430712c5cff66ef0f3a/
 title: 303 - 文件名后缀绑定 HTTP 方法：get 后缀与 405
-date: 2027-01-21T09:00:00+08:00
-updated: 2027-01-21T09:00:00+08:00
+date: 2027-07-30T09:00:00+08:00
+updated: 2027-07-30T09:00:00+08:00
 author: cmdragon
 
 summary:

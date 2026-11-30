@@ -1,8 +1,8 @@
 ---
 url: /posts/03f3dec15e8a4e96d3ef618fa59c1bee/
 title: 177 - 一个路由渲染到多个位置：命名视图、自定义 props 与那个 ref
-date: 2026-12-10T09:00:00+08:00
-updated: 2026-12-10T09:00:00+08:00
+date: 2027-03-26T09:00:00+08:00
+updated: 2027-03-26T09:00:00+08:00
 author: cmdragon
 
 summary: >-

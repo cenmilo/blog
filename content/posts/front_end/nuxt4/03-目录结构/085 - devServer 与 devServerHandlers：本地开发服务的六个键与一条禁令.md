@@ -1,9 +1,11 @@
 ---
 url: /posts/9f59d01264135f3f93ca86cf9a85d245/
 title: 085 - devServer 与 devServerHandlers：本地开发服务的六个键与一条禁令
-date: 2026-11-09T10:00:00+08:00
-updated: 2026-11-09T10:00:00+08:00
+date: 2026-12-24T09:00:00+08:00
+updated: 2026-12-24T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary: >-
   摘要：devServer 这一节管的是本地开发服务器本身，官方给了六个子项：port 是开发服务器监听端口，类型 number、默认 3000；host 是监听主机（这一节没给默认值，而 dev 命令页给的默认链是 NUXT_HOST 或 NITRO_HOST 或 HOST 或 nuxtOptions.devServer?.host）；https 是否为启用 HTTPS，类型 boolean、默认 false，示例是 devServer.https: { key: './server.key', cert: './server.crt' }；loadingTemplate 是用于显示加载屏的模板，类型为 function；cors.origin 类型 array，官方给出的默认值就是 [{}]；url 是"监听的开发服务器 URL"，而官方对它写了一句明确的禁令——不应该直接设置它，因为它总是会被开发服务器用完整 URL 覆盖（供模块与内部使用），默认值是 "http://localhost:3000"。另一个独立配置项是 devServerHandlers，官方定义为 Nitro 的"仅开发期"服务端处理器，类型 array，并指向 Nitro 的服务端路由文档；与它同族的是 serverHandlers，其说明里列了 handler/route/method/middleware/lazy 五个选项且 route 遵循 rou3 的约定，并注记 server/api、server/middleware 与 server/routes 下的文件本就由 Nuxt 自动注册。
@@ -24,6 +26,8 @@ tags:
 
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
+
+<img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="085 封面：devServer" alt="协作讨论的开发场景" style="max-width:100%;border-radius:8px;"/>
 
 034 讲的是命令行上的 dev 开关。这一篇是它的另一半，同一件事在 `nuxt.config` 里长什么样，以及其中一条官方明令别设的键。
 
@@ -58,7 +62,7 @@ host 同构，`NUXT_HOST || NITRO_HOST || HOST || nuxtOptions.devServer?.host`�
 
 被占用时它会自己换，`--strictPort` 默认 `false`，也就是允许自动换空闲端口，029、033 都撞过这个现象。
 
-`url`，官方唯一一条不要设它。官方原话，`url`，监听的开发服务器 URL。这不应被直接设置，因为它总是会被开发服务器用完整 URL 覆盖，供模块与内部使用。类型 `string`，默认 `"http://localhost:3000"`。
+`url`，官方唯一一条不要设它。官方的原文是，`url`，监听的开发服务器 URL。这不应被直接设置，因为它总是会被开发服务器用完整 URL 覆盖，供模块与内部使用。类型 `string`，默认 `"http://localhost:3000"`。
 
 这一条是这一节最该记住的，设了会被覆盖，所以没有意义。官方还标明了它服务的对象是模块与内部使用，你要改监听地址，改的是 `host` 与 `port`，或环境变量，不是 `url`。
 
@@ -97,7 +101,7 @@ development-only 是这一条的全部要点，它不进生产。与 087 会讲�
 
 什么时候用它，官方在这里没写场景，但同族的 `serverHandlers` 把结构讲清了，值得一起看。
 
-官方原话，Nitro 服务端处理器。每个 handler 接受以下选项，`handler`，定义该 handler 的文件路径，`route`，该 handler 可用的路由，这遵循 rou3 的约定，`method`，应当被处理的请求的 HTTP 方法，`middleware`，指定它是否是一个中间件 handler，`lazy`，指定是否使用懒加载来导入该 handler。请注意，`server/api`、`server/middleware` 与 `server/routes` 下的文件本来就会被 Nuxt 自动注册。
+官方的原文是，Nitro 服务端处理器。每个 handler 接受以下选项，`handler`，定义该 handler 的文件路径，`route`，该 handler 可用的路由，这遵循 rou3 的约定，`method`，应当被处理的请求的 HTTP 方法，`middleware`，指定它是否是一个中间件 handler，`lazy`，指定是否使用懒加载来导入该 handler。请注意，`server/api`、`server/middleware` 与 `server/routes` 下的文件本来就会被 Nuxt 自动注册。
 
 官方给的示例只有一行，但它含一个你已经认识的别名。
 

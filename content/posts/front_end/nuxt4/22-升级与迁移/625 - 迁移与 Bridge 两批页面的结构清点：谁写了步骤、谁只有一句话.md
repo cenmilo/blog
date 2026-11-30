@@ -1,8 +1,8 @@
 ---
 url: /posts/84288c819ccf4ed05c52da2133ae645e/
 title: 625 - 迁移与 Bridge 两批页面的结构清点：谁写了步骤、谁只有一句话
-date: 2027-05-08T10:00:00+08:00
-updated: 2027-05-08T10:00:00+08:00
+date: 2028-06-16T09:00:00+08:00
+updated: 2028-06-16T09:00:00+08:00
 author: cmdragon
 
 summary:

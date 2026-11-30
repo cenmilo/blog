@@ -1,8 +1,8 @@
 ---
 url: /posts/0f4a828ceb2d76a030de51e71bb0f2dd/
 title: 658 - Kit 路径解析四函数：resolvePath 的五选项与那条不查嵌套依赖
-date: 2027-05-19T10:00:00+08:00
-updated: 2027-05-19T10:00:00+08:00
+date: 2028-07-19T09:00:00+08:00
+updated: 2028-07-19T09:00:00+08:00
 author: cmdragon
 
 summary: >-

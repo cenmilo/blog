@@ -1,8 +1,8 @@
 ---
 url: /posts/02b5c6d7d18d09efba3de6f838725a82/
 title: 793 - 两写法分工（5）：lazy、pick、transform 这些选项在两条路上的名字
-date: 2026-10-28T13:00:00+08:00
-updated: 2026-10-28T13:00:00+08:00
+date: 2028-12-01T09:00:00+08:00
+updated: 2028-12-01T09:00:00+08:00
 author: cmdragon
 
 summary:

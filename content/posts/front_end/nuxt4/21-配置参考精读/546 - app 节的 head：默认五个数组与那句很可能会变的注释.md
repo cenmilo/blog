@@ -1,8 +1,8 @@
 ---
 url: /posts/d7a3af622ec7dec3c0510457394c587b/
 title: 546 - app 节的 head：默认五个数组与那句很可能会变的注释
-date: 2027-04-12T09:00:00+08:00
-updated: 2027-04-12T09:00:00+08:00
+date: 2028-03-29T09:00:00+08:00
+updated: 2028-03-29T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/5d37daaaf5543c0164b11a9a0a2147fc/
 title: 604 - 迁移总览：三条大改动与只指向一页的 Next Steps
-date: 2027-05-01T10:00:00+08:00
-updated: 2027-05-01T10:00:00+08:00
+date: 2028-05-26T09:00:00+08:00
+updated: 2028-05-26T09:00:00+08:00
 author: cmdragon
 
 summary:

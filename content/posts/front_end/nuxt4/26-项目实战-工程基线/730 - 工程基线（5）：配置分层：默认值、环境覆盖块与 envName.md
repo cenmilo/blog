@@ -1,8 +1,8 @@
 ---
 url: /posts/1ada736ce467d9006c014a15c88dea40/
 title: 730 - 工程基线（5）：配置分层：默认值、环境覆盖块与 envName
-date: 2026-10-18T13:00:00+08:00
-updated: 2026-10-18T13:00:00+08:00
+date: 2028-09-29T09:00:00+08:00
+updated: 2028-09-29T09:00:00+08:00
 author: cmdragon
 
 summary:

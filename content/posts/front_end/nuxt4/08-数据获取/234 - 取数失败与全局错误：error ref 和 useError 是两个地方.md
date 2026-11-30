@@ -1,8 +1,8 @@
 ---
 url: /posts/54c2ce7ae21b984ff1ed8a93f806c7ef/
 title: 234 - 取数失败与全局错误：error ref 和 useError 是两个地方
-date: 2026-12-29T09:00:00+08:00
-updated: 2026-12-29T09:00:00+08:00
+date: 2027-05-22T09:00:00+08:00
+updated: 2027-05-22T09:00:00+08:00
 author: cmdragon
 
 summary: >-

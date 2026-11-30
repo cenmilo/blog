@@ -1,8 +1,8 @@
 ---
 url: /posts/4888c5e722898655f5d0edfee364466b/
 title: 672 - 构建期钩子三十三到四十四：构建报错、类型准备、listen、schema 与 vite
-date: 2027-05-24T09:00:00+08:00
-updated: 2027-05-24T09:00:00+08:00
+date: 2028-08-02T09:00:00+08:00
+updated: 2028-08-02T09:00:00+08:00
 author: cmdragon
 
 summary:

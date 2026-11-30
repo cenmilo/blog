@@ -1,8 +1,8 @@
 ---
 url: /posts/92d169a1f2dd5b90eb74077d0be3cbef/
 title: 663 - Kit 依赖检查两函数：缺包时问用户装、CI 里只报不装
-date: 2027-05-21T09:00:00+08:00
-updated: 2027-05-21T09:00:00+08:00
+date: 2028-07-24T09:00:00+08:00
+updated: 2028-07-24T09:00:00+08:00
 author: cmdragon
 
 summary:

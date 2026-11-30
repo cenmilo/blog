@@ -1,8 +1,8 @@
 ---
 url: /posts/e2d3ef524ace23359c17ded40916b2ce/
 title: 171 - componentIslands 开关的两种形态与 selectiveClient 的深浅之别
-date: 2026-12-08T09:00:00+08:00
-updated: 2026-12-08T09:00:00+08:00
+date: 2027-03-20T09:00:00+08:00
+updated: 2027-03-20T09:00:00+08:00
 author: cmdragon
 
 summary: >-

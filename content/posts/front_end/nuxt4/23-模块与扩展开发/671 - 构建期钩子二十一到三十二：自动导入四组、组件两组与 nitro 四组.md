@@ -1,8 +1,8 @@
 ---
 url: /posts/380c2ff61dd2c013e4a70bc27407c4bb/
 title: 671 - 构建期钩子二十一到三十二：自动导入四组、组件两组与 nitro 四组
-date: 2027-05-23T11:00:00+08:00
-updated: 2027-05-23T11:00:00+08:00
+date: 2028-08-01T09:00:00+08:00
+updated: 2028-08-01T09:00:00+08:00
 author: cmdragon
 
 summary:

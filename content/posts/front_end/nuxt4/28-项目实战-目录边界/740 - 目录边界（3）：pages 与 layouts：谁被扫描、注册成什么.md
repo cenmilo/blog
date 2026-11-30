@@ -1,8 +1,8 @@
 ---
 url: /posts/c32e3025857237f0fc287b8d67de1040/
 title: 740 - 目录边界（3）：pages 与 layouts：谁被扫描、注册成什么
-date: 2026-10-20T11:00:00+08:00
-updated: 2026-10-20T11:00:00+08:00
+date: 2028-10-09T09:00:00+08:00
+updated: 2028-10-09T09:00:00+08:00
 author: cmdragon
 
 summary:

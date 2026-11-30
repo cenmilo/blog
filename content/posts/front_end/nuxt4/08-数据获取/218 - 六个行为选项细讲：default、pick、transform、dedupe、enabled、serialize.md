@@ -1,8 +1,8 @@
 ---
 url: /posts/7a7037124074770d4f3d2f2057457d34/
 title: 218 - 六个行为选项细讲：default、pick、transform、dedupe、enabled、serialize
-date: 2026-12-23T11:00:00+08:00
-updated: 2026-12-23T11:00:00+08:00
+date: 2027-05-06T09:00:00+08:00
+updated: 2027-05-06T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/7e9ea32165720bcd9c9f330603fd2c6d/
 title: 738 - 目录边界（1）：app、server、shared 谁能自动导入谁
-date: 2026-10-20T09:00:00+08:00
-updated: 2026-10-20T09:00:00+08:00
+date: 2028-10-07T09:00:00+08:00
+updated: 2028-10-07T09:00:00+08:00
 author: cmdragon
 
 summary:

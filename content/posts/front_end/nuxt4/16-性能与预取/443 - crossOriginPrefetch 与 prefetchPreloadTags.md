@@ -1,8 +1,8 @@
 ---
 url: /posts/e7ff51269571b58efde8b52a2ca99e57/
 title: 443 - crossOriginPrefetch 与 prefetchPreloadTags
-date: 2027-03-08T11:00:00+08:00
-updated: 2027-03-08T11:00:00+08:00
+date: 2027-12-17T09:00:00+08:00
+updated: 2027-12-17T09:00:00+08:00
 author: cmdragon
 
 summary: >-

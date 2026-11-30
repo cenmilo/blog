@@ -1,8 +1,8 @@
 ---
 url: /posts/b2c2ecc1dbd57434b11d47894990d8c3/
 title: 320 - nitro 配置节：把服务端行为从 nuxt.config 调出来
-date: 2027-01-26T11:00:00+08:00
-updated: 2027-01-26T11:00:00+08:00
+date: 2027-08-16T09:00:00+08:00
+updated: 2027-08-16T09:00:00+08:00
 author: cmdragon
 
 summary:

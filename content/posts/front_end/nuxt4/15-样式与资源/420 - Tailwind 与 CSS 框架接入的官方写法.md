@@ -1,8 +1,8 @@
 ---
 url: /posts/e7dd82324d4258f8aae531c7aa23f61d/
 title: 420 - Tailwind 与 CSS 框架接入的官方写法
-date: 2027-03-01T09:00:00+08:00
-updated: 2027-03-01T09:00:00+08:00
+date: 2027-11-24T09:00:00+08:00
+updated: 2027-11-24T09:00:00+08:00
 author: cmdragon
 
 summary:

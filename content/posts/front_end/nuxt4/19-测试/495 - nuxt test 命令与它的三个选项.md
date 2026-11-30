@@ -1,8 +1,8 @@
 ---
 url: /posts/1d845bdfb066cc88cf7b291cd04f3a0e/
 title: 495 - nuxt test 命令与它的三个选项
-date: 2027-03-26T09:00:00+08:00
-updated: 2027-03-26T09:00:00+08:00
+date: 2028-02-07T09:00:00+08:00
+updated: 2028-02-07T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,9 +1,11 @@
 ---
 url: /posts/b72a93f60fd6a77994590f5f8be4fa02/
 title: 084 - watch 与 watchers：热重载不触发时先看这两个基准
-date: 2026-11-09T09:00:00+08:00
-updated: 2026-11-09T09:00:00+08:00
+date: 2026-12-23T09:00:00+08:00
+updated: 2026-12-23T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary:
   摘要：官方把热重载相关的配置分成两层。watch 定义"哪些模式变化时会重启 Nuxt 开发服务器"，它是一个字符串或正则的数组，而官方对基准的说明是：字符串应当是绝对路径，或者相对于 srcDir（以及任何图层的 srcDir）；正则则会针对相对于项目 srcDir（以及任何图层 srcDir）的路径来匹配——注意这一族的基准是 srcDir，与 079 那批相对 rootDir 的配置项不同。watchers 用来覆盖 watcher 自身的配置，它有三个子项：chokidar 是直传给 chokidar 的选项，官方给了两项默认值都是 true，即 ignoreInitial 与 ignorePermissionErrors；rewatchOnRawEvents 是一组事件类型，收到这些事件时会让 watcher 重启；webpack 是把 watchOptions 直传给 webpack，其下 aggregateTimeout 默认为 1000。配合 dev 命令页那条"reload 原地发生、restart 替换进程，而 nuxt.config 或已安装依赖的变化需要 restart"，以及 072 说的四个触发完全重启的文件，就能把"改了没反应"分成三类：文件不在监听基准内、事件被 watcher 选项吞掉、以及需要 restart 而不是 reload。
@@ -25,9 +27,11 @@ tags:
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
+<img src="https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="084 封面：热重载" alt="键盘与屏幕上的代码界面" style="max-width:100%;border-radius:8px;"/>
+
 我改了文件，页面没变。这句话在 Nuxt 里其实有三种不同的病，文件没被盯着、事件被吞了、需要的是重启而不是热替换。这一篇的 `watch` 与 `watchers` 分别治前两种，第三种在 033 已经讲过。
 
-`watch`，往监听列表里加东西。官方原话，`watch` 属性让你定义那些模式发生变化时会重启 Nuxt 开发服务器的模式。它是一个字符串或正则的数组。字符串应当是绝对路径，或者相对于 `srcDir`，以及任何图层的 `srcDir`。正则则会针对相对于项目 `srcDir`，以及任何图层 `srcDir`，的路径进行匹配。
+`watch`，往监听列表里加东西。官方的原文是，`watch` 属性让你定义那些模式发生变化时会重启 Nuxt 开发服务器的模式。它是一个字符串或正则的数组。字符串应当是绝对路径，或者相对于 `srcDir`，以及任何图层的 `srcDir`。正则则会针对相对于项目 `srcDir`，以及任何图层 `srcDir`，的路径进行匹配。
 
 这一条最重要的信息是基准，`srcDir`。对照 079 那张表，`srcDir`、`serverDir`、`typesDir`、`modulesDir` 全是相对 `rootDir`，只有 `watch` 是相对 `srcDir`。
 
@@ -35,9 +39,9 @@ tags:
 
 还有一半信息在括号里，以及任何图层的 `srcDir`，068 讲过图层可以有与标准应用相同的结构，这里官方明确，图层的 `srcDir` 也在同一套基准之内。
 
-`watchers`，三个子项，各治一类没反应。官方原话，`watchers` 属性让你覆盖 watchers 的配置在你的 `nuxt.config` 里。
+`watchers`，三个子项，各治一类没反应。官方的表述是，`watchers` 属性让你覆盖 watchers 的配置在你的 `nuxt.config` 里。
 
-一，`watchers.chokidar`。官方原话，直接传给 `chokidar` 的选项。
+一，`watchers.chokidar`。官方写的是，直接传给 `chokidar` 的选项。
 
 官方在这一节列了两项，默认值都是 `true`。
 
@@ -50,15 +54,15 @@ tags:
 
 于是这条排查动作成立，热重载莫名不工作、且你不在裸文件系统上时，把 `ignorePermissionErrors` 设成 `false` 试一次，让错误显示出来而不是被忽略。
 
-二，`watchers.rewatchOnRawEvents`。官方原话，一个事件类型数组，当收到这些事件时，会让 watcher 重启。
+二，`watchers.rewatchOnRawEvents`。官方的原文是，一个事件类型数组，当收到这些事件时，会让 watcher 重启。
 
 这条是给某些文件系统在 raw 事件模式下才发得出来 的情况准备的，官方在这里只给这一句定义，没列事件类型清单，所以我照原样给你，不补取值。
 
-三，`watchers.webpack`。官方原话，直接传给 webpack 的 `watchOptions`。`aggregateTimeout`，类型 `number`，默认 `1000`。
+三，`watchers.webpack`。官方写的是，直接传给 webpack 的 `watchOptions`。`aggregateTimeout`，类型 `number`，默认 `1000`。
 
 这一项有前提，它属于 webpack builder，088 讲构建器可切换、默认是 Vite。默认那 1000 毫秒就是把短时间内的多次改动聚合成一次重建。
 
-换句话说，你留在 Vite 上，默认，这一项不影响你，这一句是官方直传给 webpack 的字面含义，不是新规则。
+你留在 Vite 上，默认，这一项不影响你，这一句是官方直传给 webpack 的字面含义，不是新规则。
 
 第三类没反应，需要的是 restart，不是 reload。033 抄过、072 又用了一次的那段。
 

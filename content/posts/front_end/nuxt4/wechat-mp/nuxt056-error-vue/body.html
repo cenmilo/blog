@@ -1,0 +1,55 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="屏幕上显示的错误提示页面" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">出错页大概是最容易做错的一类文件。你以为它是页面，其实它连路由都不是。这节官方话不多，但每句都能帮你躲开一次线上事故。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">它是什么，最小写法长什么样</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">先看它是什么。应用跑着跑着，运行时总会冒出些意料之外的错误，官方的说法是，这时候可以用 <strong>error.vue</strong> 覆盖默认的错误文件，把错误漂亮地显示出来。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;script setup lang="ts"&gt;<br/>import type { NuxtError } from '#app'<br/><br/>const props = defineProps&lt;{ error: NuxtError }&gt;()<br/>&lt;/script&gt;<br/><br/>&lt;template&gt;<br/>&nbsp;&nbsp;&lt;div&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;{{ error.status }}&lt;/h1&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;NuxtLink to="/"&gt;Go back home&lt;/NuxtLink&gt;<br/>&nbsp;&nbsp;&lt;/div&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">代码没什么花样，几个细节值得留意。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">NuxtError 从 #app 导入，015 讲过的那类内置别名，这里是同一个体系里的另一个前缀。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">error 是 prop，不是组合式函数的返回值，官方在下面明确说了，错误页就这一个 prop。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">模板里留了个 &lt;NuxtLink to="/"&gt;，用户看到错误页，总得有路可走。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">最容易踩的是那条 note。官方专门强调：<strong>error.vue 虽然叫错误页，但它不是一条路由，别放进 ~/pages/ 目录</strong>；同理，definePageMeta 在这里也用不了。布局倒是可以套的，只是得写明用哪一个，用 NuxtLayout 组件指定布局名。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">必须指定名字这点别忽略。059 讲布局时会提到，不写 name 默认用 default.vue，错误页里不吃这个默认，想用哪个布局就写哪个。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">026 说布局必须单一根元素，错误页一样适用，别在这儿破例。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">error 对象的八个字段</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">error 对象一共八个字段，官方把接口整个列了出来：</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">interface NuxtError {<br/>&nbsp;&nbsp;status: number<br/>&nbsp;&nbsp;fatal: boolean<br/>&nbsp;&nbsp;unhandled: boolean<br/>&nbsp;&nbsp;statusText?: string<br/>&nbsp;&nbsp;data?: unknown<br/>&nbsp;&nbsp;cause?: unknown<br/>&nbsp;&nbsp;// legacy/deprecated equivalent of `status`<br/>&nbsp;&nbsp;statusCode: number<br/>&nbsp;&nbsp;// legacy/deprecated equivalent of `statusText`<br/>&nbsp;&nbsp;statusMessage?: string<br/>}</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">一眼看过去，status、fatal、unhandled 是三个必有字段，数字、布尔、布尔。其中 <strong>fatal 我想多说一句</strong>——它区分错误是不是致命的，界面文案给不给、要不要放重试按钮，我觉得都该看它。官方在这儿只给了类型，没说拿它干什么，这是我自己加的用法。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">statusText、data、cause 是可选的。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">剩下两个是历史包袱，接口里的注释写得很直白：<strong>statusCode 是 status 的旧等价，statusMessage 是 statusText 的旧等价</strong>。所以新代码直接写 status 和 statusText；旧示例、第三方模块里见到另外两个名字，知道它们是兼容层留下的就行，别当成两样不同的信息。015 讲 ESM 时提过，文档命名会随版本漂移，这儿又是一处。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">自定义字段会丢</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">还有条实际项目里最容易吃亏的：<strong>你往错误对象上挂的自定义字段，会被直接丢掉</strong>。官方的解法是塞进 data。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">throw createError({<br/>&nbsp;&nbsp;status: 404,<br/>&nbsp;&nbsp;statusText: 'Page Not Found',<br/>&nbsp;&nbsp;data: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;myCustomField: true<br/>&nbsp;&nbsp;},<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">接口里没有的键，带不过来，就这么简单。想传业务信息——哪个字段校验失败、哪个订单号找不到——只能放进 data。它的类型是 unknown，读的那一侧记得自己收窄。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">部署上的空壳坑</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">部署上还有个坑。默认情况下两个兜底页都是空壳，038 的部署篇提过。想让你的 error.vue 渲染进 404.html，得把 <strong>experimental.prerenderErrorPages</strong> 打开，构建时会把它服务端渲染进去。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">不开这个开关，error.vue 写得再好看也白搭，用户看到的 404.html 还是空壳。<strong>本地预览漂亮、线上白屏，多半就是这儿。</strong></p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（056 节）的阅读笔记，error 对象的字段与行为以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

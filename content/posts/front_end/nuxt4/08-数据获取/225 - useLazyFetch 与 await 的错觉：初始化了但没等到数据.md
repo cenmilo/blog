@@ -1,8 +1,8 @@
 ---
 url: /posts/071bc392aa16743dd8e69e9554b42997/
 title: 225 - useLazyFetch 与 await 的错觉：初始化了但没等到数据
-date: 2026-12-26T09:00:00+08:00
-updated: 2026-12-26T09:00:00+08:00
+date: 2027-05-13T09:00:00+08:00
+updated: 2027-05-13T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/f69ef581eeb0f28ca7e2cdc64cf990ac/
 title: 217 - 不服务端取数那一档：server 关掉之后 status 与 data 会怎样
-date: 2026-12-23T10:00:00+08:00
-updated: 2026-12-23T10:00:00+08:00
+date: 2027-05-05T09:00:00+08:00
+updated: 2027-05-05T09:00:00+08:00
 author: cmdragon
 
 summary: >-

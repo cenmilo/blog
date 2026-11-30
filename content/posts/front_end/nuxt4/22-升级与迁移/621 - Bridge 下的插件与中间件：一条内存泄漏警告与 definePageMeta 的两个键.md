@@ -1,8 +1,8 @@
 ---
 url: /posts/168f373f77e6fc79122dc480a66abfd7/
 title: 621 - Bridge 下的插件与中间件：一条内存泄漏警告与 definePageMeta 的两个键
-date: 2027-05-07T09:00:00+08:00
-updated: 2027-05-07T09:00:00+08:00
+date: 2028-06-12T09:00:00+08:00
+updated: 2028-06-12T09:00:00+08:00
 author: cmdragon
 
 summary: >-

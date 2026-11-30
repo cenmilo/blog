@@ -1,8 +1,8 @@
 ---
 url: /posts/a7b2062e8c038c63aa0800fd20413848/
 title: 627 - Moving to nuxt-server：一张 17 行的对照表与一个 500 报错码
-date: 2027-05-09T09:00:00+08:00
-updated: 2027-05-09T09:00:00+08:00
+date: 2028-06-18T09:00:00+08:00
+updated: 2028-06-18T09:00:00+08:00
 author: cmdragon
 
 summary:

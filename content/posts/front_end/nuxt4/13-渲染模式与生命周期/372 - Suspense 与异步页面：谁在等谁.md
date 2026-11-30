@@ -1,8 +1,8 @@
 ---
 url: /posts/628dcc755162f13f092f5d330f3f97a4/
 title: 372 - Suspense 与异步页面：谁在等谁
-date: 2027-02-13T09:00:00+08:00
-updated: 2027-02-13T09:00:00+08:00
+date: 2027-10-07T09:00:00+08:00
+updated: 2027-10-07T09:00:00+08:00
 author: cmdragon
 
 summary:

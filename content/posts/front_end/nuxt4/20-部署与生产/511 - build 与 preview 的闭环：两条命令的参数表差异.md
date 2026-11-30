@@ -1,8 +1,8 @@
 ---
 url: /posts/69ba9f0e3b9e7f02851ffd38ad66c77d/
 title: 511 - build 与 preview 的闭环：两条命令的参数表差异
-date: 2027-03-31T10:00:00+08:00
-updated: 2027-03-31T10:00:00+08:00
+date: 2028-02-23T09:00:00+08:00
+updated: 2028-02-23T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/b5904ba8d60c85c40a3e4ff82ad217e9/
 title: 122 - 监听路由变化：响应式取数、computed key 与 watch 选项
-date: 2026-11-21T11:00:00+08:00
-updated: 2026-11-21T11:00:00+08:00
+date: 2027-01-30T09:00:00+08:00
+updated: 2027-01-30T09:00:00+08:00
 author: cmdragon
 
 summary: >-

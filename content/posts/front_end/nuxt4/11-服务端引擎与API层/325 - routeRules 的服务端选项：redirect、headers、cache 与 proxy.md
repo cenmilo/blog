@@ -1,8 +1,8 @@
 ---
 url: /posts/c5ad66d79c5fc1edde87ceec6c080415/
 title: 325 - routeRules 的服务端选项：redirect、headers、cache 与 proxy
-date: 2027-01-28T10:00:00+08:00
-updated: 2027-01-28T10:00:00+08:00
+date: 2027-08-21T09:00:00+08:00
+updated: 2027-08-21T09:00:00+08:00
 author: cmdragon
 
 summary:

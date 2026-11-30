@@ -1,8 +1,8 @@
 ---
 url: /posts/525db1c84d2c890ade869c3aa6ab9663/
 title: 571 - appConfig：两句说明与一个空子项
-date: 2027-04-20T10:00:00+08:00
-updated: 2027-04-20T10:00:00+08:00
+date: 2028-04-23T09:00:00+08:00
+updated: 2028-04-23T09:00:00+08:00
 author: cmdragon
 
 summary:

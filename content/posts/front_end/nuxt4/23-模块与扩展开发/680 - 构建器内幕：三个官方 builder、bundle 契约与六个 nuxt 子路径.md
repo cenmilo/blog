@@ -1,8 +1,8 @@
 ---
 url: /posts/7c84a14503d1d80796582ed39fe97c92/
 title: 680 - 构建器内幕：三个官方 builder、bundle 契约与六个 nuxt 子路径
-date: 2027-05-26T11:00:00+08:00
-updated: 2027-05-26T11:00:00+08:00
+date: 2028-08-10T09:00:00+08:00
+updated: 2028-08-10T09:00:00+08:00
 author: cmdragon
 
 summary:

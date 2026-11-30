@@ -1,8 +1,8 @@
 ---
 url: /posts/f594f8695e7e80f9a3192733896ad6b0/
 title: 637 - moduleDependencies 的四个字段与相对路径从 rootDir 算起
-date: 2027-05-12T10:00:00+08:00
-updated: 2027-05-12T10:00:00+08:00
+date: 2028-06-28T09:00:00+08:00
+updated: 2028-06-28T09:00:00+08:00
 author: cmdragon
 
 summary: >-

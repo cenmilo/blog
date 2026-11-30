@@ -1,8 +1,8 @@
 ---
 url: /posts/d1c2cd0b5c4305a6686f9371bd10295d/
 title: 147 - NuxtLink props 全表：三组属性、internal 与 external 的判定
-date: 2026-11-30T09:00:00+08:00
-updated: 2026-11-30T09:00:00+08:00
+date: 2027-02-24T09:00:00+08:00
+updated: 2027-02-24T09:00:00+08:00
 author: cmdragon
 
 summary: >-

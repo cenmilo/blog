@@ -1,8 +1,8 @@
 ---
 url: /posts/b51931582d59f85207527a05e22a6388/
 title: 247 - 取消与超时：signal、timeout 与 dedupe 三件事
-date: 2027-01-02T10:00:00+08:00
-updated: 2027-01-02T10:00:00+08:00
+date: 2027-06-04T09:00:00+08:00
+updated: 2027-06-04T09:00:00+08:00
 author: cmdragon
 
 summary: >-

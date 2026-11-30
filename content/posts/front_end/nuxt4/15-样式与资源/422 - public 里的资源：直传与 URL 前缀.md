@@ -1,8 +1,8 @@
 ---
 url: /posts/a54221c6c3c0e3fcfbed6f9913d8d081/
 title: 422 - public 里的资源：直传与 URL 前缀
-date: 2027-03-01T11:00:00+08:00
-updated: 2027-03-01T11:00:00+08:00
+date: 2027-11-26T09:00:00+08:00
+updated: 2027-11-26T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/7c9103d5fdaa08bdb06eaedd5f24207f/
 title: 306 - event.context 与 params：动态文件名怎么变成参数
-date: 2027-01-22T09:00:00+08:00
-updated: 2027-01-22T09:00:00+08:00
+date: 2027-08-02T09:00:00+08:00
+updated: 2027-08-02T09:00:00+08:00
 author: cmdragon
 
 summary:

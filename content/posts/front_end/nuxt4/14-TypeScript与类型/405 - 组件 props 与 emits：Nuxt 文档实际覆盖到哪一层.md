@@ -1,8 +1,8 @@
 ---
 url: /posts/74dc2ae2a12b44f7015be2fa262350c8/
 title: 405 - 组件 props 与 emits：Nuxt 文档实际覆盖到哪一层
-date: 2027-02-24T09:00:00+08:00
-updated: 2027-02-24T09:00:00+08:00
+date: 2027-11-09T09:00:00+08:00
+updated: 2027-11-09T09:00:00+08:00
 author: cmdragon
 
 summary: >-

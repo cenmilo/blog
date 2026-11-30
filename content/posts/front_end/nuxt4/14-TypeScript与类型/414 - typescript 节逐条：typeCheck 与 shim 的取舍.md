@@ -1,8 +1,8 @@
 ---
 url: /posts/00dcf4c1c49cb237176334202de17da8/
 title: 414 - typescript 节逐条：typeCheck 与 shim 的取舍
-date: 2027-02-27T09:00:00+08:00
-updated: 2027-02-27T09:00:00+08:00
+date: 2027-11-18T09:00:00+08:00
+updated: 2027-11-18T09:00:00+08:00
 author: cmdragon
 
 summary:

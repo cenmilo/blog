@@ -1,8 +1,8 @@
 ---
 url: /posts/bc89e81d0c8dd6befe0badaa8cd90dc3/
 title: 464 - error.vue 的三处硬规定
-date: 2027-03-15T11:00:00+08:00
-updated: 2027-03-15T11:00:00+08:00
+date: 2028-01-07T09:00:00+08:00
+updated: 2028-01-07T09:00:00+08:00
 author: cmdragon
 
 summary:

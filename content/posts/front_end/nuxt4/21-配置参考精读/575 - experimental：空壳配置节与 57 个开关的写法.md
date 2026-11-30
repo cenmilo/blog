@@ -1,8 +1,8 @@
 ---
 url: /posts/283480248940e4bec2f0d0d61c9d2430/
 title: 575 - experimental：空壳配置节与 57 个开关的写法
-date: 2027-04-21T11:00:00+08:00
-updated: 2027-04-21T11:00:00+08:00
+date: 2028-04-27T09:00:00+08:00
+updated: 2028-04-27T09:00:00+08:00
 author: cmdragon
 
 summary: >-

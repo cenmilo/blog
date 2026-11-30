@@ -1,8 +1,8 @@
 ---
 url: /posts/50bb6a428564997ce0f67d6345a6d056/
 title: 728 - 工程基线（3）：第一次构建，dev 与 build 的产物差在哪
-date: 2026-10-18T11:00:00+08:00
-updated: 2026-10-18T11:00:00+08:00
+date: 2028-09-27T09:00:00+08:00
+updated: 2028-09-27T09:00:00+08:00
 author: cmdragon
 
 summary:

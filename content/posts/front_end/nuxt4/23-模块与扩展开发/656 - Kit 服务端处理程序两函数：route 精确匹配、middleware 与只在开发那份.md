@@ -1,8 +1,8 @@
 ---
 url: /posts/e6b715fb7e0d24e9545d9bdc04997251/
 title: 656 - Kit 服务端处理程序两函数：route 精确匹配、middleware 与只在开发那份
-date: 2027-05-18T11:00:00+08:00
-updated: 2027-05-18T11:00:00+08:00
+date: 2028-07-17T09:00:00+08:00
+updated: 2028-07-17T09:00:00+08:00
 author: cmdragon
 
 summary:

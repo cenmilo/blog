@@ -1,8 +1,8 @@
 ---
 url: /posts/a5a126a21401e197f60ff0cc7af89e61/
 title: 514 - Node 服务器方式部署：入口文件与三处配置
-date: 2027-04-01T10:00:00+08:00
-updated: 2027-04-01T10:00:00+08:00
+date: 2028-02-26T09:00:00+08:00
+updated: 2028-02-26T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/fce9fcc83bed0dcbefca1abf95242c1d/
 title: 652 - Kit 插件两函数：addPlugin 的 order 区间与 addPluginTemplate 的八字段
-date: 2027-05-17T10:00:00+08:00
-updated: 2027-05-17T10:00:00+08:00
+date: 2028-07-13T09:00:00+08:00
+updated: 2028-07-13T09:00:00+08:00
 author: cmdragon
 
 summary:

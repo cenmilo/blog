@@ -1,8 +1,8 @@
 ---
 url: /posts/3120ca3761f786999985d4b09236e1f6/
 title: 491 - 搭测试环境：vitest.config 里的三个 project
-date: 2027-03-24T11:00:00+08:00
-updated: 2027-03-24T11:00:00+08:00
+date: 2028-02-03T09:00:00+08:00
+updated: 2028-02-03T09:00:00+08:00
 author: cmdragon
 
 summary: >-

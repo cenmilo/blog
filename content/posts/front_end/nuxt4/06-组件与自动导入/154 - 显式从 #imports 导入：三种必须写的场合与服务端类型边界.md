@@ -1,8 +1,8 @@
 ---
 url: /posts/41da0dc442457f300392bece62b5c1c7/
 title: 154 - 显式从 #imports 导入：三种必须写的场合与服务端类型边界
-date: 2026-12-02T10:00:00+08:00
-updated: 2026-12-02T10:00:00+08:00
+date: 2027-03-03T09:00:00+08:00
+updated: 2027-03-03T09:00:00+08:00
 author: cmdragon
 
 summary: >-

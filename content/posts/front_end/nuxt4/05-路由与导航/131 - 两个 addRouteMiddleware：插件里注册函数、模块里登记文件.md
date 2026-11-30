@@ -1,8 +1,8 @@
 ---
 url: /posts/52cd5db953d719110e34510f7daf9edd/
 title: 131 - 两个 addRouteMiddleware：插件里注册函数、模块里登记文件
-date: 2026-11-24T11:00:00+08:00
-updated: 2026-11-24T11:00:00+08:00
+date: 2027-02-08T09:00:00+08:00
+updated: 2027-02-08T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/94d2feb78b4176ba453ad7f6fc86f9a9/
 title: 750 - 用户表与会话表（1）：一张 users 表要哪七列，默认值钉在哪
-date: 2026-10-22T09:00:00+08:00
-updated: 2026-10-22T09:00:00+08:00
+date: 2028-10-19T09:00:00+08:00
+updated: 2028-10-19T09:00:00+08:00
 author: cmdragon
 
 summary:

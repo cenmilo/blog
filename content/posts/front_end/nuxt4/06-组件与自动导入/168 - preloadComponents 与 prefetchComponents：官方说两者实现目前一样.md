@@ -1,8 +1,8 @@
 ---
 url: /posts/1807d2a20861d6386d8defaad26617e6/
 title: 168 - preloadComponents 与 prefetchComponents：官方说两者实现目前一样
-date: 2026-12-07T09:00:00+08:00
-updated: 2026-12-07T09:00:00+08:00
+date: 2027-03-17T09:00:00+08:00
+updated: 2027-03-17T09:00:00+08:00
 author: cmdragon
 
 summary:

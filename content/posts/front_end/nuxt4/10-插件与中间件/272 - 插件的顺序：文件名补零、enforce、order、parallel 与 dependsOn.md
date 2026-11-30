@@ -1,8 +1,8 @@
 ---
 url: /posts/455aa0452e6b971fda60a367e499b52c/
 title: 272 - 插件的顺序：文件名补零、enforce、order、parallel 与 dependsOn
-date: 2027-01-10T11:00:00+08:00
-updated: 2027-01-10T11:00:00+08:00
+date: 2027-06-29T09:00:00+08:00
+updated: 2027-06-29T09:00:00+08:00
 author: cmdragon
 
 summary:

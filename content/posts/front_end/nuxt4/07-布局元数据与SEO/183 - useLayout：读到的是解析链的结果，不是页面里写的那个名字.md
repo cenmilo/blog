@@ -1,8 +1,8 @@
 ---
 url: /posts/9e7c2d5570d88f9e7f9d784ba495fe3c/
 title: 183 - useLayout：读到的是解析链的结果，不是页面里写的那个名字
-date: 2026-12-12T09:00:00+08:00
-updated: 2026-12-12T09:00:00+08:00
+date: 2027-04-01T09:00:00+08:00
+updated: 2027-04-01T09:00:00+08:00
 author: cmdragon
 
 summary: >-

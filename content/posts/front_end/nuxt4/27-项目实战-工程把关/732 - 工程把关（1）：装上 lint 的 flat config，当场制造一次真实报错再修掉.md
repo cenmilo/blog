@@ -1,8 +1,8 @@
 ---
 url: /posts/7a6a1d8324230dc204ddb61e476f271d/
 title: 732 - 工程把关（1）：装上 lint 的 flat config，当场制造一次真实报错再修掉
-date: 2026-10-19T09:00:00+08:00
-updated: 2026-10-19T09:00:00+08:00
+date: 2028-10-01T09:00:00+08:00
+updated: 2028-10-01T09:00:00+08:00
 author: cmdragon
 
 summary:

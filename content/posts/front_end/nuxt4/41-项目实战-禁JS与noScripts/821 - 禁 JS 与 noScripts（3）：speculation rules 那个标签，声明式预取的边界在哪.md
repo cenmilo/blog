@@ -1,8 +1,8 @@
 ---
 url: /posts/b8a18ba354bb20617467f17928bcadae/
 title: 821 - 禁 JS 与 noScripts（3）：speculation rules 那个标签，声明式预取的边界在哪
-date: 2026-11-02T11:00:00+08:00
-updated: 2026-11-02T11:00:00+08:00
+date: 2028-12-29T09:00:00+08:00
+updated: 2028-12-29T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/27879edd7172f903702b5f7118818ff4/
 title: 790 - 两写法分工（2）：列表页为什么把取数交给 useAsyncData，而不是就地 useFetch
-date: 2026-10-28T10:00:00+08:00
-updated: 2026-10-28T10:00:00+08:00
+date: 2028-11-28T09:00:00+08:00
+updated: 2028-11-28T09:00:00+08:00
 author: cmdragon
 
 summary:

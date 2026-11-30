@@ -1,8 +1,8 @@
 ---
 url: /posts/13ff338fab1ceaf56fdbc4a1b97c96db/
 title: 602 - 六个 codemod 各自改什么，以及没被自动化的变更
-date: 2027-04-30T11:00:00+08:00
-updated: 2027-04-30T11:00:00+08:00
+date: 2028-05-24T09:00:00+08:00
+updated: 2028-05-24T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/68217de4dd8d40ed6249caf900211733/
 title: 438 - build.transpile 的四种登记写法
-date: 2027-03-07T09:00:00+08:00
-updated: 2027-03-07T09:00:00+08:00
+date: 2027-12-12T09:00:00+08:00
+updated: 2027-12-12T09:00:00+08:00
 author: cmdragon
 
 summary: >-

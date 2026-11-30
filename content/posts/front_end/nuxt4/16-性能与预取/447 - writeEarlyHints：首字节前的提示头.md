@@ -1,8 +1,8 @@
 ---
 url: /posts/53aee09d7fb61697ce47df2789eef9a6/
 title: 447 - writeEarlyHints：首字节前的提示头
-date: 2027-03-10T09:00:00+08:00
-updated: 2027-03-10T09:00:00+08:00
+date: 2027-12-21T09:00:00+08:00
+updated: 2027-12-21T09:00:00+08:00
 author: cmdragon
 
 summary:

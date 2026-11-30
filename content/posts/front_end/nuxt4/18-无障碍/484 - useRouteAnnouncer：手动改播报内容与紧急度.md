@@ -1,8 +1,8 @@
 ---
 url: /posts/6c09574c5f40521003d35cf093ebd1a8/
 title: 484 - useRouteAnnouncer：手动改播报内容与紧急度
-date: 2027-03-22T10:00:00+08:00
-updated: 2027-03-22T10:00:00+08:00
+date: 2028-01-27T09:00:00+08:00
+updated: 2028-01-27T09:00:00+08:00
 author: cmdragon
 
 summary:

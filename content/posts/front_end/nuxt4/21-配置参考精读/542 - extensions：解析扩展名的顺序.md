@@ -1,8 +1,8 @@
 ---
 url: /posts/05d96cb5a1c6cc9dbd87a29beb56afeb/
 title: 542 - extensions：解析扩展名的顺序
-date: 2027-04-10T11:00:00+08:00
-updated: 2027-04-10T11:00:00+08:00
+date: 2028-03-25T09:00:00+08:00
+updated: 2028-03-25T09:00:00+08:00
 author: cmdragon
 
 summary:

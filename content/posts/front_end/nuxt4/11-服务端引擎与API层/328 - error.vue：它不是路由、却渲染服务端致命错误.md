@@ -1,8 +1,8 @@
 ---
 url: /posts/f01791267de5812698fb8a7043d5ea65/
 title: 328 - error.vue：它不是路由、却渲染服务端致命错误
-date: 2027-01-29T10:00:00+08:00
-updated: 2027-01-29T10:00:00+08:00
+date: 2027-08-24T09:00:00+08:00
+updated: 2027-08-24T09:00:00+08:00
 author: cmdragon
 
 summary: >-

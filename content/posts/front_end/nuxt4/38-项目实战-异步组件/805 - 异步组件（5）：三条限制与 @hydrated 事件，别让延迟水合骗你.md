@@ -1,8 +1,8 @@
 ---
 url: /posts/eab263b05f6b72483a0e29c2b04bd1c0/
 title: 805 - 异步组件（5）：三条限制与 @hydrated 事件，别让延迟水合骗你
-date: 2026-10-30T13:00:00+08:00
-updated: 2026-10-30T13:00:00+08:00
+date: 2028-12-13T09:00:00+08:00
+updated: 2028-12-13T09:00:00+08:00
 author: cmdragon
 
 summary:

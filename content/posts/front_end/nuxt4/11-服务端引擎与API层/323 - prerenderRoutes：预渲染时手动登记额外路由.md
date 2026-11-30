@@ -1,8 +1,8 @@
 ---
 url: /posts/c36fb527e0307ef3bdf64f6474af5b2a/
 title: 323 - prerenderRoutes：预渲染时手动登记额外路由
-date: 2027-01-27T11:00:00+08:00
-updated: 2027-01-27T11:00:00+08:00
+date: 2027-08-19T09:00:00+08:00
+updated: 2027-08-19T09:00:00+08:00
 author: cmdragon
 
 summary:

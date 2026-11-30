@@ -1,8 +1,8 @@
 ---
 url: /posts/d102b25dc6b0e2d2b58da7ca5c5bc8f6/
 title: 655 - updateAppConfig：一个函数与四种配置合并方向的对照
-date: 2027-05-18T10:00:00+08:00
-updated: 2027-05-18T10:00:00+08:00
+date: 2028-07-16T09:00:00+08:00
+updated: 2028-07-16T09:00:00+08:00
 author: cmdragon
 
 summary:

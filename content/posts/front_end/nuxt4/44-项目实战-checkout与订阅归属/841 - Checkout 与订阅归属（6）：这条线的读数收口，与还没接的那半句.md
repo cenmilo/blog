@@ -1,8 +1,8 @@
 ---
 url: /posts/418900bcb281d8f00deffa2ad5ae95bc/
 title: 841 - Checkout 与订阅归属（6）：这条线的读数收口，与还没接的那半句
-date: 2026-11-05T14:00:00+08:00
-updated: 2026-11-05T14:00:00+08:00
+date: 2029-01-18T09:00:00+08:00
+updated: 2029-01-18T09:00:00+08:00
 author: cmdragon
 
 summary:

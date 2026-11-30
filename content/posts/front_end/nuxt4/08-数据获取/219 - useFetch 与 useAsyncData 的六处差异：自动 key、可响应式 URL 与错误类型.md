@@ -1,8 +1,8 @@
 ---
 url: /posts/9f38cd8799aee73e9f0ef2d12d34168a/
 title: 219 - useFetch 与 useAsyncData 的六处差异：自动 key、可响应式 URL 与错误类型
-date: 2026-12-24T09:00:00+08:00
-updated: 2026-12-24T09:00:00+08:00
+date: 2027-05-07T09:00:00+08:00
+updated: 2027-05-07T09:00:00+08:00
 author: cmdragon
 
 summary:

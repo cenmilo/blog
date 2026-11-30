@@ -1,8 +1,8 @@
 ---
 url: /posts/c58f5b67fea197e1f9fde7c908878fc9/
 title: 192 - OG 与 Twitter 卡片字段映射：扁平字段名与 meta 属性怎么对上
-date: 2026-12-15T09:00:00+08:00
-updated: 2026-12-15T09:00:00+08:00
+date: 2027-04-10T09:00:00+08:00
+updated: 2027-04-10T09:00:00+08:00
 author: cmdragon
 
 summary: >-

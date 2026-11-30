@@ -1,8 +1,8 @@
 ---
 url: /posts/bca9f3135ac626e8f12306dc8b307c44/
 title: 649 - Kit 上下文两函数：useNuxt 会抛错、tryUseNuxt 返回 null
-date: 2027-05-16T10:00:00+08:00
-updated: 2027-05-16T10:00:00+08:00
+date: 2028-07-10T09:00:00+08:00
+updated: 2028-07-10T09:00:00+08:00
 author: cmdragon
 
 summary:

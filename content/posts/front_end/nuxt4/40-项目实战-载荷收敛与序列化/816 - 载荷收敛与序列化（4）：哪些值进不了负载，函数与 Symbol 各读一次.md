@@ -1,8 +1,8 @@
 ---
 url: /posts/594d5ca632dcedbf1872eeba239f5a57/
 title: 816 - 载荷收敛与序列化（4）：哪些值进不了负载，函数与 Symbol 各读一次
-date: 2026-11-01T12:00:00+08:00
-updated: 2026-11-01T12:00:00+08:00
+date: 2028-12-24T09:00:00+08:00
+updated: 2028-12-24T09:00:00+08:00
 author: cmdragon
 
 summary:

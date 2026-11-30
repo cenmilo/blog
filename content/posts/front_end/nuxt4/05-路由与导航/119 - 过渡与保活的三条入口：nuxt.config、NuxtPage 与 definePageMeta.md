@@ -1,8 +1,8 @@
 ---
 url: /posts/de3a4f9fd6edbcc58bc69f73510e386b/
 title: 119 - 过渡与保活的三条入口：nuxt.config、NuxtPage 与 definePageMeta
-date: 2026-11-20T11:00:00+08:00
-updated: 2026-11-20T11:00:00+08:00
+date: 2027-01-27T09:00:00+08:00
+updated: 2027-01-27T09:00:00+08:00
 author: cmdragon
 
 summary: >-

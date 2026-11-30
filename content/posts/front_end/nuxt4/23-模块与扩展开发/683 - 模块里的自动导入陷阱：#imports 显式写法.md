@@ -1,8 +1,8 @@
 ---
 url: /posts/87c9bba9e52b6831addfe49afda6daad/
 title: 683 - 模块里的自动导入陷阱：#imports 显式写法
-date: 2027-05-27T11:00:00+08:00
-updated: 2027-05-27T11:00:00+08:00
+date: 2028-08-13T09:00:00+08:00
+updated: 2028-08-13T09:00:00+08:00
 author: cmdragon
 
 summary: >-

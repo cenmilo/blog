@@ -1,8 +1,8 @@
 ---
 url: /posts/9b45718ed193c1ef88209c0b1520a903/
 title: 483 - NuxtRouteAnnouncer 那个隐藏元素播报换页
-date: 2027-03-22T09:00:00+08:00
-updated: 2027-03-22T09:00:00+08:00
+date: 2028-01-26T09:00:00+08:00
+updated: 2028-01-26T09:00:00+08:00
 author: cmdragon
 
 summary:

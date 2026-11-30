@@ -1,8 +1,8 @@
 ---
 url: /posts/ed10f2cbc66570b6b0e153f4b15a3635/
 title: 236 - 缓存的两把新开关：granularCachedData 与 purgeCachedData
-date: 2026-12-29T11:00:00+08:00
-updated: 2026-12-29T11:00:00+08:00
+date: 2027-05-24T09:00:00+08:00
+updated: 2027-05-24T09:00:00+08:00
 author: cmdragon
 
 summary:

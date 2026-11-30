@@ -1,8 +1,8 @@
 ---
 url: /posts/7ea5d92a9a9aec49bde05ed7e4f1099a/
 title: 840 - Checkout 与订阅归属（5）：付款之后会员区那一栏显示什么，读的是哪一列
-date: 2026-11-05T13:00:00+08:00
-updated: 2026-11-05T13:00:00+08:00
+date: 2029-01-17T09:00:00+08:00
+updated: 2029-01-17T09:00:00+08:00
 author: cmdragon
 
 summary:

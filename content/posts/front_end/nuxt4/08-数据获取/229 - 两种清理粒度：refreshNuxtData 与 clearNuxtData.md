@@ -1,8 +1,8 @@
 ---
 url: /posts/41a7e96a7291a0145d2efcc6f38058b4/
 title: 229 - 两种清理粒度：refreshNuxtData 与 clearNuxtData
-date: 2026-12-27T10:00:00+08:00
-updated: 2026-12-27T10:00:00+08:00
+date: 2027-05-17T09:00:00+08:00
+updated: 2027-05-17T09:00:00+08:00
 author: cmdragon
 
 summary: >-

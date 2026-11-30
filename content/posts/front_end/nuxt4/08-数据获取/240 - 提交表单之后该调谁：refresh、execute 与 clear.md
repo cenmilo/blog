@@ -1,8 +1,8 @@
 ---
 url: /posts/1b03280402b2233f746d0771c2b35fdf/
 title: 240 - 提交表单之后该调谁：refresh、execute 与 clear
-date: 2026-12-31T09:00:00+08:00
-updated: 2026-12-31T09:00:00+08:00
+date: 2027-05-28T09:00:00+08:00
+updated: 2027-05-28T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/981761cd98dfa9f5d2514b736d9b7f43/
 title: 153 - 往自动导入里加东西：imports dirs、presets 与 kit 三个函数
-date: 2026-12-02T09:00:00+08:00
-updated: 2026-12-02T09:00:00+08:00
+date: 2027-03-02T09:00:00+08:00
+updated: 2027-03-02T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/a67ad5f52bb89f6f205bf7cbde439073/
 title: 739 - 目录边界（2）：形状只有一份：shared／types 两端同时消费
-date: 2026-10-20T10:00:00+08:00
-updated: 2026-10-20T10:00:00+08:00
+date: 2028-10-08T09:00:00+08:00
+updated: 2028-10-08T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/728d8115969a9ff035b153d953b8a4a2/
 title: 752 - 用户表与会话表（3）：login_tokens 按邮箱记账，为什么它没有外键
-date: 2026-10-22T11:00:00+08:00
-updated: 2026-10-22T11:00:00+08:00
+date: 2028-10-21T09:00:00+08:00
+updated: 2028-10-21T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/4da4e73a736020732f24a8defec04d7b/
 title: 742 - 目录边界（5）：server／routes、动态参数与 catch-all
-date: 2026-10-20T13:00:00+08:00
-updated: 2026-10-20T13:00:00+08:00
+date: 2028-10-11T09:00:00+08:00
+updated: 2028-10-11T09:00:00+08:00
 author: cmdragon
 
 summary:

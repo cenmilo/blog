@@ -1,8 +1,8 @@
 ---
 url: /posts/faa42bafabed0c2da324d48c40022f98/
 title: 520 - 混合渲染站点的部署注意：generate 下用不了
-date: 2027-04-03T10:00:00+08:00
-updated: 2027-04-03T10:00:00+08:00
+date: 2028-03-03T09:00:00+08:00
+updated: 2028-03-03T09:00:00+08:00
 author: cmdragon
 
 summary: >-

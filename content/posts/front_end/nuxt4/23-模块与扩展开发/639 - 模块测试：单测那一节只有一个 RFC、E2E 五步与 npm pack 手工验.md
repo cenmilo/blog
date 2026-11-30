@@ -1,8 +1,8 @@
 ---
 url: /posts/65ace43aac9dc381548f8835343701d9/
 title: 639 - 模块测试：单测那一节只有一个 RFC、E2E 五步与 npm pack 手工验
-date: 2027-05-13T09:00:00+08:00
-updated: 2027-05-13T09:00:00+08:00
+date: 2028-06-30T09:00:00+08:00
+updated: 2028-06-30T09:00:00+08:00
 author: cmdragon
 
 summary: >-

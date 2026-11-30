@@ -1,8 +1,8 @@
 ---
 url: /posts/fc9214ebcf5191823391a5442c9b8502/
 title: 513 - 静态托管的两条路：generate 与不带服务端的构建
-date: 2027-04-01T09:00:00+08:00
-updated: 2027-04-01T09:00:00+08:00
+date: 2028-02-25T09:00:00+08:00
+updated: 2028-02-25T09:00:00+08:00
 author: cmdragon
 
 summary: >-

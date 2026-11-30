@@ -1,8 +1,8 @@
 ---
 url: /posts/20e144e461ca188bb6a32bd15cd22e9b/
 title: 642 - 模块的服务端兼容性：三个 variant 键、优先级规则与那张五行对照表
-date: 2027-05-14T09:00:00+08:00
-updated: 2027-05-14T09:00:00+08:00
+date: 2028-07-03T09:00:00+08:00
+updated: 2028-07-03T09:00:00+08:00
 author: cmdragon
 
 summary:

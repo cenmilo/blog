@@ -1,8 +1,8 @@
 ---
 url: /posts/241d479de7e9ff47887e4e5e908c67e7/
 title: 623 - Bridge 下的 Nitro 与 Vite：脚本换命令与那条 nitro 前置
-date: 2027-05-07T11:00:00+08:00
-updated: 2027-05-07T11:00:00+08:00
+date: 2028-06-14T09:00:00+08:00
+updated: 2028-06-14T09:00:00+08:00
 author: cmdragon
 
 summary: >-

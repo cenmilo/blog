@@ -1,8 +1,8 @@
 ---
 url: /posts/cfe3e0b47aad2bb956023214e61c7681/
 title: 633 - 模块定义文件长什么样：两种写法、五个键与 wrapper 的八条保证
-date: 2027-05-11T09:00:00+08:00
-updated: 2027-05-11T09:00:00+08:00
+date: 2028-06-24T09:00:00+08:00
+updated: 2028-06-24T09:00:00+08:00
 author: cmdragon
 
 summary:

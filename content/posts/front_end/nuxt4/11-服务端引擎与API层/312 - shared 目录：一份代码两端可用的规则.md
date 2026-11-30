@@ -1,8 +1,8 @@
 ---
 url: /posts/f0d29139b9dce92c543bfbf1322e40d5/
 title: 312 - shared 目录：一份代码两端可用的规则
-date: 2027-01-24T09:00:00+08:00
-updated: 2027-01-24T09:00:00+08:00
+date: 2027-08-08T09:00:00+08:00
+updated: 2027-08-08T09:00:00+08:00
 author: cmdragon
 
 summary:

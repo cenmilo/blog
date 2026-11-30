@@ -1,9 +1,11 @@
 ---
 url: /posts/3c1723de6b5ff50f42b78a1f70cc7a7c/
 title: 066 - shared：唯一能被两侧同时导入的位置，以及它的禁令
-date: 2026-11-03T09:00:00+08:00
-updated: 2026-11-03T09:00:00+08:00
+date: 2026-12-05T09:00:00+08:00
+updated: 2026-12-05T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary:
   摘要：shared/ 目录用来在 Vue 应用与 Nitro 服务器之间共享功能，官方给了两条前置事实：这个目录在 Nuxt v3.14+ 才可用，以及一条 important 级别的禁令——shared/ 里的代码不能导入任何 Vue 或 Nitro 代码。原因在"Why You Cannot Mix Vue and Nitro Code"那一节：Nuxt 构建两个独立的包——Vue 应用（客户端与服务端渲染）与 Nitro 服务器（API 路由、服务端中间件、服务端插件），它们各自独立打包并运行在不同上下文里，而 shared/ 里的代码会同时被用在两个包里，所以它两边都不能导入。把 Vue 侧代码引进 Nitro 的后果是组件与组合式函数需要 Vue 应用运行时、通常还需要 Nuxt 上下文（例如 useNuxtApp() 或 useRoute()），而这些在 Nitro 里都不存在，可能引发构建或运行时错误并把 Vue 应用的依赖拉进你的服务端包；反过来把服务端专用代码（Node API、Nitro 工具、服务端路由处理器）引进应用可能破坏客户端构建、在浏览器造成运行时错误，或把服务端逻辑泄漏进客户端包。至于 import type 跨边界"看起来能用"，官方说得很直：类型在编译期被擦除不会把运行时代码拉进另一个包，所以看起来也许可行，但仍要把共享类型放在 shared/types/，因为那里在两个上下文里都被自动导入。
@@ -25,13 +27,15 @@ tags:
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
+<img src="https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="066 封面：共享边界" alt="代码界面上的边界划分" style="max-width:100%;border-radius:8px;"/>
+
 065 那条两侧不许互引的禁令，官方把解释留在了这一页。`shared/` 是唯一的合法共用位置，但它自己有条更严的禁令。
 
-两条前置事实。使用 shared/ 目录来在 Vue 应用与 Nitro 服务器之间共享功能。shared/ 目录在 Nuxt v3.14+ 可用。shared/ 目录里的代码不能导入任何 Vue 或 Nitro 代码。
+`shared/` 的定位：用来在 Vue 应用与 Nitro 服务器之间共享功能。它有两条前置事实——这个目录在 Nuxt v3.14+ 才可用；里面的代码不能导入任何 Vue 或 Nitro 代码。
 
 这三句要连起来读，否则会觉得矛盾，既然它是给两侧共用的位置，为什么它自己谁都不能导入。答案在下一节。
 
-为什么不能混，两套包、两个上下文。官方这一节的标题就是问题本身，Why You Cannot Mix Vue and Nitro Code。Nuxt 构建两个独立的包，Vue 应用，客户端与服务端渲染，与 Nitro 服务器，API 路由、服务端中间件、服务端插件。它们独立打包并运行在不同的上下文里。`shared/` 目录里的代码会同时用在两个包里，所以它两边都不能导入。
+为什么不能混，两套包、两个上下文。这一节的标题就是问题本身，Why You Cannot Mix Vue and Nitro Code。Nuxt 构建两个独立的包，Vue 应用，客户端与服务端渲染，与 Nitro 服务器，API 路由、服务端中间件、服务端插件。它们独立打包并运行在不同的上下文里。`shared/` 目录里的代码会同时用在两个包里，所以它两边都不能导入。
 
 这段把 013 那句同一份代码跑两个地方精确化了，不是一份代码两个环境，而是两个独立构建产物，只是中间有一段可以重叠。
 
@@ -73,7 +77,7 @@ export default function (input: string) {
 }
 ```
 
-官方说，现在你可以在你的 Nuxt 应用与 `server/` 目录里使用自动导入的工具函数。
+现在你可以在你的 Nuxt 应用与 `server/` 目录里使用自动导入的工具函数。
 
 然后是两个文件的对照，这才是 `shared/` 的存在价值。
 
@@ -99,7 +103,7 @@ export default defineEventHandler((event) => {
 
 同一份格式化逻辑，浏览器里那份渲染与服务端那个接口用的是同一个函数，不会出现两边规则不一致。这正是 063 结尾那句要在 `server/api` 用 `app/utils` 是不行的之后唯一的正确去处。
 
-扫描范围，只有 `shared/utils` 与 `shared/types`。这一节的信息密度很高，官方给的规则与那棵树要一起读。只有 `shared/utils/` 与 `shared/types/` 目录里的文件会被自动导入。这两个目录的嵌套子目录里的文件不会被自动导入，除非你把这些目录同时加进 `imports.dirs` 与 `nitro.imports.dirs`。
+扫描范围：只有 `shared/utils/` 与 `shared/types/` 里的文件会被自动导入。规则与那棵树要一起读。这两个目录的嵌套子目录里的文件不会被自动导入，除非你把这些目录同时加进 `imports.dirs` 与 `nitro.imports.dirs`。
 
 ```bash [Directory Structure]
 -| shared/
@@ -124,7 +128,7 @@ export default defineEventHandler((event) => {
 
 只配一边会出现的症状很典型，页面里能用、`server/api` 里报找不到，或者反过来。这个因果是我按官方同时二字推出来的。
 
-其余文件怎么引，`#shared` 别名。官方原话，你在 `shared/` 文件夹里创建的其它任何文件，必须使用 `#shared` 别名手动导入，由 Nuxt 自动配置。
+其余文件怎么引，`#shared` 别名：你在 `shared/` 文件夹里创建的其它任何文件，必须使用 `#shared` 别名手动导入，由 Nuxt 自动配置。
 
 ```ts [Importing From #shared]
 // For files directly in the shared directory
@@ -137,7 +141,7 @@ import lower from '#shared/formatters/lower'
 import upper from '#shared/utils/formatters/upper'
 ```
 
-官方说，这个别名确保了你整个应用里一致的导入，无论导入方文件在哪里。
+这个别名确保了你整个应用里一致的导入，无论导入方文件在哪里。
 
 `#shared` 你也见过两次，051 那张默认别名表里 `"#shared": "/<rootDir>/shared"`，063 那张边界表里它是两侧共用的引用入口。
 

@@ -1,8 +1,8 @@
 ---
 url: /posts/d7b10eabc99250da8dec79bb893c1888/
 title: 271 - defineNuxtPlugin 的两种写法与 provide、hooks、env 三个键
-date: 2027-01-10T10:00:00+08:00
-updated: 2027-01-10T10:00:00+08:00
+date: 2027-06-28T09:00:00+08:00
+updated: 2027-06-28T09:00:00+08:00
 author: cmdragon
 
 summary:

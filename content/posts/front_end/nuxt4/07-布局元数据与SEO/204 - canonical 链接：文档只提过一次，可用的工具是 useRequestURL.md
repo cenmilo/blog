@@ -1,8 +1,8 @@
 ---
 url: /posts/6c0a3e6daff40cbeba83e2853449e491/
 title: 204 - canonical 链接：文档只提过一次，可用的工具是 useRequestURL
-date: 2026-12-19T09:00:00+08:00
-updated: 2026-12-19T09:00:00+08:00
+date: 2027-04-22T09:00:00+08:00
+updated: 2027-04-22T09:00:00+08:00
 author: cmdragon
 
 summary: >-

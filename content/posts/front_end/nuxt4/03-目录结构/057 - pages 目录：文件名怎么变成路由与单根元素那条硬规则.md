@@ -1,8 +1,8 @@
 ---
 url: /posts/813b7690007a7e0adf31a4de775ee56e/
 title: 057 - pages 目录：文件名怎么变成路由，以及单根元素那条硬规则
-date: 2026-10-31T09:00:00+08:00
-updated: 2026-10-31T09:00:00+08:00
+date: 2026-11-26T09:00:00+08:00
+updated: 2026-11-26T09:00:00+08:00
 author: cmdragon
 
 cover: https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg

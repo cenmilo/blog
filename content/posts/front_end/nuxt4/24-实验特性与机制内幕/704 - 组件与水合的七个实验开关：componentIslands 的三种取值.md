@@ -1,8 +1,8 @@
 ---
 url: /posts/3dbc9c2ea97341dba28d8b4b2ec083e8/
 title: 704 - 组件与水合的七个实验开关：componentIslands 的三种取值
-date: 2027-06-03T11:00:00+08:00
-updated: 2027-06-03T11:00:00+08:00
+date: 2028-09-03T09:00:00+08:00
+updated: 2028-09-03T09:00:00+08:00
 author: cmdragon
 
 summary:

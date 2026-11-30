@@ -1,0 +1,65 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="多屏代码的开发工位" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">nuxt.config 里有三个都叫构建的东西，混在一起的后果是配置写了不生效。这一篇把它们分开：打包器选哪个、服务端由谁产出、esbuild 那一节到底管什么。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">先把三条线画清楚</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">builder，打包你的应用 Vue 那一侧所用的构建器，顶层配置项。server.builder，打包你的应用服务端那一侧的构建器，server 节里唯一的子项。Nitro，<strong>可部署的服务端本身是由 Nitro 通过 @nuxt/nitro-server 产出的，不是由构建器产出的</strong>。构建器通过一个带类型的契约把自己的输出交给 Nitro，由 Nitro 打包成最终的 .output。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">所以，builder 换掉不会改变你的服务端运行时从哪来。这两件事分别归两个键管，写错位置是白写。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">builder：三个官方构建器和一条硬性前提。官方定义是 The builder to use for bundling the Vue part of your application。官方补充：Nuxt 为客户端应用支持多种构建器。默认使用 Vite，但可以切换到 webpack、Rspack，甚至提供一个自定义的构建器实现。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">类型：'vite' | 'webpack' | 'rspack' | string | { bundle: (nuxt: Nuxt) =&gt; Promise&lt;void&gt; }。默认："@nuxt/vite-builder"。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;// default - uses @nuxt/vite-builder<br/>&nbsp;&nbsp;// builder: 'vite',<br/>&nbsp;&nbsp;// uses @nuxt/webpack-builder<br/>&nbsp;&nbsp;// builder: 'webpack',<br/>&nbsp;&nbsp;// uses @nuxt/rspack-builder<br/>&nbsp;&nbsp;builder: 'rspack',<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这里有个必须单独记住的前提：官方原文是，<strong>如果你使用 webpack 或 rspack，你需要确保 @nuxt/webpack-builder 或 @nuxt/rspack-builder 被显式安装到你的项目中</strong>。换个字符串就完事，是不成立的。装完依赖再改配置，顺序反过来报的是找不到模块。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">自定义构建器与它的契约</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">写法一，内联对象。官方说明你可以通过传入一个带 bundle 函数的对象来提供自定义构建器。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;builder: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;async bundle (nuxt) {<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const entry = await resolvePath(resolve(nuxt.options.appDir, 'entry'))<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;await buildClient(nuxt, entry)<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (nuxt.options.ssr) { await buildServer(nuxt, entry) }<br/>&nbsp;&nbsp;&nbsp;&nbsp;},<br/>&nbsp;&nbsp;},<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">那句官方注释要读进去：真正的构建器远不止这几行。写法二，独立包，它应当导出一个 bundle 函数，然后你就可以在 nuxt.config.ts 里指定这个包名，builder: 'my-custom-builder'。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">接口本身长这样，唯一必需的方法是 bundle。另有一个可选的 setupWatcher：只有当用户通过 experimental.watcher: 'builder' 选入时，Nuxt 才调用它、而不是启动自己的开发文件监视器，好让构建器复用自己的监视器，并且构建器应当注册一个 nuxt.hook('close', ...) 来做清理。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">还有两条容易被忽略的官方注记。一，Nuxt 在 nuxt build 与 nuxt dev 期间各调用一次 bundle(nuxt)，时机是虚拟应用已经生成、build:before 钩子已经触发之后。Nuxt 会把你的 bundle 包一层，使得其中抛出的错误自动触发 build:error 钩子。二，只有三个官方构建器标识，@nuxt/vite-builder、@nuxt/webpack-builder、@nuxt/rspack-builder，会在 Nuxt 其他位置被按名字识别，用来做构建器特定的行为。自定义构建器仍然通过通用契约工作。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">构建器到底做哪些事，官方把职责列成了三条。一，打包客户端构建（浏览器包），以及在启用 SSR 时打包服务端构建（SSR 应用入口）。二，产出服务端运行时渲染与水合所需的产物：客户端清单、按组件的样式映射等等。三，在开发中，暴露一个开发服务器，并在构建变化时触发重载。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方还给了实现的分支范式：bundle 通常按 nuxt.options.dev 分支。生产环境把客户端和（若 nuxt.options.ssr）服务端构建跑完，把产物写入 nuxt.options.buildDir 并注册为构建输出。开发环境则设置开发服务器、启动一个 watch 构建、赋值 nuxt.server，并持续运行。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">至于要不要自己写一个，官方直接劝退：<strong>编写构建器是一个高级话题。大多数应用永远不需要自定义构建器</strong>，如果你只是想影响包的内容，一个注册了打包器插件的模块通常是正确的工具。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">独立配置文件是不被支持的</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这是很多人从别的项目搬过来的习惯：在项目根放一个 vite.config.ts。官方错误码 NUXT_B5004 就是给这件事的。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">Nuxt 在 nuxt.config 旁边发现独立的 vite.config 或 webpack.config 时会报这个错：<strong>Nuxt 内部管理打包器并且会忽略这些文件</strong>，它们通常是一次迁移或复制来的非 Nuxt 项目的遗留物。官方的解决方式是移进 nuxt.config 的对应键，然后删掉外部文件。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">对应关系：vite.config 移进 vite 键，webpack.config 移进 webpack 键，nitro.config 移进 nitro 键，postcss.config 移进 postcss 键。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;vite: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;// your Vite config here<br/>&nbsp;&nbsp;},<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">注意这条与 builder 的关系：无论选哪个构建器，它的配置都写在 nuxt.config 里，不存在换构建器就能用独立配置文件这条路。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">esbuild：不是开关，是共享选项</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">esbuild 这一节只有一个子项 options，官方的说明是配置 Nuxt 内部使用的、并传递给其他构建器（例如 Vite 或 webpack）的共享 esbuild 选项。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">四格默认值：esbuild.options.jsxFactory 默认 "h"，jsxFragment 默认 "Fragment"，target 默认 "esnext"，tsconfigRaw 类型 object、无默认值。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这四项解释了为什么换了构建器之后它们仍然有效：<strong>esbuild 在这里是被共享的转换层，不是构建器</strong>。你选 vite、webpack 还是 rspack，都不改变 Nuxt 内部用这几个 esbuild 选项这一事实，反过来，改 builder 也不会让这几格失效。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">其中 target 默认 "esnext" 是最值得注意的一格：它决定了 esbuild 转换时不为你降级语法，面向旧浏览器的兜底不在这一格，而在构建器那一侧。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">一张决策表。换成 webpack 或 Rspack，动 builder，并且先显式安装 @nuxt/webpack-builder / @nuxt/rspack-builder。调整 JSX 工厂、碎片名、转换 target，动 esbuild.options.*。改打包器的行为（插件、别名、构建选项），动 nuxt.config 里的 vite / webpack 键，不要放独立配置文件。换服务端那一侧的构建方式，动 server.builder（那仍是实验性的）。只是想让某个模块影响包内容，写模块注册打包器插件，而不是写构建器。</p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（088 节）的阅读笔记，builder 与 esbuild 规则以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

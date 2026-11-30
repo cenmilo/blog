@@ -1,8 +1,8 @@
 ---
 url: /posts/47724474a20ef0c8f9c50a7ab0120ee9/
 title: 593 - spaLoadingTemplate：有默认值却没有类型行，位置开关在实验特性页
-date: 2027-04-27T11:00:00+08:00
-updated: 2027-04-27T11:00:00+08:00
+date: 2028-05-15T09:00:00+08:00
+updated: 2028-05-15T09:00:00+08:00
 author: cmdragon
 
 summary: >-

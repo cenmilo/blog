@@ -1,8 +1,8 @@
 ---
 url: /posts/eed7df0f26a1719d48dad56cc803bb49/
 title: 607 - meta 标签迁移：三条步骤、十种可定制项与三种写法
-date: 2027-05-02T10:00:00+08:00
-updated: 2027-05-02T10:00:00+08:00
+date: 2028-05-29T09:00:00+08:00
+updated: 2028-05-29T09:00:00+08:00
 author: cmdragon
 
 summary:

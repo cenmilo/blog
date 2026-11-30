@@ -1,8 +1,8 @@
 ---
 url: /posts/b3a8fd83de8fc6b2132587440b434649/
 title: 098 - Teleport：Nuxt 里唯一有服务端支持的挂载点是哪一个
-date: 2026-11-13T11:00:00+08:00
-updated: 2026-11-13T11:00:00+08:00
+date: 2027-01-06T09:00:00+08:00
+updated: 2027-01-06T09:00:00+08:00
 author: cmdragon
 
 summary:

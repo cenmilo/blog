@@ -1,8 +1,8 @@
 ---
 url: /posts/3f15b4f0ecfb075322da93157c2ae358/
 title: 620 - Bridge 的 Composition API：shim 不覆盖的三个 composable 与两处 wrapper 移除
-date: 2027-05-06T11:00:00+08:00
-updated: 2027-05-06T11:00:00+08:00
+date: 2028-06-11T09:00:00+08:00
+updated: 2028-06-11T09:00:00+08:00
 author: cmdragon
 
 summary:

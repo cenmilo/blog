@@ -1,8 +1,8 @@
 ---
 url: /posts/d50fd6e2ac71f9eebaac9a27de2ac9a3/
 title: 675 - import.meta 在 Nuxt 里的八个运行时字段与两个构建期字段
-date: 2027-05-25T09:00:00+08:00
-updated: 2027-05-25T09:00:00+08:00
+date: 2028-08-05T09:00:00+08:00
+updated: 2028-08-05T09:00:00+08:00
 author: cmdragon
 
 summary:

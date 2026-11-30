@@ -1,8 +1,8 @@
 ---
 url: /posts/f5ad431283b9cff323b2167cb5f74c63/
 title: 654 - Kit 模板四函数：七字段模板对象、dependsOn 的三种写法与类型模板的上下文
-date: 2027-05-18T09:00:00+08:00
-updated: 2027-05-18T09:00:00+08:00
+date: 2028-07-15T09:00:00+08:00
+updated: 2028-07-15T09:00:00+08:00
 author: cmdragon
 
 summary: >-

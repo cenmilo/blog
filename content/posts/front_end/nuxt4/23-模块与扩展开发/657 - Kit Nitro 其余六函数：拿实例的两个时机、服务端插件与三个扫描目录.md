@@ -1,8 +1,8 @@
 ---
 url: /posts/29645b0536ce926faea1a2716ce5e7f4/
 title: 657 - Kit Nitro 其余六函数：拿实例的两个时机、服务端插件与三个扫描目录
-date: 2027-05-19T09:00:00+08:00
-updated: 2027-05-19T09:00:00+08:00
+date: 2028-07-18T09:00:00+08:00
+updated: 2028-07-18T09:00:00+08:00
 author: cmdragon
 
 summary:

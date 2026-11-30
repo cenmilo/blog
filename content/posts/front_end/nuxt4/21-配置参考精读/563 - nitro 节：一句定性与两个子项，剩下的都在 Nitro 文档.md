@@ -1,8 +1,8 @@
 ---
 url: /posts/2f30a9469696654ebb92735874b83aae/
 title: 563 - nitro 节：一句定性与两个子项，剩下的都在 Nitro 文档
-date: 2027-04-17T11:00:00+08:00
-updated: 2027-04-17T11:00:00+08:00
+date: 2028-04-15T09:00:00+08:00
+updated: 2028-04-15T09:00:00+08:00
 author: cmdragon
 
 summary: >-

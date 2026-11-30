@@ -1,8 +1,8 @@
 ---
 url: /posts/08c68f0046570fb7bc352a578ec50f52/
 title: 187 - useHead：静态对象、反应式字段与那个说不清的返回值
-date: 2026-12-13T10:00:00+08:00
-updated: 2026-12-13T10:00:00+08:00
+date: 2027-04-05T09:00:00+08:00
+updated: 2027-04-05T09:00:00+08:00
 author: cmdragon
 
 summary: >-

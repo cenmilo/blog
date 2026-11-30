@@ -1,8 +1,8 @@
 ---
 url: /posts/77a4d6857029a698271a34c4511a5277/
 title: 548 - app 节剩下的八个键：root、spaLoader 与 teleport 三组定制
-date: 2027-04-12T11:00:00+08:00
-updated: 2027-04-12T11:00:00+08:00
+date: 2028-03-31T09:00:00+08:00
+updated: 2028-03-31T09:00:00+08:00
 author: cmdragon
 
 summary: >-

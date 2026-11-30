@@ -1,8 +1,8 @@
 ---
 url: /posts/718999952499fc9d3a58bbcd20cc4096/
 title: 145 - preloadRouteComponents：手动预取与为什么不 await
-date: 2026-11-29T10:00:00+08:00
-updated: 2026-11-29T10:00:00+08:00
+date: 2027-02-22T09:00:00+08:00
+updated: 2027-02-22T09:00:00+08:00
 author: cmdragon
 
 summary:

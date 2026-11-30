@@ -1,9 +1,11 @@
 ---
 url: /posts/41281857c43ef6e43b2d5a57d2641170/
 title: 064 - assets 与 public：一个会被构建改写，一个原样提供
-date: 2026-11-02T10:00:00+08:00
-updated: 2026-11-02T10:00:00+08:00
+date: 2026-12-03T09:00:00+08:00
+updated: 2026-12-03T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary:
   摘要：Nuxt 用两个目录处理样式表、字体或图片这类资源，官方给的分工是：public/ 的内容按原样在服务器根路径提供，app/assets/ 则按约定存放你希望构建工具（Vite 或 webpack）去处理的文件。public 页对结果的描述是"其中的文件在根路径提供且不被构建过程修改，适合必须保住名字的文件（例如 robots.txt）或大概率不会变的（例如 favicon.ico）"；assets 那一节则说明构建工具会"转换原始文件，主要出于性能或缓存目的（例如样式表压缩或浏览器缓存失效）"，并且明确"没有自动扫描功能，你也可以给它用别的名字"，引用方式是 ~/assets/ 路径，且 Nuxt 不会把 app/assets 里的文件以 /assets/my-file.png 这样的静态 URL 提供。最有价值的一节是关于静态与动态 src 的差别：模板里写成字符串字面量的 src 会被构建工具改写成一个运行时 helper——public 路径会被包一层以便渲染时应用 app.baseURL，bundled 路径则额外变成一个解析到带哈希输出文件的 import；而用 :src 在运行时拼出来的值对构建工具是不透明的，字符串原样使用，所以 :src="`~/assets/img/${name}.png`" 不工作，运行时拼出的 /img/${name}.png 也不会被加上 app.baseURL 前缀。
@@ -25,13 +27,15 @@ tags:
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
+<img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="064 封面：静态资源" alt="桌面上的开发工作区" style="max-width:100%;border-radius:8px;"/>
+
 图片放哪个目录这件事，多数人是靠试出来的。官方其实给了两节判据加一节机制，读完就不必试了。而机制那一节里有一个坑，几乎每个写动态图片列表的人都会撞。
 
 官方给的分工，一句话版。Nuxt 使用两个目录来处理样式表、字体或图片这类资源。`public/` 目录的内容按原样，as-is，在服务器根路径提供。`app/assets/` 目录按约定包含你希望构建工具，Vite 或 webpack，处理的每一个资源。
 
 一句是原样提供，一句是交给构建工具处理。这就是这一篇的全部主线。
 
-`public/`，保住名字的那一批。官方原话，包含在 `public/` 目录里的文件在根路径提供，且不被构建过程修改。这适合必须保住自己名字的文件，例如 `robots.txt`，或者大概率不会变的文件，例如 `favicon.ico`。
+`public/`，保住名字的那一批。包含在 `public/` 目录里的文件在根路径提供，且不被构建过程修改。适合必须保住自己名字的文件，例如 `robots.txt`，或者大概率不会变的文件，例如 `favicon.ico`。
 
 ```bash [Directory structure]
 -| public/
@@ -61,9 +65,9 @@ useSeoMeta({
 </template>
 ```
 
-官方说，例如，引用 `public/img/` 目录里的一张图片文件，它在静态 URL `/img/nuxt.png` 可用。
+例如引用 `public/img/` 里的一张图片，它在静态 URL `/img/nuxt.png` 可用。
 
-官方跟着一条 tip，这在 Nuxt 2 里被称为 `static/` 目录。
+tip：这在 Nuxt 2 里被称为 `static/` 目录。
 
 这一句对读旧资料有用，`static/` 就是今天的 `public/`，617 到 629 讲迁移时会再遇到这类改名。
 
@@ -71,7 +75,7 @@ useSeoMeta({
 
 转换与缓存失效这两个词解释了为什么这类文件的名字会变，哈希进文件名了。
 
-然后是三条容易被误读的事实。
+这一节有三条容易被误读的事实。
 
 按约定，Nuxt 使用 `app/assets/` 目录来存放这些文件，但这个目录没有自动扫描功能，你也可以给它用别的名字。
 
@@ -86,7 +90,7 @@ useSeoMeta({
 </template>
 ```
 
-官方跟着一条 note，Nuxt 不会把 `app/assets/` 目录里的文件以 `/assets/my-file.png` 这样的静态 URL 提供。如果你需要一个静态 URL，请使用 `public/` 目录。
+note：Nuxt 不会把 `app/assets/` 目录里的文件以 `/assets/my-file.png` 这样的静态 URL 提供。如果你需要一个静态 URL，请使用 `public/` 目录。
 
 这三条合起来是一组很有用的判据。
 
@@ -110,9 +114,7 @@ useSeoMeta({
 
 官方接着说，因为 `app.baseURL` 是在运行时应用的，所以即使 base URL 只在部署时才知道，例如通过 `NUXT_APP_BASE_URL` 设置，静态的 public 路径依然能工作，而且无论这个文件是否真的被构建处理，它都能工作。这种解析只发生在构建工具看得见的那些字面路径上。
 
-这三句话里有三个可执行结论。
-
-两种路径都会被改写，但改写的结果不同，public 路径加上 `baseURL`，assets 路径除了加 `baseURL` 还变成哈希后的 import。
+这两种路径都会被改写，但改写的结果不同，public 路径加上 `baseURL`，assets 路径除了加 `baseURL` 还变成哈希后的 import。
 
 子路径部署时静态 public 路径仍然正确，因为 `baseURL` 是运行时才套上去的，016、029 讲过的 `NUXT_APP_BASE_URL` 场景。
 
@@ -152,7 +154,7 @@ const imageUrl = computed(() => `/img/${props.name}.png`)
 </template>
 ```
 
-官方说，`public/` 里的文件保留它们原本的文件名。
+`public/` 里的文件保留它们原本的文件名。
 
 解法二，Vite，可能的文件是有限个，显式列出 import。
 
@@ -178,7 +180,7 @@ const logoUrl = (await logos[props.theme]()).default
 </template>
 ```
 
-官方说，每一个 import 都有一个字面路径，所以 Vite 在构建期能找到这两个文件，同时在运行时只加载被选中的那个模块。
+每一个 import 都有一个字面路径，所以 Vite 在构建期能找到这两个文件，同时在运行时只加载被选中的那个模块。
 
 解法三，Vite，一个目录里很多同扩展名的文件，用变量 dynamic import 或 glob。
 
@@ -189,7 +191,7 @@ async function getImageUrl (name: string) {
 }
 ```
 
-官方说，在这个例子里只有文件名可以是动态的。把目录与扩展名留在 import 里，Vite 才能在构建期找到那些可能的文件。
+在这个例子里只有文件名可以是动态的。把目录与扩展名留在 import 里，Vite 才能在构建期找到那些可能的文件。
 
 复杂模式或需要一张可用文件的映射表时，用 `import.meta.glob`。
 
@@ -210,7 +212,7 @@ async function getImageUrl (name: string) {
 }
 ```
 
-官方说，glob 导入默认是懒加载的。如果必须同步拿到这些 URL，添加 `eager: true`。
+glob 导入默认是懒加载的。如果必须同步拿到这些 URL，添加 `eager: true`。
 
 ```ts
 const images = import.meta.glob<string>('./assets/img/*.{png,jpg,svg}', {
@@ -220,9 +222,9 @@ const images = import.meta.glob<string>('./assets/img/*.{png,jpg,svg}', {
 })
 ```
 
-官方接着说，每一个匹配的资源仍然会被包含进构建输出。懒加载按需加载每个匹配项，而 eager 的 glob 会一次性加载所有匹配项，可能增大你的初始 JavaScript 体积，或把小资源内联进来。
+每一个匹配的资源仍然会被包含进构建输出。懒加载按需加载每个匹配项，而 eager 的 glob 会一次性加载所有匹配项，可能增大你的初始 JavaScript 体积，或把小资源内联进来。
 
-最后那条警告值得单独记住，在服务端渲染的标记里使用某个懒导入的 URL 之前，请先 await 它。Vite 的 `new URL(..., import.meta.url)` 模式与 SSR 不兼容。
+最后一条警告单独记一下：在服务端渲染的标记里使用某个懒导入的 URL 之前，请先 await 它。Vite 的 `new URL(..., import.meta.url)` 模式与 SSR 不兼容。
 
 ## 自查
 

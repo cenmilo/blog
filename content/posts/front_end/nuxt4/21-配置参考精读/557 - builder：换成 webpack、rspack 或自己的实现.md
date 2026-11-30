@@ -1,8 +1,8 @@
 ---
 url: /posts/6871b64ec97e73b3f64873ebf1897471/
 title: 557 - builder：换成 webpack、rspack 或自己的实现
-date: 2027-04-15T11:00:00+08:00
-updated: 2027-04-15T11:00:00+08:00
+date: 2028-04-09T09:00:00+08:00
+updated: 2028-04-09T09:00:00+08:00
 author: cmdragon
 
 summary: >-

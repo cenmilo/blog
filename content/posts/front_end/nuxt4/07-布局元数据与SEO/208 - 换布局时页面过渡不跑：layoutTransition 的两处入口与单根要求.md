@@ -1,8 +1,8 @@
 ---
 url: /posts/9820eb1e2257bf93b4ecb26c3bcdbb2d/
 title: 208 - 换布局时页面过渡不跑：layoutTransition 的两处入口与单根要求
-date: 2026-12-20T10:00:00+08:00
-updated: 2026-12-20T10:00:00+08:00
+date: 2027-04-26T09:00:00+08:00
+updated: 2027-04-26T09:00:00+08:00
 author: cmdragon
 
 summary: >-

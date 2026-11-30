@@ -1,9 +1,11 @@
 ---
 url: /posts/146b5ac6fa1e2dbf2bfd799dcf5a182c/
 title: 086 - serverDir 与 server 节：服务端目录归哪个基准、改名会牵动什么
-date: 2026-11-09T11:00:00+08:00
-updated: 2026-11-09T11:00:00+08:00
+date: 2026-12-25T09:00:00+08:00
+updated: 2026-12-25T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary:
   摘要：服务端目录由顶层配置项 serverDir 决定，官方给了三句话——它存放 Nitro 的 routes、middleware 和 plugins；相对路径以 rootDir 为基准而不是 srcDir；类型 string、默认值 /<rootDir>/server。这带来一个新手最容易踩空的地方：dir 那一节的九个键（app、assets、layouts、middleware、modules、pages、plugins、public、shared）默认全是 app/... 或根下的目录，压根没有 server，所以你只改 srcDir 时 server/ 并不会跟着挪，官方 server 页面里也因此一律把它写成 ~~(这里指 rootDir)/server/api/hello.ts。改名会牵动五样东西：四类自动注册的文件、/api 前缀、中间件"不得返回或响应"的限制、只能服务端内用的 #server 别名，以及 server/types 的自动导入和 tsconfig 里覆盖 server 文件夹的 project reference。而 server 这一节只有一个子项 builder：默认 @nuxt/nitro-server（提供独立的 Nitro 集成），"nitro" 与 "vite" 是 @nuxt/nitro-server 和 @nuxt/vite-server 的简写，后者仍是实验性的纯 Vite 实现，且"不带任何服务端运行时"，server routes、除 prerender 外的 route rules、内联样式与 server components 都不可用，官方还明确警告这个选项供内部使用、API 未定稿。
@@ -25,11 +27,13 @@ tags:
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
+<img src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="086 封面：服务端目录" alt="彩色光点构成的代码画面" style="max-width:100%;border-radius:8px;"/>
+
 前面讲 `server/` 里该放什么。这一篇讲它归谁管：目录名能不能改、改完会牵连到哪几处，以及 `nuxt.config` 里那个只有一格的 `server` 节到底能做什么。
 
 `serverDir` 官方就三句话。
 
-| 官方原话的要点 | 内容 |
+| 官方给出的要点 | 内容 |
 | --- | --- |
 | 它是什么 | 定义应用的服务端目录，Nitro 的 routes、middleware 和 plugins 放在这里 |
 | 相对谁 | 如果给的是相对路径，它相对于你的 `rootDir` |

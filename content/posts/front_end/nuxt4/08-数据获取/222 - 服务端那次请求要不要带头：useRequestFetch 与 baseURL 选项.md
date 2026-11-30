@@ -1,8 +1,8 @@
 ---
 url: /posts/1befab184398b8f0c78369847014956c/
 title: 222 - 服务端那次请求要不要带头：useRequestFetch 与 baseURL 选项
-date: 2026-12-25T09:00:00+08:00
-updated: 2026-12-25T09:00:00+08:00
+date: 2027-05-10T09:00:00+08:00
+updated: 2027-05-10T09:00:00+08:00
 author: cmdragon
 
 summary: >-

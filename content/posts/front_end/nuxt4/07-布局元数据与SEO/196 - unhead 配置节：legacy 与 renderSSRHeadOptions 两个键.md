@@ -1,8 +1,8 @@
 ---
 url: /posts/8997f22e52e5cbbbd5fdc21c7456216e/
 title: 196 - unhead 配置节：legacy 与 renderSSRHeadOptions 两个键
-date: 2026-12-16T10:00:00+08:00
-updated: 2026-12-16T10:00:00+08:00
+date: 2027-04-14T09:00:00+08:00
+updated: 2027-04-14T09:00:00+08:00
 author: cmdragon
 
 summary: >-

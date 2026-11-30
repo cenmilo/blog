@@ -1,8 +1,8 @@
 ---
 url: /posts/e43f9782b663c6cd70863d046293debb/
 title: 643 - Nuxt Kit 定位：模块专用、esm-only、装它要注意的两条版本线
-date: 2027-05-14T10:00:00+08:00
-updated: 2027-05-14T10:00:00+08:00
+date: 2028-07-04T09:00:00+08:00
+updated: 2028-07-04T09:00:00+08:00
 author: cmdragon
 
 summary:

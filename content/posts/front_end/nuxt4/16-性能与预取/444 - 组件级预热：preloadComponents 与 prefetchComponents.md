@@ -1,8 +1,8 @@
 ---
 url: /posts/27873c4c744d3974e13e77adb0946719/
 title: 444 - 组件级预热：preloadComponents 与 prefetchComponents
-date: 2027-03-09T09:00:00+08:00
-updated: 2027-03-09T09:00:00+08:00
+date: 2027-12-18T09:00:00+08:00
+updated: 2027-12-18T09:00:00+08:00
 author: cmdragon
 
 summary:

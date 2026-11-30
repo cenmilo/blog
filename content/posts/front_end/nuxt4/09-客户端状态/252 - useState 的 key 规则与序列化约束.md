@@ -1,8 +1,8 @@
 ---
 url: /posts/f297fbf074edf0fa6a6cfb445b2ac313/
 title: 252 - useState 的 key 规则与序列化约束
-date: 2027-01-04T09:00:00+08:00
-updated: 2027-01-04T09:00:00+08:00
+date: 2027-06-09T09:00:00+08:00
+updated: 2027-06-09T09:00:00+08:00
 author: cmdragon
 
 summary: >-

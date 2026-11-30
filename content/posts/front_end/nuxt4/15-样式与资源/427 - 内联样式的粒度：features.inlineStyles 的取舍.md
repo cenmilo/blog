@@ -1,8 +1,8 @@
 ---
 url: /posts/b14eea783e90f8b774cb15ab2db1e3c3/
 title: 427 - 内联样式的粒度：features.inlineStyles 的取舍
-date: 2027-03-03T10:00:00+08:00
-updated: 2027-03-03T10:00:00+08:00
+date: 2027-12-01T09:00:00+08:00
+updated: 2027-12-01T09:00:00+08:00
 author: cmdragon
 
 summary: >-

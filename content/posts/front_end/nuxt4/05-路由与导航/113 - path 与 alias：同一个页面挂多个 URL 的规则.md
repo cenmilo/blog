@@ -1,8 +1,8 @@
 ---
 url: /posts/38fd669b5ee9ab0915eec4339776673e/
 title: 113 - path 与 alias：同一个页面挂多个 URL 的规则
-date: 2026-11-18T11:00:00+08:00
-updated: 2026-11-18T11:00:00+08:00
+date: 2027-01-21T09:00:00+08:00
+updated: 2027-01-21T09:00:00+08:00
 author: cmdragon
 
 summary: >-

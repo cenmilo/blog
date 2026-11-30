@@ -1,8 +1,8 @@
 ---
 url: /posts/72710f7f6edce3a34e2727b0d1f52c80/
 title: 612 - 构建工具迁移：四件默认工具、build 配置被忽略与四步清理
-date: 2027-05-04T09:00:00+08:00
-updated: 2027-05-04T09:00:00+08:00
+date: 2028-06-03T09:00:00+08:00
+updated: 2028-06-03T09:00:00+08:00
 author: cmdragon
 
 summary: >-

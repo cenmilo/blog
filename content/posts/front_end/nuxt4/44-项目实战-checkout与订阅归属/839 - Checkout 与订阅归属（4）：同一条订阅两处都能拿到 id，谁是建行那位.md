@@ -1,8 +1,8 @@
 ---
 url: /posts/4cdb53d89d2635073d08506cd7c0c438/
 title: 839 - Checkout 与订阅归属（4）：同一条订阅两处都能拿到 id，谁是建行那位
-date: 2026-11-05T12:00:00+08:00
-updated: 2026-11-05T12:00:00+08:00
+date: 2029-01-16T09:00:00+08:00
+updated: 2029-01-16T09:00:00+08:00
 author: cmdragon
 
 summary:

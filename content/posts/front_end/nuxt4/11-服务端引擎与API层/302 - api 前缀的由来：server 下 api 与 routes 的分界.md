@@ -1,8 +1,8 @@
 ---
 url: /posts/02e7ca954e096ce0eeab2d1075c2dc18/
 title: 302 - api 前缀的由来：server 下 api 与 routes 的分界
-date: 2027-01-20T11:00:00+08:00
-updated: 2027-01-20T11:00:00+08:00
+date: 2027-07-29T09:00:00+08:00
+updated: 2027-07-29T09:00:00+08:00
 author: cmdragon
 
 summary:

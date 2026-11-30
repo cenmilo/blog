@@ -1,8 +1,8 @@
 ---
 url: /posts/cb215d178b9400162afcb93ca61e24db/
 title: 101 - NuxtRouteAnnouncer：路由切换要播报给屏幕阅读器
-date: 2026-11-14T11:00:00+08:00
-updated: 2026-11-14T11:00:00+08:00
+date: 2027-01-09T09:00:00+08:00
+updated: 2027-01-09T09:00:00+08:00
 author: cmdragon
 
 summary:

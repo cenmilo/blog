@@ -1,0 +1,103 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="屏幕上的函数代码" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">061 那节我抄过官方一句建议，强烈推荐改用 composables，而不是提供 helper。这一篇就讲这个被推荐的位置本身，app/composables/ 与 app/utils/。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">先给结论，这两条目录的规则是一样的，官方在 utils 页用 tip 写死了这句话。所以这一篇讲一套规则加一条差别。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">两个定位</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">composables/ 目录用来自动导入你的 Vue 组合式函数，utils/ 目录用来自动导入你的工具函数。app/utils/ 的主要目的是在你的 Vue 组合式函数与其它自动导入的工具函数之间，允许一个语义上的区分。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">读准这句主要目的，<strong>utils/ 没有额外的技术能力</strong>，它只是把你的函数分成两类放。官方在 utils 页的 tip 里再确认了一遍：app/utils/ 的自动导入如何工作、以及如何扫描，与 app/composables/ 目录完全相同。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">名字从哪来</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">两种导出方式。第一种是具名导出，导出的名字就是要用的名字。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">// app/composables/useFoo.ts<br/>export const useFoo = () =&gt; {<br/>&nbsp;&nbsp;return useState('foo', () =&gt; 'bar')<br/>}</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">第二种是默认导出，名字来自文件名。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">// use-foo.ts or composables/useFoo.ts<br/>// It will be available as useFoo()<br/>export default function () {<br/>&nbsp;&nbsp;return useState('foo', () =&gt; 'bar')<br/>}</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">注释里那句是关键，use-foo.ts 或 useFoo.ts 两种文件名，都以 useFoo() 可用，也就是文件名去掉扩展名后的 camelCase 形式。<strong>连字符版本会被转成驼峰</strong>，就这么简单。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">用法，.js、.ts、.vue 文件里都能直接用。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;!-- app/app.vue --&gt;<br/>&lt;script setup lang="ts"&gt;<br/>const foo = useFoo()<br/>&lt;/script&gt;<br/><br/>&lt;template&gt;<br/>&nbsp;&nbsp;&lt;div&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;{{ foo }}<br/>&nbsp;&nbsp;&lt;/div&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">utils/ 那边官方给的两个例子，形态与上面完全对应。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">// utils/index.ts<br/>export const { format: formatNumber } = Intl.NumberFormat('en-GB', {<br/>&nbsp;&nbsp;notation: 'compact',<br/>&nbsp;&nbsp;maximumFractionDigits: 1,<br/>})</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">// utils/random-entry.ts or utils/randomEntry.ts<br/>export default function (arr: Array&lt;any&gt;) {<br/>&nbsp;&nbsp;return arr[Math.floor(Math.random() * arr.length)]<br/>}</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;!-- app/app.vue --&gt;<br/>&lt;template&gt;<br/>&nbsp;&nbsp;&lt;p&gt;{{ formatNumber(1234) }}&lt;/p&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">第一个例子还顺手说明了具名导出可以是从对象上解构重命名出来的，format: formatNumber，自动导入拿到的名字是 formatNumber。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">没有额外的响应式</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这条澄清最重要：官方用 note 写了一整段，因为它推翻一个常见假设。<strong>app/composables/ 目录不会为你的代码提供任何额外的响应式能力</strong>。composables 内部的任何响应式都是通过 Vue 的 Composition API 机制实现的，例如 ref 与 reactive。响应式代码也不受 app/composables/ 目录的边界限制，你可以在应用里任何需要它的地方使用响应式特性。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">放进这个目录不会让一个函数变成响应式的，009 那篇里 composables 目录的价值是自动导入，不是响应式。响应式来自 ref 与 reactive，跟目录无关。反过来也成立，需要响应式时不必把代码塞进这个目录。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">类型与那个报错</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">类型住在 <strong>.nuxt/imports.d.ts</strong>。官方的说法是，Nuxt 在底层会自动生成这个文件来声明这些类型，并且你必须运行 nuxt prepare、nuxt dev 或 nuxt build，Nuxt 才会生成它们。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">note 说：如果你在没有运行开发服务器的情况下创建一个 composable，TypeScript 会抛出一个错误，例如 <strong>Cannot find name 'useBar'.</strong></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这就是 031、035 那条链在这两个目录上的具体表现。类型住在 .nuxt/imports.d.ts，.nuxt 是生成目录，052 讲过。生成时机是 prepare、dev、build 三条，035 讲过。症状被官方点名了，刚写完 useBar() 就报 Cannot find name，先跑一次 nuxt prepare，别怀疑你代码写错了。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">05</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">扫描与嵌套</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方这一节标题就是 How Files Are Scanned。Nuxt 只扫描 app/composables/ 目录顶层的文件。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">-| composables/<br/>---| index.ts&nbsp;&nbsp;&nbsp;&nbsp;// scanned<br/>---| useFoo.ts&nbsp;&nbsp;&nbsp;// scanned<br/>---| nested/<br/>-----| utils.ts&nbsp;&nbsp;// not scanned</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">所以只有 app/composables/index.ts 与 app/composables/useFoo.ts 会被搜索以用于导入。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">注意这里与 060、061 的措辞差异，中间件与插件那两节说的是顶层文件或子目录里的 index 文件，而这一节的树里 nested/utils.ts 明确标 not scanned，并且 index.ts 被扫描的位置是顶层。<strong>别把三处的规则类推成完全一样</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">要嵌套也能自动导入，官方给了两条路并标了推荐：重新导出它们（recommended），或者配置扫描器以包含嵌套目录。</p>
+
+<p style="font-size:15px;font-weight:bold;color:#3f3f3f;margin:0 0 10px;">路线一，从顶层 index.ts 再导出一层：</p>
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">// app/composables/index.ts<br/>// Enables auto import for this export<br/>export { utils } from './nested/utils.ts'</p>
+
+<p style="font-size:15px;font-weight:bold;color:#3f3f3f;margin:0 0 10px;">路线二，用 imports.dirs 扩扫描范围：</p>
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;imports: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;dirs: [<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// 只扫顶层 composables<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'~/composables',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// 认下层 index 文件，限定四种扩展名<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'~/composables/*/index.{ts,js,mjs,mts}',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// 全递归<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'~/composables/**',<br/>&nbsp;&nbsp;&nbsp;&nbsp;],<br/>&nbsp;&nbsp;},<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这三行注释正好是三种粒度，从窄到宽，只扫顶层、只认往下层的 index 文件且限定四种扩展名、全递归。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">** 那一档我建议你谨慎，它把整个子树都变成自动导入来源，名字冲突面会随之变大，156、159 讲冲突与扫描顺序。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">两个官方示例，一个套娃，一个取插件注入。组合式函数里用另一个组合式函数，靠的就是自动导入本身。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">// app/composables/test.ts<br/>export const useFoo = () =&gt; {<br/>&nbsp;&nbsp;const nuxtApp = useNuxtApp()<br/>&nbsp;&nbsp;const bar = useBar()<br/>}</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">在组合式函数里访问插件注入的东西：</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export const useHello = () =&gt; {<br/>&nbsp;&nbsp;const nuxtApp = useNuxtApp()<br/>&nbsp;&nbsp;return nuxtApp.$hello<br/>}</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这第二条正好把 061 那条建议落地了，官方在插件那一节让你别到处 provide，而如果确实有一个注入项要读，这一节给的做法是把它包进一个 composable，useHello() 内部读 nuxtApp.$hello，调用侧见到的仍然是一个明确的函数。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">06</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">边界与类型放置</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">边界那条 important，分量比看起来重：<strong>这些 utils 只在你的应用的 Vue 那一部分可用，只有 server/utils 会在 server/ 目录里被自动导入</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">对照着读这三行就够了。app/composables/ 与 app/utils/ 里的东西，应用的 Vue 侧能自动导入，组件、组合式函数、插件、页面。server/utils/ 里的东西，服务端能自动导入，也就是 server/ 目录。shared/ 里的东西，两侧都能，066 专讲。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">我在 server/api 里调用刚写的 app/utils 函数，报找不到，按官方这句，这就是正确行为，不是配置坏了。需要两侧共用的东西，位置在 shared/。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">类型也分三处放，utils 页最后那条 tip 回答了一个非常具体的问题——我的类型该放哪。应用专用类型放在 <strong>app/types/</strong>，服务端专用类型放在 <strong>server/types/</strong>，两侧共享的类型放在 <strong>shared/types/</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这三个位置与上面那张谁能导入表是一一对应的。</p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（063 节）的阅读笔记，自动导入规则以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

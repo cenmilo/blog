@@ -1,8 +1,8 @@
 ---
 url: /posts/abd199edff755d7c1d0561e3a92cd831/
 title: 246 - 刷新与导航：refreshNuxtData、key 与保活组件的竞态
-date: 2027-01-02T09:00:00+08:00
-updated: 2027-01-02T09:00:00+08:00
+date: 2027-06-03T09:00:00+08:00
+updated: 2027-06-03T09:00:00+08:00
 author: cmdragon
 
 summary:

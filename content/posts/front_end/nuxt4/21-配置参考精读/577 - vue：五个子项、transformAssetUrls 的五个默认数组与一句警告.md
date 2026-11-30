@@ -1,8 +1,8 @@
 ---
 url: /posts/89a6e85688a343138c92d90c6565caf0/
 title: 577 - vue：五个子项、transformAssetUrls 的五个默认数组与一句警告
-date: 2027-04-22T10:00:00+08:00
-updated: 2027-04-22T10:00:00+08:00
+date: 2028-04-29T09:00:00+08:00
+updated: 2028-04-29T09:00:00+08:00
 author: cmdragon
 
 summary:

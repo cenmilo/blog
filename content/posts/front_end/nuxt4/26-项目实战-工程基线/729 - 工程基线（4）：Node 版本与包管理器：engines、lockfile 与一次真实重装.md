@@ -1,8 +1,8 @@
 ---
 url: /posts/a84cfdb58daaff6ae84f184fd57a8e46/
 title: 729 - 工程基线（4）：Node 版本与包管理器：engines、lockfile 与一次真实重装
-date: 2026-10-18T12:00:00+08:00
-updated: 2026-10-18T12:00:00+08:00
+date: 2028-09-28T09:00:00+08:00
+updated: 2028-09-28T09:00:00+08:00
 author: cmdragon
 
 summary:

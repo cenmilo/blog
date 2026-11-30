@@ -1,8 +1,8 @@
 ---
 url: /posts/042bd18201da43ea40b4ff75d9c81742/
 title: 423 - 图片优化的入口：NuxtImg 与 NuxtPicture
-date: 2027-03-02T09:00:00+08:00
-updated: 2027-03-02T09:00:00+08:00
+date: 2027-11-27T09:00:00+08:00
+updated: 2027-11-27T09:00:00+08:00
 author: cmdragon
 
 summary:

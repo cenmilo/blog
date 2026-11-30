@@ -1,8 +1,8 @@
 ---
 url: /posts/91e256d9c4f612b72514efa19403d702/
 title: 363 - 多环境配置演练：dev、staging、prod 三套
-date: 2027-02-10T09:00:00+08:00
-updated: 2027-02-10T09:00:00+08:00
+date: 2027-09-28T09:00:00+08:00
+updated: 2027-09-28T09:00:00+08:00
 author: cmdragon
 
 summary:

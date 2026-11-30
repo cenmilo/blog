@@ -1,9 +1,11 @@
 ---
 url: /posts/5552c8846d2a0f6d6fcd6bb842c8a2d4/
 title: 087 - buildDir：把生成目录挪到别处会牵动谁
-date: 2026-11-10T09:00:00+08:00
-updated: 2026-11-10T09:00:00+08:00
+date: 2026-12-26T09:00:00+08:00
+updated: 2026-12-26T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1522252234503-e356532cafd5?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary:
   摘要：buildDir 定义"你的 Nuxt 构建文件放在哪个目录"，默认 /<rootDir>/.nuxt，官方给出的改动理由只有一句——很多工具假定 .nuxt 是个隐藏目录（因为它以点开头），如果这对你造成了问题，可以用这个选项阻止。但要清楚有多少东西读着它：nuxt cleanup 删的"构建目录"就是它（官方原话是 .nuxt unless buildDir says otherwise）；Kit 的模板接口在没给 dst 时按 filename 与 nuxt 的 buildDir 生成目标路径；writeTypes 生成的 tsconfig.json 写进项目 buildDir；hooks 的官方示例直接 path.join(builder.nuxt.options.buildDir, 'extra-file')；构建器指南里生产构建把产物写到 nuxt.options.buildDir，并给出 resolve(nuxt.options.buildDir, 'dist/server') 这样的取法，而开发期产物通常挂在内存源上、并不是从 buildDir 读。最容易被忽略的一刀是 typesDir：官方写它"默认取你的 buildDir"，同时又强调两者是分开的，目的是让项目根 tsconfig.json 引用的那些配置在 Nuxt 到别处构建时依然留在原位——所以只改 buildDir 时生成的类型仍留在 .nuxt，而根 tsconfig 里那四条引用是硬写成 ./.nuxt/tsconfig.app.json 之类的。
@@ -25,11 +27,13 @@ tags:
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
+<img src="https://images.unsplash.com/photo-1522252234503-e356532cafd5?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="087 封面：buildDir" alt="戴耳机的开发者坐在屏幕前" style="max-width:100%;border-radius:8px;"/>
+
 前面有一整篇讲这个目录里生成了什么文件。这一篇只解决一个动作：把它挪走。看起来就是一行配置，实际上有一串东西读着它，其中最容易被漏掉的那个还牵扯到类型。
 
 `buildDir` 官方只有两句话。
 
-| 官方原话 | 内容 |
+| 官方原文 | 内容 |
 | --- | --- |
 | 它是什么 | 定义你的 Nuxt 构建文件将被放置的目录 |
 | 什么时候用 | 很多工具假定 `.nuxt` 是隐藏目录（因为它以 `.` 开头）。如果这造成了问题，你可以用这个选项来阻止 |
@@ -70,7 +74,7 @@ export default defineNuxtConfig({
 
 关键的一刀：`buildDir` 与 `typesDir` 是分开的。`typesDir` 的官方定义连着给了三句，第三句最要紧。
 
-| 官方原话（逐句） | 含义 |
+| 官方原文（逐句） | 含义 |
 | --- | --- |
 | 定义放置生成的类型和 `tsconfig.json` 文件的目录 | 类型有自己专属的目录选项 |
 | 它默认取你的 `buildDir` | 不改时，类型和构建产物在同一个目录 |
@@ -110,7 +114,7 @@ export default defineNuxtConfig({
 })
 ```
 
-这时候根 `tsconfig.json` 里那四条指向 `.nuxt/` 的引用就成了你要核对的东西，它们是硬写成 `.nuxt` 的，而官方对这个文件的告诫是：不建议直接修改此文件的内容，因为这样做可能覆盖 Nuxt 或其他模块依赖的重要设置。请通过 `nuxt.config.ts` 来扩展它。换句话说，能改的入口是配置而不是那个文件，`typescript.tsConfig` 与逐上下文的覆盖项才是官方给的口子。
+这时候根 `tsconfig.json` 里那四条指向 `.nuxt/` 的引用就成了你要核对的东西，它们是硬写成 `.nuxt` 的，而官方对这个文件的告诫是：不建议直接修改此文件的内容，因为这样做可能覆盖 Nuxt 或其他模块依赖的重要设置。请通过 `nuxt.config.ts` 来扩展它。所以能改的入口是配置而不是那个文件，`typescript.tsConfig` 与逐上下文的覆盖项才是官方给的口子。
 
 所以 `typesDir` 属于能不动就别动的那一类：动它收益是目录整齐，代价是类型链路可能整条断掉，而断掉的表现是编辑器一片红、`nuxt typecheck` 找不到东西，跟改动本身看起来毫无关系。
 

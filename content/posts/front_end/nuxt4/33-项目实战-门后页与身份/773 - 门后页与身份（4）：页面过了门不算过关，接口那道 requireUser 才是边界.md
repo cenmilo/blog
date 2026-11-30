@@ -1,8 +1,8 @@
 ---
 url: /posts/9618f5556119d463bc99ead5317e820c/
 title: 773 - 门后页与身份（4）：页面过了门不算过关，接口那道 requireUser 才是边界
-date: 2026-10-25T12:00:00+08:00
-updated: 2026-10-25T12:00:00+08:00
+date: 2028-11-11T09:00:00+08:00
+updated: 2028-11-11T09:00:00+08:00
 author: cmdragon
 
 summary:

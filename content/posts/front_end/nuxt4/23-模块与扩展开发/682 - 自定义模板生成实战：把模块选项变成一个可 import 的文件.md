@@ -1,8 +1,8 @@
 ---
 url: /posts/b134beac720cdd8c0efbe0bb06deba71/
 title: 682 - 自定义模板生成实战：把模块选项变成一个可 import 的文件
-date: 2027-05-27T10:00:00+08:00
-updated: 2027-05-27T10:00:00+08:00
+date: 2028-08-12T09:00:00+08:00
+updated: 2028-08-12T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/e20324ece94e195d028f02fa7cc5fa84/
 title: 619 - Bridge 的 TypeScript：删两个模块、extends 生成的 tsconfig 与 TS5083
-date: 2027-05-06T10:00:00+08:00
-updated: 2027-05-06T10:00:00+08:00
+date: 2028-06-10T09:00:00+08:00
+updated: 2028-06-10T09:00:00+08:00
 author: cmdragon
 
 summary: >-

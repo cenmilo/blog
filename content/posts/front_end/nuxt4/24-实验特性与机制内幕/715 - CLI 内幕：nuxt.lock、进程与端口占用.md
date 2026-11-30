@@ -1,8 +1,8 @@
 ---
 url: /posts/a340547181d0e4bfa66cfc688c67ea90/
 title: 715 - CLI 内幕：nuxt.lock、进程与端口占用
-date: 2027-06-07T10:00:00+08:00
-updated: 2027-06-07T10:00:00+08:00
+date: 2028-09-14T09:00:00+08:00
+updated: 2028-09-14T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,0 +1,53 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="键盘与屏幕上的代码界面" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">我改了文件，页面没变。这句话在 Nuxt 里其实有三种不同的病，文件没被盯着、事件被吞了、需要的是重启而不是热替换。这一篇的 watch 与 watchers 分别治前两种，第三种在 033 已经讲过。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">watch：基准是 srcDir</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方的原文是，watch 属性让你定义那些模式发生变化时会重启 Nuxt 开发服务器的模式。它是一个字符串或正则的数组。<strong>字符串应当是绝对路径，或者相对于 srcDir（以及任何图层的 srcDir）。正则则会针对相对于项目 srcDir（以及任何图层 srcDir）的路径进行匹配</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这一条最重要的信息是基准，srcDir。对照 079 那张表，srcDir、serverDir、typesDir、modulesDir 全是相对 rootDir，只有 watch 是相对 srcDir。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这就是一个真实的坑，默认 srcDir 是 app，051，所以你想盯 server/ 或 shared/ 里的东西，基准不是你以为的那一层，写 watch: ['../some-dir'] 这种从 app/ 往上退的路径会出现。这一句是我按基准是 srcDir、默认值是 app 这两个官方事实推出的写法后果。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">还有一半信息在括号里，以及任何图层的 srcDir，068 讲过图层可以有与标准应用相同的结构，这里官方明确，图层的 srcDir 也在同一套基准之内。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">watchers：三个子项各治一类</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方的表述是，watchers 属性让你覆盖 watchers 的配置在你的 nuxt.config 里。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">一，watchers.chokidar。官方写的是，直接传给 chokidar 的选项。官方在这一节列了两项，默认值都是 true。ignoreInitial，初始扫描时不逐个触发事件。ignorePermissionErrors，忽略权限错误。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">ignorePermissionErrors: true 这一条值得展开一句风险提示，官方在这里只给键名与默认值，下面这句是我按默认值方向给的使用提醒，<strong>它默认会安静地吞掉权限错误</strong>。而在两类场景里，权限错误恰恰是文件根本没法被监视的原因，容器或挂载卷，032 那份 mounts 把 node_modules 挂成卷，以及跨文件系统。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">于是这条排查动作成立，热重载莫名不工作、且你不在裸文件系统上时，把 ignorePermissionErrors 设成 false 试一次，让错误显示出来而不是被忽略。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">二，watchers.rewatchOnRawEvents。官方的原文是，一个事件类型数组，当收到这些事件时，会让 watcher 重启。这条是给某些文件系统在 raw 事件模式下才发得出来的情况准备的，官方在这里只给这一句定义，没列事件类型清单，所以我照原样给你，不补取值。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">三，watchers.webpack。官方写的是，直接传给 webpack 的 watchOptions。aggregateTimeout，类型 number，默认 1000。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这一项有前提，它属于 webpack builder，088 讲构建器可切换、默认是 Vite。默认那 1000 毫秒就是把短时间内的多次改动聚合成一次重建。你留在 Vite 上，默认，这一项不影响你，这一句是官方直传给 webpack 的字面含义，不是新规则。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">第三类没反应：要的是 restart</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">033 抄过、072 又用了一次的那段。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">当 dev 服务器 reload 或 restart 时，它会说明是什么引起的，而 nuxt.config 的变化还会列出真正不同的那些键。<strong>reload 原地发生，restart 替换进程，这是 nuxt.config 或已安装依赖的变化所需要的</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">加上 072 那四个触发完全重启的文件，nuxt.config、.env、.nuxtignore、.nuxtrc，判断链条就完整了。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">一张分诊表，改文件没反应时按顺序查。分诊顺序是我的组织，每一格的内容都是官方原文。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">终端里没有任何因为什么重启的说明，查该文件是否在监听范围内，需要 watch 加一条，依据是 watch 的定义。加进 watch 了但仍不生效，查基准写错了，watch 相对 srcDir 不是 rootDir，依据是那句相对于 srcDir 以及任何图层的 srcDir。容器或挂载卷里莫名其妙不监视，查 watchers.chokidar.ignorePermissionErrors，默认 true 会忽略权限错误。初始那批事件重复触发，查 watchers.chokidar.ignoreInitial，默认 true。改 nuxt.config、装依赖之后要新进程，这是 restart 的活，不是热替换。只想验证一次到底有没有被重编译，033 的 shift-r，清空缓存后重启，必要时 040 cleanup 加 035 prepare。用 webpack 时批量改动只重建一次，查 watchers.webpack.aggregateTimeout，默认 1000ms。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">慢，不是没触发</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">顺手一条，Windows 的慢不是这里的配置问题。023 抄过官方那两条 Windows 建议，HMR 很慢可以试 WSL，官方措辞是可能会解决一些性能问题，以及地址栏用 127.0.0.1 代替 localhost:3000，官方标注的是浏览器侧的慢 DNS 解析。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">慢不等于不触发。这两件事别混，没反应查这一篇，很慢查那两条。</p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（084 节）的阅读笔记，watch 配置规则以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

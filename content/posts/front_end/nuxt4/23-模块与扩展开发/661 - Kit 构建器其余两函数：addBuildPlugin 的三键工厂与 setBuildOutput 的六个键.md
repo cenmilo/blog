@@ -1,8 +1,8 @@
 ---
 url: /posts/fe05bc55f994835f6fdec40f722955a6/
 title: 661 - Kit 构建器其余两函数：addBuildPlugin 的三键工厂与 setBuildOutput 的六个键
-date: 2027-05-20T10:00:00+08:00
-updated: 2027-05-20T10:00:00+08:00
+date: 2028-07-22T09:00:00+08:00
+updated: 2028-07-22T09:00:00+08:00
 author: cmdragon
 
 summary:

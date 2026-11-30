@@ -1,8 +1,8 @@
 ---
 url: /posts/7938e6a6f4ca31d3bf5d99cf6b28f286/
 title: 448 - payload 体积控制：renderJsonPayloads 与 payloadExtraction
-date: 2027-03-10T10:00:00+08:00
-updated: 2027-03-10T10:00:00+08:00
+date: 2027-12-22T09:00:00+08:00
+updated: 2027-12-22T09:00:00+08:00
 author: cmdragon
 
 summary: >-

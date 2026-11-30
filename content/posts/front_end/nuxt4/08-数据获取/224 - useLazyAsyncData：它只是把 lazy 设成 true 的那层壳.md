@@ -1,8 +1,8 @@
 ---
 url: /posts/e300bbe403fd30662d151c20daebfa83/
 title: 224 - useLazyAsyncData：它只是把 lazy 设成 true 的那层壳
-date: 2026-12-25T11:00:00+08:00
-updated: 2026-12-25T11:00:00+08:00
+date: 2027-05-12T09:00:00+08:00
+updated: 2027-05-12T09:00:00+08:00
 author: cmdragon
 
 summary:

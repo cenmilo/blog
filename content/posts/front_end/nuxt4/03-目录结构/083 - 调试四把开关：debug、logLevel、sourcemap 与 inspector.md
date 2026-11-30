@@ -1,9 +1,11 @@
 ---
 url: /posts/eca694ab81a4c778e97f7a8391d0b755/
 title: 083 - 调试四把开关：debug、logLevel、sourcemap 与 inspector
-date: 2026-11-08T11:00:00+08:00
-updated: 2026-11-08T11:00:00+08:00
+date: 2026-12-22T09:00:00+08:00
+updated: 2026-12-22T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary: >-
   摘要：官方把"看不清 Nuxt 内部发生了什么"这件事拆成四把互相独立的开关。debug 设为 true 打开调试模式，官方对它的描述是"目前它会打印服务端的钩子名与耗时，并在浏览器里也打印钩子的参数"，类型是 boolean、默认 false，还可以设成一个对象来只开指定选项。logLevel 是构建日志的级别，类型 string、默认 "info"，官方特别写明"在 CI 里或没有 TTY 时默认降为 'silent'，并且这个值在 Vite 里被当作 'silent' 使用、在 webpack 里被当作 'none'"——这就是 CI 日志突然安静的原因。sourcemap 默认是 { server: true, client: false }，可以按 server 与 client 分别设 true、false 或 'hidden'，官方对 'hidden' 的定义是"生成 sourcemaps 但不在最终产物里包含引用"；而 Debugging 页的说法是 sourcemap 默认对服务端构建开启、对客户端在 dev 模式开启。第三把是命令行上的 --inspect，Debugging 页与 dev 命令页都给了一条件重要限制：Node.js 与 Chrome 进程必须运行在同一平台上，在 Docker 里不生效。第四把是 IDE 配置，官方给了 VS Code 与 JetBrains 两份，共同点是两条配置（client: chrome 指向 http://localhost:3000 与 server: nuxt 指向 node_modules/nuxt/bin/nuxt.mjs 传 dev 参数）再加一条 compound 把它们合起来。
@@ -25,9 +27,11 @@ tags:
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="083 封面：调试开关" alt="团队在屏幕前调试代码" style="max-width:100%;border-radius:8px;"/>
+
 050-089 收尾这四篇讲生成物。这一篇先讲怎么看清它们，官方把调试拆成四把互相独立的开关，用错一把就会白等一次构建。
 
-第一把，`debug`，看钩子。官方原话，设为 `true` 以启用调试模式。目前，它会打印服务端的钩子名与耗时，并在浏览器里也打印钩子的参数。你也可以把它设成一个对象，以启用特定的调试选项。类型 boolean，默认值 false。
+第一把，`debug`，看钩子。官方的原文是，设为 `true` 以启用调试模式。目前，它会打印服务端的钩子名与耗时，并在浏览器里也打印钩子的参数。你也可以把它设成一个对象，以启用特定的调试选项。类型 boolean，默认值 false。
 
 两个词要抓住。
 
@@ -35,13 +39,13 @@ tags:
 
 钩子名与耗时，这条覆盖的正是 019 那条生命周期链，你想知道哪一步慢，它给的是钩子级数据。这与 043 的 `nuxt analyze`，量产物、037 的 `--profile`，量构建，是三个不同工具。
 
-第二把，`logLevel`，决定你看不看得见。官方原话，构建日志的级别。在 CI 里或当一个 TTY 不可用时，默认为 `silent`，并且这个值在 Vite 里被用作 `silent`、在 webpack 里被用作 `none`。类型 string，默认值 `info`。
+第二把，`logLevel`，决定你看不看得见。官方的原文是，构建日志的级别。在 CI 里或当一个 TTY 不可用时，默认为 `silent`，并且这个值在 Vite 里被用作 `silent`、在 webpack 里被用作 `none`。类型 string，默认值 `info`。
 
 这一条解释了一个非常具体的现象，本地有日志，CI 上什么都没有。官方给的答案是自动降级。
 
 第二半句还带出一条 builder 相关的差别，088 会讲构建器可切换，同一个 Nuxt 配置值，会被翻译成不同构建器各自的取值。
 
-第三把，`sourcemap`，决定报错能不能定位到你写的代码。官方原话，配置是否为服务端和或客户端包生成 sourcemaps，以及如何生成。如果设为一个单独的布尔值，该值同时应用于 server 与 client。此外，`hidden` 选项对 server 与 client 都可用。
+第三把，`sourcemap`，决定报错能不能定位到你写的代码。官方的原文是，配置是否为服务端和或客户端包生成 sourcemaps，以及如何生成。如果设为一个单独的布尔值，该值同时应用于 server 与 client。此外，`hidden` 选项对 server 与 client 都可用。
 
 | 取值 | 官方说明 |
 | --- | --- |
@@ -66,7 +70,7 @@ Debugging 页那句与它对照着读。Sourcemaps 默认对你的服务端构�
 
 第四把，命令行 `--inspect`。Debugging 页给的命令与解释。
 
-官方原话，你可以使用 Node inspector 来调试 Nuxt 的服务端。
+官方的原文是，你可以使用 Node inspector 来调试 Nuxt 的服务端。
 
 ```bash
 nuxt dev --inspect

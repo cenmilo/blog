@@ -1,8 +1,8 @@
 ---
 url: /posts/124addee2f72b4d48ee63716feffa8f6/
 title: 460 - 错误有四个来源：Vue 渲染、启动、Nitro 服务端、JS chunk
-date: 2027-03-14T10:00:00+08:00
-updated: 2027-03-14T10:00:00+08:00
+date: 2028-01-03T09:00:00+08:00
+updated: 2028-01-03T09:00:00+08:00
 author: cmdragon
 
 summary:

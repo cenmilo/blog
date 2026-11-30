@@ -1,8 +1,8 @@
 ---
 url: /posts/1f7e8c6ce9c2d6aafa3a0aac6f67e0dd/
 title: 152 - 关闭自动导入的三个开关：autoImport、scan 与 components dirs
-date: 2026-12-01T11:00:00+08:00
-updated: 2026-12-01T11:00:00+08:00
+date: 2027-03-01T09:00:00+08:00
+updated: 2027-03-01T09:00:00+08:00
 author: cmdragon
 
 summary: >-

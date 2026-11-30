@@ -1,8 +1,8 @@
 ---
 url: /posts/39e988cc831b4a53fa4a81f74a19f9cb/
 title: 703 - 路由与类型的八个实验开关：strictRouteTypes 必须配 routeTypedFetch
-date: 2027-06-03T10:00:00+08:00
-updated: 2027-06-03T10:00:00+08:00
+date: 2028-09-02T09:00:00+08:00
+updated: 2028-09-02T09:00:00+08:00
 author: cmdragon
 
 summary:

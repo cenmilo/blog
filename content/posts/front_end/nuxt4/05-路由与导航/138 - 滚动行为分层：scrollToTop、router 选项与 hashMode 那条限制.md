@@ -1,8 +1,8 @@
 ---
 url: /posts/65a5bda851b78b3a0804c3ddfa58f03d/
 title: 138 - 滚动行为分层：scrollToTop、router 选项与 hashMode 那条限制
-date: 2026-11-27T09:00:00+08:00
-updated: 2026-11-27T09:00:00+08:00
+date: 2027-02-15T09:00:00+08:00
+updated: 2027-02-15T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/85041fb63edb1bf9267bd29d431935a2/
 title: 753 - 用户表与会话表（4）：后面两份迁移各加了什么：两种 ON DELETE 的分工
-date: 2026-10-22T12:00:00+08:00
-updated: 2026-10-22T12:00:00+08:00
+date: 2028-10-22T09:00:00+08:00
+updated: 2028-10-22T09:00:00+08:00
 author: cmdragon
 
 summary:

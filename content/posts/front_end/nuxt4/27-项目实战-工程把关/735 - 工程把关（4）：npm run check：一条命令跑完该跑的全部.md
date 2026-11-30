@@ -1,8 +1,8 @@
 ---
 url: /posts/0d6e2831aa652f4351a188e1a385f7cd/
 title: 735 - 工程把关（4）：npm run check：一条命令跑完该跑的全部
-date: 2026-10-19T12:00:00+08:00
-updated: 2026-10-19T12:00:00+08:00
+date: 2028-10-04T09:00:00+08:00
+updated: 2028-10-04T09:00:00+08:00
 author: cmdragon
 
 summary:

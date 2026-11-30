@@ -1,8 +1,8 @@
 ---
 url: /posts/3958d9d48af59ff67511e890be4c7014/
 title: 522 - CDN 与静态资源路径：buildAssetsDir 与 cdnURL
-date: 2027-04-04T09:00:00+08:00
-updated: 2027-04-04T09:00:00+08:00
+date: 2028-03-05T09:00:00+08:00
+updated: 2028-03-05T09:00:00+08:00
 author: cmdragon
 
 summary: >-

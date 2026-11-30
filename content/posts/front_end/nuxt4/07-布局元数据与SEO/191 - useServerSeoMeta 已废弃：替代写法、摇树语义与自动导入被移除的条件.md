@@ -1,8 +1,8 @@
 ---
 url: /posts/73d3b014d07c14f9e18cb52e09bf07f4/
 title: 191 - useServerSeoMeta 已废弃：替代写法、摇树语义与自动导入被移除的条件
-date: 2026-12-14T11:00:00+08:00
-updated: 2026-12-14T11:00:00+08:00
+date: 2027-04-09T09:00:00+08:00
+updated: 2027-04-09T09:00:00+08:00
 author: cmdragon
 
 summary: >-

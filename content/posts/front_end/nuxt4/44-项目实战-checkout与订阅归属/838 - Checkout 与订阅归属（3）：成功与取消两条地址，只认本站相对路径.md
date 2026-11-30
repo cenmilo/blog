@@ -1,8 +1,8 @@
 ---
 url: /posts/6b0b1ce272b250a866ff870649731cb8/
 title: 838 - Checkout 与订阅归属（3）：成功与取消两条地址，只认本站相对路径
-date: 2026-11-05T11:00:00+08:00
-updated: 2026-11-05T11:00:00+08:00
+date: 2029-01-15T09:00:00+08:00
+updated: 2029-01-15T09:00:00+08:00
 author: cmdragon
 
 summary:

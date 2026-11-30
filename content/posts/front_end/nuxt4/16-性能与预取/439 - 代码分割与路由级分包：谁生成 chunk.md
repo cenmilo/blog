@@ -1,8 +1,8 @@
 ---
 url: /posts/c0e282be35d9df4036fe954533c777ce/
 title: 439 - 代码分割与路由级分包：谁生成 chunk
-date: 2027-03-07T10:00:00+08:00
-updated: 2027-03-07T10:00:00+08:00
+date: 2027-12-13T09:00:00+08:00
+updated: 2027-12-13T09:00:00+08:00
 author: cmdragon
 
 summary: >-

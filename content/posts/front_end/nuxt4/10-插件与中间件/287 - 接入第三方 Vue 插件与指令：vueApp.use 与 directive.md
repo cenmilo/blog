@@ -1,8 +1,8 @@
 ---
 url: /posts/31238240f04cba5ae74e738a1d6b7eb1/
 title: 287 - 接入第三方 Vue 插件与指令：vueApp.use 与 directive
-date: 2027-01-15T11:00:00+08:00
-updated: 2027-01-15T11:00:00+08:00
+date: 2027-07-14T09:00:00+08:00
+updated: 2027-07-14T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/51529ab0d0e03903f1f803f040ea0828/
 title: 186 - head 的三处入口：静态配置、反应式 composable 与模板组件
-date: 2026-12-13T09:00:00+08:00
-updated: 2026-12-13T09:00:00+08:00
+date: 2027-04-04T09:00:00+08:00
+updated: 2027-04-04T09:00:00+08:00
 author: cmdragon
 
 summary: >-

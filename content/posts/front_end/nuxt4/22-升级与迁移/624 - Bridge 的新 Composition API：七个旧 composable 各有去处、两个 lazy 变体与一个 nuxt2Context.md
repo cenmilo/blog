@@ -1,8 +1,8 @@
 ---
 url: /posts/80879c898f1318238eaf286927b25410/
 title: 624 - Bridge 的新 Composition API：七个旧 composable 各有去处、两个 lazy 变体与一个 nuxt2Context
-date: 2027-05-08T09:00:00+08:00
-updated: 2027-05-08T09:00:00+08:00
+date: 2028-06-15T09:00:00+08:00
+updated: 2028-06-15T09:00:00+08:00
 author: cmdragon
 
 summary:

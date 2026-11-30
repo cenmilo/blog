@@ -1,8 +1,8 @@
 ---
 url: /posts/b234bffc61ecdf9b56bf75938a8dc80b/
 title: 622 - Bridge 下的 meta 与运行时配置：head 搬到 app.head 与 runtimeConfig 要配好 nitro
-date: 2027-05-07T10:00:00+08:00
-updated: 2027-05-07T10:00:00+08:00
+date: 2028-06-13T09:00:00+08:00
+updated: 2028-06-13T09:00:00+08:00
 author: cmdragon
 
 summary: >-

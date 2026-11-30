@@ -1,8 +1,8 @@
 ---
 url: /posts/89c1fcd66e4d2e0a3695d9de85d143ca/
 title: 650 - Kit 页面三函数：extendPages 必须原地改、extendRouteRules 与 addRouteMiddleware
-date: 2027-05-16T11:00:00+08:00
-updated: 2027-05-16T11:00:00+08:00
+date: 2028-07-11T09:00:00+08:00
+updated: 2028-07-11T09:00:00+08:00
 author: cmdragon
 
 summary:

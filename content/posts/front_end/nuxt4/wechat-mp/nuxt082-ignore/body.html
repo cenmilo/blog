@@ -1,0 +1,67 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="办公桌上的笔记本电脑与代码" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">078 末尾我留了三个名字。这一篇兑现它们，ignore、ignorePrefix、ignoreOptions，三份配置，作用域完全不同。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">先给结论，默认那九条 glob 里，藏着一份哪些目录不属于你的应用的官方名单。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">三者不是一回事</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">ignore，比 ignorePrefix 更可定制，所有匹配 ignore 数组里 glob 模式的文件，在构建时都会被忽略，作用域全局、由 glob 决定，默认九条。ignorePrefix，只有四个目录里的文件按文件名前缀忽略，作用域是 app/pages/、app/layouts/、app/middleware/、public/，默认 "-"。ignoreOptions，把选项直接传给 node-ignore，Nuxt 用来忽略文件的实现，无默认值。.nuxtignore 文件，构建阶段忽略 rootDir 里的文件，一行一个 glob，见 078。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">ignore 与 .nuxtignore 是同一族，数组对比文件，ignorePrefix 是另一族，就地打标，ignoreOptions 是第三个维度，改规则引擎的行为。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">默认那九条 glob</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方给的 ignore 默认值，类型 array。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">[<br/>&nbsp;&nbsp;"**/*.stories.{js,cts,mts,ts,jsx,tsx}",<br/>&nbsp;&nbsp;"**/*.{spec,test}.{js,cts,mts,ts,jsx,tsx}",<br/>&nbsp;&nbsp;"**/*.d.{cts,mts,ts}",<br/>&nbsp;&nbsp;"**/*.d.vue.{cts,mts,ts}",<br/>&nbsp;&nbsp;"**/.{pnpm-store,vercel,netlify,output,git,cache,data}",<br/>&nbsp;&nbsp;"**/*.sock",<br/>&nbsp;&nbsp;".nuxt/analyze",<br/>&nbsp;&nbsp;".nuxt",<br/>&nbsp;&nbsp;"**/-*.*"<br/>]</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">分四类看。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">一，测试与故事文件，第 1、2 条。*.stories.* 与 *.spec.*、*.test.*，这些不该被注册成组件或页面。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">二，类型声明，第 3、4 条。**/*.d.{cts,mts,ts} 与 **/*.d.vue.{cts,mts,ts}，.d. 这种纯类型文件不进构建。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">三，工具与生成目录，第 5、7、8 条。第 5 条最有信息量。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">**/.{pnpm-store,vercel,netlify,output,git,cache,data}</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">它把 .output、.cache、.data、.git、pnpm-store、vercel、netlify 一次列进同一个花括号。对照 077 那份 .gitignore 清单，同样的名字，.output、.data、.cache，在两份名单里都出现，<strong>一份是别提交，这一份是别扫描</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">第 7、8 条则是 .nuxt/analyze 与 .nuxt 本身，框架不会去扫描自己的生成目录。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">四，两类杂项，第 6、9 条。**/*.sock 是套接字文件，**/-*.* 则是任何路径下、文件名以 - 开头的文件。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">第 9 条与下面 ignorePrefix 的默认值 - 是同一意图的两份表达，差别就在作用域，**/-*.* 是全局 glob，而 ignorePrefix 只写那四个目录。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">ignorePrefix：只管四个目录</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方这一句的限定词很关键，我完整抄。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方的原文是，<strong>app/pages/、app/layouts/、app/middleware/ 与 public/ 目录里的任何文件，如果它的文件名以 ignorePrefix 指定的前缀开头，就会在构建过程中被忽略</strong>。其意图是防止某些文件在构建后的应用里被处理或被提供出去。默认情况下 ignorePrefix 被设为 -，也就是忽略任何以 - 开头的文件。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">三个可执行结论。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">它只管这四个目录。所以 app/components/-Draft.vue 不会因为这个前缀被忽略，官方列的四个目录里没有 components/，这一句是我按那份四目录清单得到的判断，官方没有额外说明为什么不含它。要排除组件，用 ignore 数组或 .nuxtignore，078。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">public/ 也在名单里，这条与 064 呼应，public/ 是原样提供、不被构建修改的位置，所以那里不想被提供出去的文件，只能靠文件名前缀或 ignore 规则挡掉。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">默认前缀是 -，所以 -draft.vue、-helper.ts 这类命名是官方支持的就地禁用手法。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">ignoreOptions，与怎么选</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方写的是，把选项直接传给 node-ignore，Nuxt 用来忽略文件的实现。官方给的示例只有一条。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;ignoreOptions: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;ignorecase: false,<br/>&nbsp;&nbsp;},<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这一条能推出一件有用的事，<strong>默认的忽略匹配是不区分大小写的</strong>，否则不需要给你一条把它关掉的示例。所以 Ignore.vue 与 ignore.vue 在默认设置下会命中同一条规则。官方在这里没有明说默认值，只给了 ignorecase: false 这个例子，这一句是我按示例方向推的判断。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">三个入口怎么选。某个页面、布局、中间件暂时不生效，文件名加 - 前缀，依据是 ignorePrefix 默认值与作用域。public/ 里某个文件不要被提供，加 - 前缀或 ignore 一条 glob，四个目录含 public/。某类文件全局别扫，例如 **/*.fixture.ts，用 ignore 数组，所有匹配 glob 模式的文件在构建时都会被忽略。只想排除 rootDir 下某几个具体文件，.nuxtignore 一行一个模式，078。大小写匹配行为，ignoreOptions，传给 node-ignore。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">注意最后一行的分层，.nuxtignore 是文件、ignore 是数组，两者都能表达 glob，差别是前者随项目单独一个文件、后者写在 nuxt.config 里，078 那条 tip 就是把这三个键并列给你的。</p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（082 节）的阅读笔记，ignore 配置规则以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

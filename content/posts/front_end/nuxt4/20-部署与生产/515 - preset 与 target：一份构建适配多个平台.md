@@ -1,8 +1,8 @@
 ---
 url: /posts/668d9f2dbd15d4f55e9340725dbee726/
 title: 515 - preset 与 target：一份构建适配多个平台
-date: 2027-04-01T11:00:00+08:00
-updated: 2027-04-01T11:00:00+08:00
+date: 2028-02-27T09:00:00+08:00
+updated: 2028-02-27T09:00:00+08:00
 author: cmdragon
 
 summary:

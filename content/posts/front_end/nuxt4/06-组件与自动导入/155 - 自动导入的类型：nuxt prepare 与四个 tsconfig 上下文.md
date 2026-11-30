@@ -1,8 +1,8 @@
 ---
 url: /posts/5b0046a23aac588f4fd0a143339b0ebc/
 title: 155 - 自动导入的类型：nuxt prepare 与四个 tsconfig 上下文
-date: 2026-12-02T11:00:00+08:00
-updated: 2026-12-02T11:00:00+08:00
+date: 2027-03-04T09:00:00+08:00
+updated: 2027-03-04T09:00:00+08:00
 author: cmdragon
 
 summary: >-

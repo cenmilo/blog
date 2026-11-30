@@ -1,0 +1,116 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="暗色键盘上的代码界面" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">025 我让你记住标签名就是文件名。那是一句简化说法。这一篇给它补上真正的规则，路径也在名字里，而你能用三种方式干预这件事。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">自动导入</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">先说这条性质：<strong>components/ 目录就是放所有 Vue 组件的地方</strong>，Nuxt 会自动导入这里的任何组件，连同你使用的任何模块所注册的组件。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">例子就是最常见的那个形态。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">-| components/<br/>---| AppFooter.vue<br/>---| AppHeader.vue</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;template&gt;<br/>&nbsp;&nbsp;&lt;div&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;AppHeader /&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;NuxtPage /&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;AppFooter /&gt;<br/>&nbsp;&nbsp;&lt;/div&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">AppHeader.vue 与 AppFooter.vue 都不用 import。025 那时说的「标签名就是文件名」，指的就是这种平铺形态。真正的规则在下一节，路径也参与名字。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">名字生成与圆括号分组</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">名字怎么生成：组件放在嵌套目录里时，比如 components/base/foo/Button.vue，<strong>名字基于它自己的路径目录与文件名，重复的段会被去掉</strong>，得到 &lt;BaseFooButton /&gt;。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">配套有条 note：为了清晰，建议组件的文件名与它的名字匹配，上面那个例子可以把 Button.vue 重命名为 BaseFooButton.vue。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">我踩过这个的坑，项目里 base/foo/Button.vue、base/bar/List.vue 一多，有人随手再建一个 foo 目录，名字就撞了。官方这条建议本质是在防名字撞车。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">想分组但不动名字，就用<strong>圆括号目录</strong>：components/base/(foo)/Button.vue 的名字会跳过分组目录，结果是 &lt;BaseButton /&gt;。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">-| components/<br/>---| base/<br/>-----| (foo)/<br/>-------| Button.vue</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">058 讲路由分组时也是圆括号、也不进 URL，这里是同一思想的组件版：括号里是给人看的组织，框架不认。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">三种干预手段</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">干预命名的手段有三个，各管一段。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;"><strong>圆括号目录</strong>管目录侧，一段目录不进名字，上一节刚讲过。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;"><strong>pathPrefix: false</strong> 管全局，如果你希望仅基于组件的名字来自动导入，而不是基于路径，就在扩展形式的配置对象里把 pathPrefix 选项设为 false。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;components: [<br/>&nbsp;&nbsp;&nbsp;&nbsp;{<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;path: '~/components',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pathPrefix: false,<br/>&nbsp;&nbsp;&nbsp;&nbsp;},<br/>&nbsp;&nbsp;],<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这会按 Nuxt 2 的策略注册组件：~/components/Some/MyComponent.vue 将可用作 &lt;MyComponent&gt; 而不是 &lt;SomeMyComponent&gt;。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">它解决的是名字冗长，代价是撞名风险全靠自觉，目录前缀的防撞作用整个关掉。我一般是留着前缀，目录按领域分好。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;"><strong>prefix</strong> 管单个目录，逐目录加前缀，对同名冲突做局部处理。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;components: [<br/>&nbsp;&nbsp;&nbsp;&nbsp;{<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;path: '~/components/awesome',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prefix: 'awesome',<br/>&nbsp;&nbsp;&nbsp;&nbsp;},<br/>&nbsp;&nbsp;&nbsp;&nbsp;{<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;path: '~/components/base',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prefix: 'base',<br/>&nbsp;&nbsp;&nbsp;&nbsp;},<br/>&nbsp;&nbsp;],<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这段里有两条顺序要求，官方各写了一句。默认只会扫描 ~/components 一个目录，所以要注册 ~/components/awesome 里的组件，示例里的第一个条目不可省。官方又补了 prefix 只对第二个条目这种场景有效。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">我在 vue 文件里会写成这样来理解，~/components/awesome/Btn.vue 用作 &lt;AwesomeBtn&gt;，~/components/base/Btn.vue 用作 &lt;BaseBtn&gt;，两组互不干扰。这是官方示例代码推导出的用法示意。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">多目录与扫描顺序</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">默认只扫 ~/components 一个目录。想加别的目录、或改变这个目录某个子文件夹里的扫描方式，就把额外目录加进配置。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;components: [<br/>&nbsp;&nbsp;&nbsp;&nbsp;// 只扫 modules/calendar-ui/components<br/>&nbsp;&nbsp;&nbsp;&nbsp;{ path: '~/components/modules/calendar-ui/components' },<br/>&nbsp;&nbsp;&nbsp;&nbsp;// 用 mode 收紧扫描侧<br/>&nbsp;&nbsp;&nbsp;&nbsp;{ path: '~/components', pathPrefix: false, extensions: ['.vue'] },<br/>&nbsp;&nbsp;],<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这段里有两条顺序要求，官方各写了一句。默认只会扫描 ~/components 一个目录，所以要注册 ~/components/awesome 里的组件，示例里的第一个条目不可省。官方又补了 prefix 只对第二个条目这种场景有效。稍作变形：数组顺序就是注册顺序，名字冲突时，数组里靠前的目录先注册，谁先被模板解析到取决于解析器对重名组件的处理。官方没有展开重名时的解析规则，所以我建议避免重名而不是赌它。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">05</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">pattern 与扩展名</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">每个目录项还接受 <strong>pattern</strong> 与 <strong>ignore</strong> 两个 glob 选项，控制在 path 之内扫描哪些文件。组件住在不符合默认布局的嵌套目录里时很有用，比如领域驱动的结构。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;components: [<br/>&nbsp;&nbsp;&nbsp;&nbsp;{<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;path: '~/components/domain-components',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pattern: '**/base/**/*.vue',<br/>&nbsp;&nbsp;&nbsp;&nbsp;},<br/>&nbsp;&nbsp;],<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">有条 note：如果指定了 pattern，extensions 选项就没有效果，所以请确保你的 pattern 匹配上你想扫描的文件扩展名。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">什么算组件：默认情况下，扩展名在 nuxt.config.ts 的 extensions 键里被指定的文件都算。想收紧哪些扩展名被注册为组件，用组件目录声明的扩展形式及其 extensions 键。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;components: [<br/>&nbsp;&nbsp;&nbsp;&nbsp;{<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;path: '~/components',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extensions: ['.vue'],<br/>&nbsp;&nbsp;&nbsp;&nbsp;},<br/>&nbsp;&nbsp;],<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">024 讲过目录名与配置键的同名映射，components 配置属于那一族。081 讲 extensions 三处清单并不相同，这里是其中一处。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">06</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">npm 包与组件库</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">npm 包里的组件靠 <strong>addComponent</strong>：在一个本地模块里用它注册，就能自动导入。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">import { addComponent, defineNuxtModule } from '@nuxt/kit'<br/><br/>export default defineNuxtModule({<br/>&nbsp;&nbsp;setup () {<br/>&nbsp;&nbsp;&nbsp;&nbsp;addComponent({<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name: 'IconAwesome',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;export: 'IconAwesome',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;filePath: 'vue-awesome-icons',<br/>&nbsp;&nbsp;&nbsp;&nbsp;})<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;addComponent({<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name: 'IconFas',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;export: 'IconFas',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;filePath: 'vue-awesome-icons',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;chunkName: 'fab/vue-awesome-icons',<br/>&nbsp;&nbsp;&nbsp;&nbsp;})<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">本地模块就是 067 那个 modules 目录，写一个 modules/awesome-icons.ts 就行，addComponent 放在 defineNuxtModule 的 setup 里。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">库作者侧是 <strong>addComponentsDir</strong>：做一个带自动 tree-shaking 与组件注册的 Vue 组件库超级简单，用 @nuxt/kit 提供的 addComponentsDir 方法在你的 Nuxt 模块里注册组件目录。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">import { addComponentsDir, createResolver, defineNuxtModule } from '@nuxt/kit'<br/><br/>export default defineNuxtModule({<br/>&nbsp;&nbsp;setup () {<br/>&nbsp;&nbsp;&nbsp;&nbsp;const { resolve } = createResolver(import.meta.url)<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;addComponentsDir({<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;path: resolve('./components'),<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pattern: '**/*.vue',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prefix: 'awesome-ui',<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extensions: ['.vue'],<br/>&nbsp;&nbsp;&nbsp;&nbsp;})<br/>&nbsp;&nbsp;},<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">组件会自动只在被使用时导入，更新 node_modules/awesome-ui/components/ 里的组件也支持 HMR。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">有两处值得停下来。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">addComponent 里的 filePath 是 npm 包名，组件实现住在依赖里，不是你的项目里。所以它能自动导入的前提，是那个依赖装在当前项目的 package.json 里。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">addComponentsDir 的 path 是 resolve('./components')，用的是 createResolver(import.meta.url)，基准是模块自己的位置。067 讲 modules 目录的文件形态，065 讲 Nitro 那一层，这里只是借了 @nuxt/kit 的注册函数。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">07</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">四个约定后缀</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">components/ 这一层有四个约定后缀，每个的机制各有专篇，这里只做索引。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;"><strong>.server.vue</strong>，只在服务端渲染。例如 ~/components/Marketing.server.vue。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;"><strong>.client.vue</strong>，只在客户端渲染。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;"><strong>.generic.vue</strong>，泛型组件，&lt;script setup lang="ts" generic="T extends string"&gt; 的那个 generic。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;"><strong>.lazy.vue</strong>，自动导入的 lazy 版本，动态加载组件。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">四条里最该记住的警告是全局注册那条，官方用 note 说得很直白：在组件的顶层使用 vueApp.component 时，并不真正启用 tree-shaking，在叶子组件上使用反而会增加包大小，真正受益的是在非常基础的组件（如布局包装器）上全局注册。081 讲 extensions 三处清单并不相同，这里是其中一处。</p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（062 节）的阅读笔记，组件名生成与扫描规则以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

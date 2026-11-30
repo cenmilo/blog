@@ -1,8 +1,8 @@
 ---
 url: /posts/4b20f8bcc0c1d86a9d40b5287a137aeb/
 title: 475 - 浏览器与 Node 双端调试的官方做法
-date: 2027-03-19T10:00:00+08:00
-updated: 2027-03-19T10:00:00+08:00
+date: 2028-01-18T09:00:00+08:00
+updated: 2028-01-18T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/4fe272547a45dcd46c210101710a8624/
 title: 304 - defineEventHandler：返回值与响应写入两种方式
-date: 2027-01-21T10:00:00+08:00
-updated: 2027-01-21T10:00:00+08:00
+date: 2027-07-31T09:00:00+08:00
+updated: 2027-07-31T09:00:00+08:00
 author: cmdragon
 
 summary:

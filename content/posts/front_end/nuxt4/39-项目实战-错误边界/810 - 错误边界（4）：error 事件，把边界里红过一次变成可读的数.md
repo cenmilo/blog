@@ -1,8 +1,8 @@
 ---
 url: /posts/32bf88f5ae6aa1e0df3dca2cf29d9e79/
 title: 810 - 错误边界（4）：error 事件，把边界里红过一次变成可读的数
-date: 2026-10-31T12:00:00+08:00
-updated: 2026-10-31T12:00:00+08:00
+date: 2028-12-18T09:00:00+08:00
+updated: 2028-12-18T09:00:00+08:00
 author: cmdragon
 
 summary:

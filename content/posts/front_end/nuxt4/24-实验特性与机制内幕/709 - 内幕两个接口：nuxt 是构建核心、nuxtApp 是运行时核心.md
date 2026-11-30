@@ -1,8 +1,8 @@
 ---
 url: /posts/5d286c05e7ee77643ad3e071193daf95/
 title: 709 - 内幕两个接口：nuxt 是构建核心、nuxtApp 是运行时核心
-date: 2027-06-05T10:00:00+08:00
-updated: 2027-06-05T10:00:00+08:00
+date: 2028-09-08T09:00:00+08:00
+updated: 2028-09-08T09:00:00+08:00
 author: cmdragon
 
 summary:

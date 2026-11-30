@@ -1,8 +1,8 @@
 ---
 url: /posts/4ac382652a1068b0e8102f5855da3ba2/
 title: 284 - 自定义运行时钩子与事件：hook 订阅、callHook 触发、接口扩展
-date: 2027-01-14T11:00:00+08:00
-updated: 2027-01-14T11:00:00+08:00
+date: 2027-07-11T09:00:00+08:00
+updated: 2027-07-11T09:00:00+08:00
 author: cmdragon
 
 summary:

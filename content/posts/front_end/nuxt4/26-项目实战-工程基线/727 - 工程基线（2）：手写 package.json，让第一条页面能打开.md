@@ -1,8 +1,8 @@
 ---
 url: /posts/68db802def36940278cb75034a559d61/
 title: 727 - 工程基线（2）：手写 package.json，让第一条页面能打开
-date: 2026-10-18T10:00:00+08:00
-updated: 2026-10-18T10:00:00+08:00
+date: 2028-09-26T09:00:00+08:00
+updated: 2028-09-26T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/1f990feb12449d57be27a47b2e8dd26b/
 title: 117 - definePageMeta 是编译器宏：meta 被提到组件之外带来三条限制
-date: 2026-11-20T09:00:00+08:00
-updated: 2026-11-20T09:00:00+08:00
+date: 2027-01-25T09:00:00+08:00
+updated: 2027-01-25T09:00:00+08:00
 author: cmdragon
 
 summary: >-

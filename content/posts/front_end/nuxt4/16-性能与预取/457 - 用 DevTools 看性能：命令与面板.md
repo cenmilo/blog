@@ -1,8 +1,8 @@
 ---
 url: /posts/92ba04a8825182081d69d9f514804015/
 title: 457 - 用 DevTools 看性能：命令与面板
-date: 2027-03-13T10:00:00+08:00
-updated: 2027-03-13T10:00:00+08:00
+date: 2027-12-31T09:00:00+08:00
+updated: 2027-12-31T09:00:00+08:00
 author: cmdragon
 
 summary:

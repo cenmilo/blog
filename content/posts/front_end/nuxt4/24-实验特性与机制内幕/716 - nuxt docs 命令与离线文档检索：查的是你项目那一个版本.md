@@ -1,8 +1,8 @@
 ---
 url: /posts/47306a7b7f62accd03924d896a95ce69/
 title: 716 - nuxt docs 命令与离线文档检索：查的是你项目那一个版本
-date: 2027-06-07T11:00:00+08:00
-updated: 2027-06-07T11:00:00+08:00
+date: 2028-09-15T09:00:00+08:00
+updated: 2028-09-15T09:00:00+08:00
 author: cmdragon
 
 summary:

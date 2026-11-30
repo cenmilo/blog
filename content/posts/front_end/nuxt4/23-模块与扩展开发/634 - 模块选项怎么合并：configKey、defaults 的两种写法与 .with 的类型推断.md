@@ -1,8 +1,8 @@
 ---
 url: /posts/9d1740af4ec0fb7d44465c4186c9fe49/
 title: 634 - 模块选项怎么合并：configKey、defaults 的两种写法与 .with 的类型推断
-date: 2027-05-11T10:00:00+08:00
-updated: 2027-05-11T10:00:00+08:00
+date: 2028-06-25T09:00:00+08:00
+updated: 2028-06-25T09:00:00+08:00
 author: cmdragon
 
 summary: >-

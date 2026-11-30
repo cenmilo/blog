@@ -1,9 +1,11 @@
 ---
 url: /posts/c57825fd3f8d2fade194d7d53d2db6f7/
 title: 078 - nuxtignore：构建阶段忽略文件，但每行都要从 app/ 写起
-date: 2026-11-07T09:00:00+08:00
-updated: 2026-11-07T09:00:00+08:00
+date: 2026-12-17T09:00:00+08:00
+updated: 2026-12-17T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary:
   摘要：.nuxtignore 告诉 Nuxt 在构建阶段忽略你项目根目录（rootDir）里的文件，它与 .gitignore 和 .eslintignore 遵循同一套规范——每一行是一个 glob 模式，指明哪些文件应当被忽略；官方还给了更细的三条替代入口，可以在 nuxt.config 里配置 ignoreOptions、ignorePrefix 与 ignore。这一节值得逐字读的是那份用法示例，因为官方写的每一条模式都以 app/ 开头：app/layouts/foo.vue 忽略某个布局、app/layouts/*-ignore.vue 忽略以 -ignore.vue 结尾的布局文件、app/pages/bar.vue 忽略某个页面、app/pages/ignore/*.vue 忽略某目录下的页面、app/middleware/foo/*.js 配一行 !app/middleware/foo/bar.js 表示"忽略 foo 目录下的中间件但除外 bar.js"。结合 051 抄过的 srcDir 默认值 "app"（相对路径以 rootDir 为基准），就能明白这里的 .nuxtignore 与 .gitignore 最大的实操差别：它按 Nuxt 实际看到的目录层级来写，所以要带着 app/ 这一段。至于示例里那个 ignore 目录，它只是一个普通文件夹名，被手写规则排除掉而已。
@@ -25,9 +27,11 @@ tags:
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
+<img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="078 封面：nuxtignore" alt="网络安全风格的终端界面" style="max-width:100%;border-radius:8px;"/>
+
 077 末尾我把两个文件摆在一起对比过，`.gitignore` 管 git，`.nuxtignore` 管 Nuxt 的构建阶段。这一篇讲后者，重点只有一件事，它的路径要从 `app/` 写起。
 
-定义，作用域与语法都写在两句里。官方原话，`.nuxtignore` 文件让 Nuxt 在你的构建阶段忽略你项目根目录，rootDir，里的文件。它遵循与 `.gitignore` 和 `.eslintignore` 文件相同的规范，每一行是一个 glob 模式，指明应当忽略哪些文件。
+定义，作用域与语法都写在两句里。官方的原文是，`.nuxtignore` 文件让 Nuxt 在你的构建阶段忽略你项目根目录，rootDir，里的文件。它遵循与 `.gitignore` 和 `.eslintignore` 文件相同的规范，每一行是一个 glob 模式，指明应当忽略哪些文件。
 
 两句拆出四个要素，生效阶段是构建阶段，不是运行时、不是提交时。基准是 `rootDir`，079 会看到它的默认与可覆盖方式。语法与 `.gitignore` 和 `.eslintignore` 同一套规范。单位是一行一个 glob。
 
@@ -77,7 +81,7 @@ app/pages/ignore/*.vue
 
 目录名自带特殊含义这类直觉，在这一系列里已经吃过两次了，017 讲约定的代价、096 讲 `<ClientOnly>` 的真实机制。这里官方给的只有每行是一个 glob 这一条规则。
 
-三条替代入口，官方给的是 tip。官方原话，你也可以在你的 `nuxt.config` 文件里配置 `ignoreOptions`、`ignorePrefix` 与 `ignore`。
+三条替代入口，官方给的是 tip。官方的表述是，你也可以在你的 `nuxt.config` 文件里配置 `ignoreOptions`、`ignorePrefix` 与 `ignore`。
 
 这三个配置项值得先认识一下名字，因为 080 与 082 会逐个展开。
 

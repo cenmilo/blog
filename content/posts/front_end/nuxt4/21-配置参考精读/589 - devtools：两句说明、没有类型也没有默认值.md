@@ -1,8 +1,8 @@
 ---
 url: /posts/781ff51641a2a5859252f0b191b67300/
 title: 589 - devtools：两句说明、没有类型也没有默认值
-date: 2027-04-26T10:00:00+08:00
-updated: 2027-04-26T10:00:00+08:00
+date: 2028-05-11T09:00:00+08:00
+updated: 2028-05-11T09:00:00+08:00
 author: cmdragon
 
 summary:

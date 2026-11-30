@@ -1,8 +1,8 @@
 ---
 url: /posts/30cc89447cfab15ae1f96eadbe026936/
 title: 666 - App 运行时钩子头五个：两个 error 钩子共用一句描述
-date: 2027-05-22T09:00:00+08:00
-updated: 2027-05-22T09:00:00+08:00
+date: 2028-07-27T09:00:00+08:00
+updated: 2028-07-27T09:00:00+08:00
 author: cmdragon
 
 summary:

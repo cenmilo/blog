@@ -1,8 +1,8 @@
 ---
 url: /posts/08110829b8633253a1d74e9dad66e9be/
 title: 529 - CDN 代理要关掉的两项：Rocket Loader 与邮箱地址混淆
-date: 2027-04-06T10:00:00+08:00
-updated: 2027-04-06T10:00:00+08:00
+date: 2028-03-12T09:00:00+08:00
+updated: 2028-03-12T09:00:00+08:00
 author: cmdragon
 
 summary:

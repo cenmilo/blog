@@ -1,8 +1,8 @@
 ---
 url: /posts/a02eb23905b93638b041a116c14c1f05/
 title: 348 - runtimeConfig 与 app.config：官方那张对比表
-date: 2027-02-05T09:00:00+08:00
-updated: 2027-02-05T09:00:00+08:00
+date: 2027-09-13T09:00:00+08:00
+updated: 2027-09-13T09:00:00+08:00
 author: cmdragon
 
 summary:

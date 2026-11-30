@@ -1,8 +1,8 @@
 ---
 url: /posts/376ab34c41deb7820d37110380616eaa/
 title: 574 - features：与 future 指向同一锚点的空壳节
-date: 2027-04-21T10:00:00+08:00
-updated: 2027-04-21T10:00:00+08:00
+date: 2028-04-26T09:00:00+08:00
+updated: 2028-04-26T09:00:00+08:00
 author: cmdragon
 
 summary:

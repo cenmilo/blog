@@ -1,8 +1,8 @@
 ---
 url: /posts/b8da883859492ea0e2ead1cabccdb583/
 title: 245 - baseURL 的三个来源：请求选项、runtimeConfig 与 app 命名空间
-date: 2027-01-01T11:00:00+08:00
-updated: 2027-01-01T11:00:00+08:00
+date: 2027-06-02T09:00:00+08:00
+updated: 2027-06-02T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/1e7fa37ac64a0647d0de90a09d0c1d63/
 title: 570 - runtimeConfig：默认四键与只给服务端的私密层
-date: 2027-04-20T09:00:00+08:00
-updated: 2027-04-20T09:00:00+08:00
+date: 2028-04-22T09:00:00+08:00
+updated: 2028-04-22T09:00:00+08:00
 author: cmdragon
 
 summary: >-

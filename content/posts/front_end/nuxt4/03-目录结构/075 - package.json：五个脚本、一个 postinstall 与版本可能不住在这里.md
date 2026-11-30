@@ -1,9 +1,11 @@
 ---
 url: /posts/5d0214150e507843061b351c4f07c313/
 title: 075 - package.json：五个脚本、一个 postinstall，以及版本可能不住在这里
-date: 2026-11-06T09:00:00+08:00
-updated: 2026-11-06T09:00:00+08:00
+date: 2026-12-14T09:00:00+08:00
+updated: 2026-12-14T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary: >-
   摘要：官方给 package.json 的定位是"包含你应用的所有依赖与脚本"，并给出一份最小形态：name 为 nuxt-app、private 为 true、type 为 module，scripts 里恰好五项——build 是 "nuxt build"、dev 是 "nuxt dev"、generate 是 "nuxt generate"、preview 是 "nuxt preview"、postinstall 是 "nuxt prepare"，dependencies 里显式列出 nuxt、vue 与 vue-router 三项。这份文件解释了两件常见困惑：第一，npm run dev -- -o 里没有 nuxt 这个词，是因为它调用的是脚本、脚本内容才是 nuxt dev；第二，为什么刚 clone 完项目编辑器就已经认识自动导入——postinstall 会在装完依赖后自动执行 nuxt prepare，而 prepare 的动作正是创建 .nuxt 并生成类型。另外版本号不一定住在这里：官方在升级那一节明确，被钉在 pnpm catalog 里的依赖（形如 "nuxt": "catalog:"）是在 pnpm-workspace.yaml 里升级的，因为版本实际住在那儿；而切版本频道时官方要求的动作是删除锁文件并重装依赖，锁文件名按包管理器分别是 package-lock.json、yarn.lock、pnpm-lock.yaml、bun.lock 或 bun.lockb。
@@ -25,9 +27,11 @@ tags:
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="075 封面：package.json" alt="代码编辑器里的依赖清单" style="max-width:100%;border-radius:8px;"/>
+
 `package.json` 每个前端都认识。但这一节官方只给了一份最小文件，而它恰好解释了三件你八成遇到过的事，命令为什么找不到 nuxt、类型为什么装完就好了、版本号为什么我改了没生效。
 
-官方给的最小形态。官方原话，`package.json` 文件包含你应用的所有依赖与脚本。你的 Nuxt 应用的最小 `package.json` 看起来应当是这样。
+官方给的最小形态。官方的定义就一句，`package.json` 文件包含你应用的所有依赖与脚本。你的 Nuxt 应用的最小 `package.json` 看起来应当是这样。
 
 ```json [package.json]
 {
@@ -49,7 +53,7 @@ tags:
 }
 ```
 
-这一节到此结束，官方没逐字段解释。所以下面分两栏写，能从这份文件直接读出的事实，和需要引用别的节才能确认的事实。
+这一节到此结束，官方没逐字段解释。下面把能直接从这份文件读出来的，和需要翻别的节才能确认的，分开写。
 
 五个脚本，命令表其实藏在这里。
 
@@ -91,7 +95,7 @@ tags:
 
 那改版本该动哪儿，交给 `nuxt upgrade`。044 那句官方定义，`upgrade` 命令把 Nuxt 升级到最新版本。它会更新你 `package.json` 里的版本、用你的包管理器重新安装依赖，并移除构建缓存。
 
-这三件动作里包含重装与清构建缓存，也就是说，手改 `package.json` 的数字，只完成了官方那条命令三步中的第一步。对照 040，`nuxt cleanup` 清的是构建目录与两处缓存，它并不管依赖。
+这三件动作里包含重装与清构建缓存，所以手改 `package.json` 的数字，只完成了官方那条命令三步中的第一步。对照 040，`nuxt cleanup` 清的是构建目录与两处缓存，它并不管依赖。
 
 判据给完，升 Nuxt 版本用 `nuxt upgrade`，可配 `--channel`。只加一个模块用 `nuxt add`，045 讲过它同时写 `package.json` 与 `nuxt.config`。装两个类型检查用的开发依赖，按 035 那份五种包管理器命令表。pnpm catalog 项目里改版本，改 `pnpm-workspace.yaml`。
 

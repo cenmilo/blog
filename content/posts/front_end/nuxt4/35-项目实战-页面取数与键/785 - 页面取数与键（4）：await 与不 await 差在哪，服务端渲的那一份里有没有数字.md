@@ -1,8 +1,8 @@
 ---
 url: /posts/000b3d5038f2dd9777f568385b5bd0af/
 title: 785 - 页面取数与键（4）：await 与不 await 差在哪，服务端渲的那一份里有没有数字
-date: 2026-10-27T12:00:00+08:00
-updated: 2026-10-27T12:00:00+08:00
+date: 2028-11-23T09:00:00+08:00
+updated: 2028-11-23T09:00:00+08:00
 author: cmdragon
 
 summary:

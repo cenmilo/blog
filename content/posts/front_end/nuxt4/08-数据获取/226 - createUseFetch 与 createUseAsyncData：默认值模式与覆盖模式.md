@@ -1,8 +1,8 @@
 ---
 url: /posts/fe19a0767c96fc9a8b74ccb391b6de3a/
 title: 226 - createUseFetch 与 createUseAsyncData：默认值模式与覆盖模式
-date: 2026-12-26T10:00:00+08:00
-updated: 2026-12-26T10:00:00+08:00
+date: 2027-05-14T09:00:00+08:00
+updated: 2027-05-14T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/9dd2e9cbdb4ac15b28bcefe9e3c0d8f9/
 title: 822 - 禁 JS 与 noScripts（4）：岛屿与 nuxt-client 在 noScripts 路上的取舍
-date: 2026-11-02T12:00:00+08:00
-updated: 2026-11-02T12:00:00+08:00
+date: 2028-12-30T09:00:00+08:00
+updated: 2028-12-30T09:00:00+08:00
 author: cmdragon
 
 summary:

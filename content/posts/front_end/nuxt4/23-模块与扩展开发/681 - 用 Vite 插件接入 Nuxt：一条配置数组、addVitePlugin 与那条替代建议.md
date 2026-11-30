@@ -1,8 +1,8 @@
 ---
 url: /posts/0ea7f64eb897f50a90786346e0b4fa08/
 title: 681 - 用 Vite 插件接入 Nuxt：一条配置数组、addVitePlugin 与那条替代建议
-date: 2027-05-27T09:00:00+08:00
-updated: 2027-05-27T09:00:00+08:00
+date: 2028-08-11T09:00:00+08:00
+updated: 2028-08-11T09:00:00+08:00
 author: cmdragon
 
 summary:

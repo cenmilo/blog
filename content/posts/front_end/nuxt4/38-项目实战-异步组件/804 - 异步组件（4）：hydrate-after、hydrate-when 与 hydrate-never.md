@@ -1,8 +1,8 @@
 ---
 url: /posts/9f594ffd2053b8479f2f61f36ff76ca1/
 title: 804 - 异步组件（4）：hydrate-after、hydrate-when 与 hydrate-never
-date: 2026-10-30T12:00:00+08:00
-updated: 2026-10-30T12:00:00+08:00
+date: 2028-12-12T09:00:00+08:00
+updated: 2028-12-12T09:00:00+08:00
 author: cmdragon
 
 summary:

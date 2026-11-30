@@ -1,8 +1,8 @@
 ---
 url: /posts/250e5647bbb0cfca22882c1fee518b02/
 title: 200 - 预渲染页面给抓取者看什么：抓取规则、载荷文件与 botRegex
-date: 2026-12-17T11:00:00+08:00
-updated: 2026-12-17T11:00:00+08:00
+date: 2027-04-18T09:00:00+08:00
+updated: 2027-04-18T09:00:00+08:00
 author: cmdragon
 
 summary: >-

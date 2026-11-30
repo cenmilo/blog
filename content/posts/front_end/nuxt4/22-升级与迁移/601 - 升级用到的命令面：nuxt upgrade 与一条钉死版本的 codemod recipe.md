@@ -1,8 +1,8 @@
 ---
 url: /posts/69aebb56650cff29d3f52465dbce56a1/
 title: 601 - 升级用到的命令面：nuxt upgrade 与一条钉死版本的 codemod recipe
-date: 2027-04-30T10:00:00+08:00
-updated: 2027-04-30T10:00:00+08:00
+date: 2028-05-23T09:00:00+08:00
+updated: 2028-05-23T09:00:00+08:00
 author: cmdragon
 
 summary: >-

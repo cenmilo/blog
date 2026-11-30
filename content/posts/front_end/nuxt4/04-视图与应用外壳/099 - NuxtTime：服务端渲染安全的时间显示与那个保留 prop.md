@@ -1,8 +1,8 @@
 ---
 url: /posts/6bebdae972c3a0ece72e5a105a3a0f4e/
 title: 099 - NuxtTime：服务端渲染安全的时间显示与那个保留 prop
-date: 2026-11-14T09:00:00+08:00
-updated: 2026-11-14T09:00:00+08:00
+date: 2027-01-07T09:00:00+08:00
+updated: 2027-01-07T09:00:00+08:00
 author: cmdragon
 
 summary:

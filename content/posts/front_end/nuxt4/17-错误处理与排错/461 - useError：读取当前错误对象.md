@@ -1,8 +1,8 @@
 ---
 url: /posts/6e49892fed8860a6b174f66264ba3e7f/
 title: 461 - useError：读取当前错误对象
-date: 2027-03-14T11:00:00+08:00
-updated: 2027-03-14T11:00:00+08:00
+date: 2028-01-04T09:00:00+08:00
+updated: 2028-01-04T09:00:00+08:00
 author: cmdragon
 
 summary:

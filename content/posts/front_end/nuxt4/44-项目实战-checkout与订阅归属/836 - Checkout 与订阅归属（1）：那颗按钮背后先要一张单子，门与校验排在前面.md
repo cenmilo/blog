@@ -1,8 +1,8 @@
 ---
 url: /posts/ffdd58ec3941cc9702d1eb214fd43be0/
 title: 836 - Checkout 与订阅归属（1）：那颗按钮背后先要一张单子，门与校验排在前面
-date: 2026-11-05T09:00:00+08:00
-updated: 2026-11-05T09:00:00+08:00
+date: 2029-01-13T09:00:00+08:00
+updated: 2029-01-13T09:00:00+08:00
 author: cmdragon
 
 summary:

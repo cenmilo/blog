@@ -1,8 +1,8 @@
 ---
 url: /posts/8702668a938b19689e83ea3783a7ece5/
 title: 751 - 用户表与会话表（2）：sessions 的外键为什么是 cascade
-date: 2026-10-22T10:00:00+08:00
-updated: 2026-10-22T10:00:00+08:00
+date: 2028-10-20T09:00:00+08:00
+updated: 2028-10-20T09:00:00+08:00
 author: cmdragon
 
 summary:

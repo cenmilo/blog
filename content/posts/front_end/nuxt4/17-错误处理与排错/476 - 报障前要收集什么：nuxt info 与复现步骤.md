@@ -1,8 +1,8 @@
 ---
 url: /posts/cd032cf28a4d52710d0d5b6b6f191dda/
 title: 476 - 报障前要收集什么：nuxt info 与复现步骤
-date: 2027-03-19T11:00:00+08:00
-updated: 2027-03-19T11:00:00+08:00
+date: 2028-01-19T09:00:00+08:00
+updated: 2028-01-19T09:00:00+08:00
 author: cmdragon
 
 summary:

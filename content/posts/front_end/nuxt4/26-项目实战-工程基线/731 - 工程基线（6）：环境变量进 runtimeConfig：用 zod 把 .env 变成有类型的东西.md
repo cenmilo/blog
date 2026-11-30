@@ -1,8 +1,8 @@
 ---
 url: /posts/915737a3a8c388133bf56e7c3ebbfe1d/
 title: 731 - 工程基线（6）：环境变量进 runtimeConfig：用 zod 把 .env 变成有类型的东西
-date: 2026-10-18T14:00:00+08:00
-updated: 2026-10-18T14:00:00+08:00
+date: 2028-09-30T09:00:00+08:00
+updated: 2028-09-30T09:00:00+08:00
 author: cmdragon
 
 summary:

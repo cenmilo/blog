@@ -1,9 +1,11 @@
 ---
 url: /posts/3c98122f3e31b4bb42b579b690de8ac7/
 title: 082 - ignore 三件套：默认那九条 glob，和只管四个目录的前缀
-date: 2026-11-08T10:00:00+08:00
-updated: 2026-11-08T10:00:00+08:00
+date: 2026-12-21T09:00:00+08:00
+updated: 2026-12-21T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary: >-
   摘要：官方给了三个互补的配置项来做"让 Nuxt 看不见某些文件"这件事。ignore 比 ignorePrefix 更可定制：所有匹配 ignore 数组里那些 glob 模式的文件在构建时都会被忽略，类型为 array，默认九条分别是 **/*.stories.{js,cts,mts,ts,jsx,tsx}、**/*.{spec,test}.{js,cts,mts,ts,jsx,tsx}、**/*.d.{cts,mts,ts}、**/*.d.vue.{cts,mts,ts}、**/.{pnpm-store,vercel,netlify,output,git,cache,data}、**/*.sock、.nuxt/analyze、.nuxt 与 **/-*.*，其中第五条那一串花括号里列的正是各种工具目录、而 .nuxt 本身就出现在名单里。ignorePrefix 的作用域则明确得多：只有 app/pages/、app/layouts/、app/middleware/ 与 public/ 这四个目录里的文件，如果文件名以它指定的前缀开头就会在构建过程中被忽略，官方说明其意图是防止某些文件被内置应用处理或被提供出去，默认值是 "-" 也就是忽略任何以 - 开头的文件。ignoreOptions 是把选项直接传给 node-ignore（Nuxt 用来忽略文件的实现），官方给的示例是 ignoreOptions: { ignorecase: false }。
@@ -24,6 +26,8 @@ tags:
 
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
+
+<img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="082 封面：ignore 三件套" alt="办公桌上的笔记本电脑与代码" style="max-width:100%;border-radius:8px;"/>
 
 078 末尾我留了三个名字。这一篇兑现它们，`ignore`、`ignorePrefix`、`ignoreOptions`，三份配置，作用域完全不同。
 
@@ -78,17 +82,17 @@ tags:
 
 `ignorePrefix`，作用域写死在四个目录。官方这一句的限定词很关键，我完整抄。
 
-官方原话，`app/pages/`、`app/layouts/`、`app/middleware/` 与 `public/` 目录里的任何文件，如果它的文件名以 `ignorePrefix` 指定的前缀开头，就会在构建过程中被忽略。其意图是防止某些文件在构建后的应用里被处理或被提供出去。默认情况下 `ignorePrefix` 被设为 `-`，也就是忽略任何以 `-` 开头的文件。
+官方的原文是，`app/pages/`、`app/layouts/`、`app/middleware/` 与 `public/` 目录里的任何文件，如果它的文件名以 `ignorePrefix` 指定的前缀开头，就会在构建过程中被忽略。其意图是防止某些文件在构建后的应用里被处理或被提供出去。默认情况下 `ignorePrefix` 被设为 `-`，也就是忽略任何以 `-` 开头的文件。
 
 三个可执行结论。
 
-它只管这四个目录。也就是说，`app/components/-Draft.vue` 不会因为这个前缀被忽略，官方列的四个目录里没有 `components/`，这一句是我按那份四目录清单得到的判断，官方没有额外说明为什么不含它。要排除组件，用 `ignore` 数组或 `.nuxtignore`，078。
+它只管这四个目录。所以 `app/components/-Draft.vue` 不会因为这个前缀被忽略，官方列的四个目录里没有 `components/`，这一句是我按那份四目录清单得到的判断，官方没有额外说明为什么不含它。要排除组件，用 `ignore` 数组或 `.nuxtignore`，078。
 
 `public/` 也在名单里，这条与 064 呼应，`public/` 是原样提供、不被构建修改的位置，所以那里不想被提供出去的文件，只能靠文件名前缀或 ignore 规则挡掉。
 
 默认前缀是 `-`，所以 `-draft.vue`、`-helper.ts` 这类命名是官方支持的就地禁用手法。
 
-`ignoreOptions`，改的是规则引擎。官方原话，把选项直接传给 `node-ignore`，Nuxt 用来忽略文件的实现。
+`ignoreOptions`，改的是规则引擎。官方写的是，把选项直接传给 `node-ignore`，Nuxt 用来忽略文件的实现。
 
 官方给的示例只有一条。
 

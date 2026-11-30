@@ -1,8 +1,8 @@
 ---
 url: /posts/1c04f0a5619075535ffd5a4a8a7d8a83/
 title: 679 - 本地 modules 目录：两条自动注册模式、runtime 的硬要求与执行顺序
-date: 2027-05-26T10:00:00+08:00
-updated: 2027-05-26T10:00:00+08:00
+date: 2028-08-09T09:00:00+08:00
+updated: 2028-08-09T09:00:00+08:00
 author: cmdragon
 
 summary:

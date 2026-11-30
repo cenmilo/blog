@@ -1,8 +1,8 @@
 ---
 url: /posts/67bafeb005a00e571b2065ae3eeceeb3/
 title: 582 - pages：说明句还写着 Nuxt 3，且没有类型没有默认值
-date: 2027-04-24T09:00:00+08:00
-updated: 2027-04-24T09:00:00+08:00
+date: 2028-05-04T09:00:00+08:00
+updated: 2028-05-04T09:00:00+08:00
 author: cmdragon
 
 summary: >-

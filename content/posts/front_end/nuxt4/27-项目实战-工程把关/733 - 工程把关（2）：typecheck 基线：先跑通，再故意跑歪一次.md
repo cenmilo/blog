@@ -1,8 +1,8 @@
 ---
 url: /posts/dc1716e6512e76b7ec48cc6b52a10774/
 title: 733 - 工程把关（2）：typecheck 基线：先跑通，再故意跑歪一次
-date: 2026-10-19T10:00:00+08:00
-updated: 2026-10-19T10:00:00+08:00
+date: 2028-10-02T09:00:00+08:00
+updated: 2028-10-02T09:00:00+08:00
 author: cmdragon
 
 summary:

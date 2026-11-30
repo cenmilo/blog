@@ -1,8 +1,8 @@
 ---
 url: /posts/22161290ea8aab5801b0872785a0ed1b/
 title: 817 - 载荷收敛与序列化（5）：自定义 reducer 与 reviver，让一个类进得来
-date: 2026-11-01T13:00:00+08:00
-updated: 2026-11-01T13:00:00+08:00
+date: 2028-12-25T09:00:00+08:00
+updated: 2028-12-25T09:00:00+08:00
 author: cmdragon
 
 summary:

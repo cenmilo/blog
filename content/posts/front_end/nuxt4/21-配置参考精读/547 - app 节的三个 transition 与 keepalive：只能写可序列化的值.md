@@ -1,8 +1,8 @@
 ---
 url: /posts/76ac9c237ebdcc099e839939fc7d8ccf/
 title: 547 - app 节的三个 transition 与 keepalive：只能写可序列化的值
-date: 2027-04-12T10:00:00+08:00
-updated: 2027-04-12T10:00:00+08:00
+date: 2028-03-30T09:00:00+08:00
+updated: 2028-03-30T09:00:00+08:00
 author: cmdragon
 
 summary: >-

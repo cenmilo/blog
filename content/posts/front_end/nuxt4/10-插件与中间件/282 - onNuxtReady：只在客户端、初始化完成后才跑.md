@@ -1,8 +1,8 @@
 ---
 url: /posts/4bb422cbaa5aec3023f6b0cd7267dd0b/
 title: 282 - onNuxtReady：只在客户端、初始化完成后才跑
-date: 2027-01-14T09:00:00+08:00
-updated: 2027-01-14T09:00:00+08:00
+date: 2027-07-09T09:00:00+08:00
+updated: 2027-07-09T09:00:00+08:00
 author: cmdragon
 
 summary:

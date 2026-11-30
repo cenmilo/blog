@@ -1,8 +1,8 @@
 ---
 url: /posts/5667313ac9ad864f5bd229829939deb9/
 title: 594 - appId：一句定性与写了两遍的默认值
-date: 2027-04-28T09:00:00+08:00
-updated: 2027-04-28T09:00:00+08:00
+date: 2028-05-16T09:00:00+08:00
+updated: 2028-05-16T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/036f228b82516592ac69416fe688b9d6/
 title: 321 - nuxt task：定义并调用后台任务
-date: 2027-01-27T09:00:00+08:00
-updated: 2027-01-27T09:00:00+08:00
+date: 2027-08-17T09:00:00+08:00
+updated: 2027-08-17T09:00:00+08:00
 author: cmdragon
 
 summary: >-

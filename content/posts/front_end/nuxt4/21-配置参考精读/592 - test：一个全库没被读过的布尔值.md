@@ -1,8 +1,8 @@
 ---
 url: /posts/d307203750fa5b629387cc5d52ff48ec/
 title: 592 - test：一个全库没被读过的布尔值
-date: 2027-04-27T10:00:00+08:00
-updated: 2027-04-27T10:00:00+08:00
+date: 2028-05-14T09:00:00+08:00
+updated: 2028-05-14T09:00:00+08:00
 author: cmdragon
 
 summary: >-

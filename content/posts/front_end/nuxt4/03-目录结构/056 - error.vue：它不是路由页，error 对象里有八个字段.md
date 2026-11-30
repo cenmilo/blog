@@ -1,8 +1,8 @@
 ---
 url: /posts/57cf4b9c2a5bc6c6db8aa9d4ef0fc9b4/
 title: 056 - error.vue：它不是路由页，error 对象里有八个字段
-date: 2026-10-30T11:00:00+08:00
-updated: 2026-10-30T11:00:00+08:00
+date: 2026-11-25T09:00:00+08:00
+updated: 2026-11-25T09:00:00+08:00
 author: cmdragon
 
 cover: https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&fit=crop&w=1600&q=80&fm=jpg

@@ -1,8 +1,8 @@
 ---
 url: /posts/b6a05c358fadbe128458d51216f08642/
 title: 402 - routeTypedFetch：内部接口路径的类型化
-date: 2027-02-23T09:00:00+08:00
-updated: 2027-02-23T09:00:00+08:00
+date: 2027-11-06T09:00:00+08:00
+updated: 2027-11-06T09:00:00+08:00
 author: cmdragon
 
 summary: >-

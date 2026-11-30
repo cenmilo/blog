@@ -1,8 +1,8 @@
 ---
 url: /posts/a255b5b7f2d5be2288a836aa558323f7/
 title: 296 - usePreviewMode：带 token 的内容预览模式
-date: 2027-01-18T11:00:00+08:00
-updated: 2027-01-18T11:00:00+08:00
+date: 2027-07-23T09:00:00+08:00
+updated: 2027-07-23T09:00:00+08:00
 author: cmdragon
 
 summary:

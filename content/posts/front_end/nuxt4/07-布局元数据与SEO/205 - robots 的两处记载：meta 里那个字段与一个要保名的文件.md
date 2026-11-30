@@ -1,8 +1,8 @@
 ---
 url: /posts/3069492d9bde6340327d53fbdc013d7f/
 title: 205 - robots 的两处记载：meta 里那个字段与一个要保名的文件
-date: 2026-12-19T10:00:00+08:00
-updated: 2026-12-19T10:00:00+08:00
+date: 2027-04-23T09:00:00+08:00
+updated: 2027-04-23T09:00:00+08:00
 author: cmdragon
 
 summary: >-

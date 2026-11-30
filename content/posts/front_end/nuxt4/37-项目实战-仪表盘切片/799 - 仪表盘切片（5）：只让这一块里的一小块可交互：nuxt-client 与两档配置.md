@@ -1,8 +1,8 @@
 ---
 url: /posts/8b2ec791fe909e3834ddd98e107a3b6f/
 title: 799 - 仪表盘切片（5）：只让这一块里的一小块可交互：nuxt-client 与两档配置
-date: 2026-10-29T13:00:00+08:00
-updated: 2026-10-29T13:00:00+08:00
+date: 2028-12-07T09:00:00+08:00
+updated: 2028-12-07T09:00:00+08:00
 author: cmdragon
 
 summary:

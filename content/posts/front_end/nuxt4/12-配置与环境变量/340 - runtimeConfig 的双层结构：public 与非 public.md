@@ -1,8 +1,8 @@
 ---
 url: /posts/ca06f64e9be4bc89a7c5821870777413/
 title: 340 - runtimeConfig 的双层结构：public 与非 public
-date: 2027-02-02T10:00:00+08:00
-updated: 2027-02-02T10:00:00+08:00
+date: 2027-09-05T09:00:00+08:00
+updated: 2027-09-05T09:00:00+08:00
 author: cmdragon
 
 summary:

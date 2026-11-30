@@ -1,8 +1,8 @@
 ---
 url: /posts/00458dc462b26041cc255951c9e840f1/
 title: 134 - 组件级守卫：onBeforeRouteLeave 与 onBeforeRouteUpdate 管哪一层
-date: 2026-11-25T11:00:00+08:00
-updated: 2026-11-25T11:00:00+08:00
+date: 2027-02-11T09:00:00+08:00
+updated: 2027-02-11T09:00:00+08:00
 author: cmdragon
 
 summary:

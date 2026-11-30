@@ -1,8 +1,8 @@
 ---
 url: /posts/2949441a5fb04f554610b5f9b0f676e3/
 title: 130 - defineNuxtRouteMiddleware：包一层才有 Nuxt 上下文
-date: 2026-11-24T10:00:00+08:00
-updated: 2026-11-24T10:00:00+08:00
+date: 2027-02-07T09:00:00+08:00
+updated: 2027-02-07T09:00:00+08:00
 author: cmdragon
 
 summary: >-

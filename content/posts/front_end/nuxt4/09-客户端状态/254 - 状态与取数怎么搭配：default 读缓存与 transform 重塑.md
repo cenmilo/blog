@@ -1,8 +1,8 @@
 ---
 url: /posts/d05475faa4d1171c146ef459f38340d5/
 title: 254 - 状态与取数怎么搭配：default 读缓存与 transform 重塑
-date: 2027-01-04T11:00:00+08:00
-updated: 2027-01-04T11:00:00+08:00
+date: 2027-06-11T09:00:00+08:00
+updated: 2027-06-11T09:00:00+08:00
 author: cmdragon
 
 summary: >-

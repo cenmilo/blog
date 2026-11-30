@@ -1,8 +1,8 @@
 ---
 url: /posts/7bf52afc0cb2b09dd719b43a8d2f2fad/
 title: 566 - serverHandlers 与 devServerHandlers：五个选项与自动注册那句
-date: 2027-04-18T11:00:00+08:00
-updated: 2027-04-18T11:00:00+08:00
+date: 2028-04-18T09:00:00+08:00
+updated: 2028-04-18T09:00:00+08:00
 author: cmdragon
 
 summary:

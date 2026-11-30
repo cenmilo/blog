@@ -1,8 +1,8 @@
 ---
 url: /posts/99a5b2b9ff059ccd1d9974b3944834f4/
 title: 714 - 用 llms.txt 让 AI 读官方文档：两个路由差两个数量级
-date: 2027-06-07T09:00:00+08:00
-updated: 2027-06-07T09:00:00+08:00
+date: 2028-09-13T09:00:00+08:00
+updated: 2028-09-13T09:00:00+08:00
 author: cmdragon
 
 summary:

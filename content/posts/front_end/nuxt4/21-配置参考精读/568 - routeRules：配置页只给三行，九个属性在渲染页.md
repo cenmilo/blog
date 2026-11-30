@@ -1,8 +1,8 @@
 ---
 url: /posts/bebf349b10fc293170c23268ecf7df27/
 title: 568 - routeRules：配置页只给三行，九个属性在渲染页
-date: 2027-04-19T10:00:00+08:00
-updated: 2027-04-19T10:00:00+08:00
+date: 2028-04-20T09:00:00+08:00
+updated: 2028-04-20T09:00:00+08:00
 author: cmdragon
 
 summary: >-

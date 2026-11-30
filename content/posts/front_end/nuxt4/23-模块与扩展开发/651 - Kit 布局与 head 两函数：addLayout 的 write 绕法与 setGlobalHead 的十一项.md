@@ -1,8 +1,8 @@
 ---
 url: /posts/7df9e4f3b8a96100bcfaa74a5de6f4b1/
 title: 651 - Kit 布局与 head 两函数：addLayout 的 write 绕法与 setGlobalHead 的十一项
-date: 2027-05-17T09:00:00+08:00
-updated: 2027-05-17T09:00:00+08:00
+date: 2028-07-12T09:00:00+08:00
+updated: 2028-07-12T09:00:00+08:00
 author: cmdragon
 
 summary: >-

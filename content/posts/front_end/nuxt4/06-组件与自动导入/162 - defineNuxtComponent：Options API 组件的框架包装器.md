@@ -1,8 +1,8 @@
 ---
 url: /posts/9a1fb306a543afc462a41386bc1739f9/
 title: 162 - defineNuxtComponent：Options API 组件的框架包装器
-date: 2026-12-05T09:00:00+08:00
-updated: 2026-12-05T09:00:00+08:00
+date: 2027-03-11T09:00:00+08:00
+updated: 2027-03-11T09:00:00+08:00
 author: cmdragon
 
 summary: >-

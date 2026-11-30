@@ -1,8 +1,8 @@
 ---
 url: /posts/487701fc18420c702a92491d721bb9ad/
 title: 803 - 异步组件（3）：hydrate-on-visible 与 on-idle，什么时候开始接手
-date: 2026-10-30T11:00:00+08:00
-updated: 2026-10-30T11:00:00+08:00
+date: 2028-12-11T09:00:00+08:00
+updated: 2028-12-11T09:00:00+08:00
 author: cmdragon
 
 summary:

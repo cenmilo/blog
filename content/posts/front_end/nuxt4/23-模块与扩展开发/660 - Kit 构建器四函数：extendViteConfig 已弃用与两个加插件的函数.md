@@ -1,8 +1,8 @@
 ---
 url: /posts/7a0a0f73ff403726f9b6d1f18b240a2a/
 title: 660 - Kit 构建器四函数：extendViteConfig 已弃用与两个加插件的函数
-date: 2027-05-20T09:00:00+08:00
-updated: 2027-05-20T09:00:00+08:00
+date: 2028-07-21T09:00:00+08:00
+updated: 2028-07-21T09:00:00+08:00
 author: cmdragon
 
 summary:

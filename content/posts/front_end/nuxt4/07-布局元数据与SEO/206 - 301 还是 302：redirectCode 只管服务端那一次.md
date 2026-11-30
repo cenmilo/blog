@@ -1,8 +1,8 @@
 ---
 url: /posts/d74786866a2c77c31fe5442dfebdd02e/
 title: 206 - 301 还是 302：redirectCode 只管服务端那一次
-date: 2026-12-19T11:00:00+08:00
-updated: 2026-12-19T11:00:00+08:00
+date: 2027-04-24T09:00:00+08:00
+updated: 2027-04-24T09:00:00+08:00
 author: cmdragon
 
 summary: >-

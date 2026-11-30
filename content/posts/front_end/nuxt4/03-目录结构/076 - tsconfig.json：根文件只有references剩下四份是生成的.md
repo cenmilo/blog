@@ -1,9 +1,11 @@
 ---
 url: /posts/0f80b036705b2827599bff219ec96cd3/
 title: 076 - tsconfig.json：根文件只有 references，剩下四份是生成的
-date: 2026-11-06T10:00:00+08:00
-updated: 2026-11-06T10:00:00+08:00
+date: 2026-12-15T09:00:00+08:00
+updated: 2026-12-15T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary:
   摘要：官方对 tsconfig 这一节的安排很清楚：Nuxt 会自动生成多份 TypeScript 配置文件（.nuxt/tsconfig.app.json、.nuxt/tsconfig.server.json、.nuxt/tsconfig.node.json 与 .nuxt/tsconfig.shared.json），里面包含推荐的基础 TypeScript 配置、对自动导入与 API 路由类型的引用、路径别名等；而你的项目根应当只有一份 tsconfig.json，标准形态是 files 为空数组加上指向那四份生成配置的 references。官方在这份根文件下面直接用 warning 表态：不建议修改这个文件的内容，因为这样做可能覆盖 Nuxt 或其它模块依赖的重要设置，应改为通过 nuxt.config.ts 扩展。扩展入口在 typescript 这一节：typescript.tsConfig 为每一份生成配置设置共享的 compilerOptions，而 appTsConfig、sharedTsConfig、nodeTsConfig 与 serverTsConfig 分别定制对应那一份。官方还给了两类例外：lib、jsx 与 jsxImportSource 这类 DOM 与 Vue 专属选项只会应用到 tsconfig.app.json；而 types、paths 与 noEmit 由 Nuxt 按上下文管理（node、shared 与 server 三份刻意不产出任何内容也不扫描环境类型），写在 typescript.tsConfig 里不会改变它们。另一处已废弃：nitro.typescript.tsConfig 与 typescript.serverTsConfig 保持同步但已废弃，应改设后者。
@@ -25,9 +27,11 @@ tags:
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
+<img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="076 封面：TypeScript 配置" alt="屏幕上的类型定义代码" style="max-width:100%;border-radius:8px;"/>
+
 036 那四查里第三查是根目录那份 `tsconfig.json` 被改过没有。这一篇就是那一查的完整版，这份文件本该长什么样、想改配置该去哪、以及哪些选项你写了也不生效。
 
-分工，生成的四份加项目里的一份。官方原话，Nuxt 会自动生成多份 TypeScript 配置文件，`.nuxt/tsconfig.app.json`、`.nuxt/tsconfig.server.json`、`.nuxt/tsconfig.node.json` 与 `.nuxt/tsconfig.shared.json`，它们为你的项目包含推荐的基础 TypeScript 配置、对自动导入与 API 路由类型的引用、路径别名以及更多内容。你的 Nuxt 项目应当在根目录包含下面这份 `tsconfig.json` 文件。
+分工，生成的四份加项目里的一份。官方写的是，Nuxt 会自动生成多份 TypeScript 配置文件，`.nuxt/tsconfig.app.json`、`.nuxt/tsconfig.server.json`、`.nuxt/tsconfig.node.json` 与 `.nuxt/tsconfig.shared.json`，它们为你的项目包含推荐的基础 TypeScript 配置、对自动导入与 API 路由类型的引用、路径别名以及更多内容。你的 Nuxt 项目应当在根目录包含下面这份 `tsconfig.json` 文件。
 
 ```json [tsconfig.json]
 {
@@ -61,7 +65,7 @@ tags:
 
 对照 052 那条同族的 warning，`.nuxt` 里任何文件都不要碰，因为 `nuxt dev` 会重建整个目录，这条是它的加强版，连项目根那份看起来是你自己的文件也别手改。
 
-正确的入口，一份共享加四份分别定制。官方原话，你可以在 `nuxt.config.ts` 文件里自定义你 Nuxt 项目的 TypeScript 配置，用 `typescript.tsConfig` 为每一份上下文设置共享的 `compilerOptions`，并分别为每个上下文，app、shared、node 与 server，覆盖它们。
+正确的入口，一份共享加四份分别定制。官方的写法是，你可以在 `nuxt.config.ts` 文件里自定义你 Nuxt 项目的 TypeScript 配置，用 `typescript.tsConfig` 为每一份上下文设置共享的 `compilerOptions`，并分别为每个上下文，app、shared、node 与 server，覆盖它们。
 
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
@@ -104,9 +108,9 @@ export default defineNuxtConfig({
 
 两类例外，这才是我配了但没生效的答案。官方在这个示例后面挂了一条 note，把上面那张表打破了两处，这两处都是 036 第四查的机制来源。
 
-官方原话，多数 `compilerOptions` 与所有上下文共享，但有少数不是。像 `lib`、`jsx` 与 `jsxImportSource` 这些 DOM 与 Vue 专属的选项，只对你的应用代码有意义，因此它们只应用到 `tsconfig.app.json`。Nuxt 还按上下文管理 `types`、`paths` 与 `noEmit`，node、shared 与 server 这三份刻意不产出任何内容、也不扫描环境类型，所以在 `typescript.tsConfig` 里设置这些不会改变它们。当你需要覆盖它们时，请使用对应的按上下文选项。
+官方的原文是，多数 `compilerOptions` 与所有上下文共享，但有少数不是。像 `lib`、`jsx` 与 `jsxImportSource` 这些 DOM 与 Vue 专属的选项，只对你的应用代码有意义，因此它们只应用到 `tsconfig.app.json`。Nuxt 还按上下文管理 `types`、`paths` 与 `noEmit`，node、shared 与 server 这三份刻意不产出任何内容、也不扫描环境类型，所以在 `typescript.tsConfig` 里设置这些不会改变它们。当你需要覆盖它们时，请使用对应的按上下文选项。
 
-拆成三条可执行结论。
+按这一段，可以得出三条能落地的结论。
 
 `lib`、`jsx`、`jsxImportSource` 写在 `tsConfig` 里，服务端那份不会拿到。想让 `server/` 认某个东西，必须去 `serverTsConfig`。
 

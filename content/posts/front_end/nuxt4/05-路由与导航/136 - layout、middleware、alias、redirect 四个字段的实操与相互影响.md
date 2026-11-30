@@ -1,8 +1,8 @@
 ---
 url: /posts/d8f5bc38247720a396efee1e8813cc77/
 title: 136 - layout、middleware、alias、redirect 四个字段的实操与相互影响
-date: 2026-11-26T10:00:00+08:00
-updated: 2026-11-26T10:00:00+08:00
+date: 2027-02-13T09:00:00+08:00
+updated: 2027-02-13T09:00:00+08:00
 author: cmdragon
 
 summary: >-

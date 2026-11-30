@@ -1,8 +1,8 @@
 ---
 url: /posts/e17dc44edd87f2aa05b6445ddd44b4e7/
 title: 286 - 插件最佳实践：能组合就别插件、异步就开 parallel
-date: 2027-01-15T10:00:00+08:00
-updated: 2027-01-15T10:00:00+08:00
+date: 2027-07-13T09:00:00+08:00
+updated: 2027-07-13T09:00:00+08:00
 author: cmdragon
 
 summary: >-

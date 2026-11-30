@@ -1,8 +1,8 @@
 ---
 url: /posts/733aeecff3d657a32084c5b3988c5745/
 title: 823 - 禁 JS 与 noScripts（5）：这条线的读数收口，与仍欠的那句验收
-date: 2026-11-02T13:00:00+08:00
-updated: 2026-11-02T13:00:00+08:00
+date: 2028-12-31T09:00:00+08:00
+updated: 2028-12-31T09:00:00+08:00
 author: cmdragon
 
 summary:

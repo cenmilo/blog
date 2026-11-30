@@ -1,8 +1,8 @@
 ---
 url: /posts/7b0ec7de2aacbaf521cf661b12ff5ec3/
 title: 146 - useLoadingIndicator：三个状态、四个方法与 force 的三种含义
-date: 2026-11-29T11:00:00+08:00
-updated: 2026-11-29T11:00:00+08:00
+date: 2027-02-23T09:00:00+08:00
+updated: 2027-02-23T09:00:00+08:00
 author: cmdragon
 
 summary: >-

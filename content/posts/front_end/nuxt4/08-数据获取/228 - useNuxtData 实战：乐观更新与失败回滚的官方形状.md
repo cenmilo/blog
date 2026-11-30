@@ -1,8 +1,8 @@
 ---
 url: /posts/508484c14bcc22fc30a90307737d5375/
 title: 228 - useNuxtData 实战：乐观更新与失败回滚的官方形状
-date: 2026-12-27T09:00:00+08:00
-updated: 2026-12-27T09:00:00+08:00
+date: 2027-05-16T09:00:00+08:00
+updated: 2027-05-16T09:00:00+08:00
 author: cmdragon
 
 summary: >-

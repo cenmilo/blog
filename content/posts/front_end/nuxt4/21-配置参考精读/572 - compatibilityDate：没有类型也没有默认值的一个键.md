@@ -1,8 +1,8 @@
 ---
 url: /posts/e5b402e51a13ff007d6b713c416c76c5/
 title: 572 - compatibilityDate：没有类型也没有默认值的一个键
-date: 2027-04-20T11:00:00+08:00
-updated: 2027-04-20T11:00:00+08:00
+date: 2028-04-24T09:00:00+08:00
+updated: 2028-04-24T09:00:00+08:00
 author: cmdragon
 
 summary: >-

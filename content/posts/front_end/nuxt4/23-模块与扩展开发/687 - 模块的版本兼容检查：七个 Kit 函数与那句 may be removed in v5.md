@@ -1,8 +1,8 @@
 ---
 url: /posts/72dcf1804d3bff0adb3dedf0e2bcf452/
 title: 687 - 模块的版本兼容检查：七个 Kit 函数与那句 may be removed in v5
-date: 2027-05-29T09:00:00+08:00
-updated: 2027-05-29T09:00:00+08:00
+date: 2028-08-17T09:00:00+08:00
+updated: 2028-08-17T09:00:00+08:00
 author: cmdragon
 
 summary:

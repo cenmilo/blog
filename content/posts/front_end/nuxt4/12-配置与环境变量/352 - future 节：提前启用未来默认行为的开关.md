@@ -1,8 +1,8 @@
 ---
 url: /posts/b46d653e6e78fb977196f8b366213d1a/
 title: 352 - future 节：提前启用未来默认行为的开关
-date: 2027-02-06T10:00:00+08:00
-updated: 2027-02-06T10:00:00+08:00
+date: 2027-09-17T09:00:00+08:00
+updated: 2027-09-17T09:00:00+08:00
 author: cmdragon
 
 summary:

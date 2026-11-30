@@ -1,8 +1,8 @@
 ---
 url: /posts/2794533ac925a6e000a20e5b45d02503/
 title: 388 - 渲染模式与 SEO：SSR 与预渲染的选择
-date: 2027-02-18T10:00:00+08:00
-updated: 2027-02-18T10:00:00+08:00
+date: 2027-10-23T09:00:00+08:00
+updated: 2027-10-23T09:00:00+08:00
 author: cmdragon
 
 summary: >-

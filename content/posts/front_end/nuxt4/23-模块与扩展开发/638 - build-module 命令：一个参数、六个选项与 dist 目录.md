@@ -1,8 +1,8 @@
 ---
 url: /posts/246cec03dccb69b0b343f811a3980e1b/
 title: 638 - build-module 命令：一个参数、六个选项与 dist 目录
-date: 2027-05-12T11:00:00+08:00
-updated: 2027-05-12T11:00:00+08:00
+date: 2028-06-29T09:00:00+08:00
+updated: 2028-06-29T09:00:00+08:00
 author: cmdragon
 
 summary:

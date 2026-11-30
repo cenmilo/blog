@@ -1,8 +1,8 @@
 ---
 url: /posts/0ca0dded81fc7ad73dfdfa0647b74569/
 title: 216 - 响应式重取：watch 数组、选项自动监听与把它设为关闭
-date: 2026-12-23T09:00:00+08:00
-updated: 2026-12-23T09:00:00+08:00
+date: 2027-05-04T09:00:00+08:00
+updated: 2027-05-04T09:00:00+08:00
 author: cmdragon
 
 summary: >-

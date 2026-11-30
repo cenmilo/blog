@@ -1,8 +1,8 @@
 ---
 url: /posts/5b09d6d3d7584335e43e5a21bc471e6e/
 title: 741 - 目录边界（4）：server／api 的地址前缀与方法后缀
-date: 2026-10-20T12:00:00+08:00
-updated: 2026-10-20T12:00:00+08:00
+date: 2028-10-10T09:00:00+08:00
+updated: 2028-10-10T09:00:00+08:00
 author: cmdragon
 
 summary:

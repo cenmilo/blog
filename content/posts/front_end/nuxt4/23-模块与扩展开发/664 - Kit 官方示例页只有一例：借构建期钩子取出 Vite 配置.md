@@ -1,8 +1,8 @@
 ---
 url: /posts/426178b3cb127fc85de386306d5a1221/
 title: 664 - Kit 官方示例页只有一例：借构建期钩子取出 Vite 配置
-date: 2027-05-21T10:00:00+08:00
-updated: 2027-05-21T10:00:00+08:00
+date: 2028-07-25T09:00:00+08:00
+updated: 2028-07-25T09:00:00+08:00
 author: cmdragon
 
 summary: >-

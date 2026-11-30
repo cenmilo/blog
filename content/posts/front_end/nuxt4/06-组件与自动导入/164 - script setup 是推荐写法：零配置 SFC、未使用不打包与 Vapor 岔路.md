@@ -1,8 +1,8 @@
 ---
 url: /posts/e687704ea2dad8c52e7f54d8c33be20d/
 title: 164 - script setup 是推荐写法：零配置 SFC、未使用不打包与 Vapor 岔路
-date: 2026-12-05T11:00:00+08:00
-updated: 2026-12-05T11:00:00+08:00
+date: 2027-03-13T09:00:00+08:00
+updated: 2027-03-13T09:00:00+08:00
 author: cmdragon
 
 summary: >-

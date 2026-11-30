@@ -1,8 +1,8 @@
 ---
 url: /posts/b8bd1ce45779e712c180f63f80a0f865/
 title: 702 - 数据与缓存的九个实验开关：payloadExtraction 的三种取值
-date: 2027-06-03T09:00:00+08:00
-updated: 2027-06-03T09:00:00+08:00
+date: 2028-09-01T09:00:00+08:00
+updated: 2028-09-01T09:00:00+08:00
 author: cmdragon
 
 summary: >-

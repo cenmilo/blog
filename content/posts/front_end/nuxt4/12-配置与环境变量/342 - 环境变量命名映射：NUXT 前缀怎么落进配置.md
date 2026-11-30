@@ -1,8 +1,8 @@
 ---
 url: /posts/950ba17df9c4c501a5a029a640aaae45/
 title: 342 - 环境变量命名映射：NUXT 前缀怎么落进配置
-date: 2027-02-03T09:00:00+08:00
-updated: 2027-02-03T09:00:00+08:00
+date: 2027-09-07T09:00:00+08:00
+updated: 2027-09-07T09:00:00+08:00
 author: cmdragon
 
 summary:

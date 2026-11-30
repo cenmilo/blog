@@ -1,9 +1,11 @@
 ---
 url: /posts/fe5d1b847a5ddd0b16e573dcfe8c9622/
 title: 070 - content 目录：它不是框架自带的，四步跑通一个文件型 CMS
-date: 2026-11-04T10:00:00+08:00
-updated: 2026-11-04T10:00:00+08:00
+date: 2026-12-09T09:00:00+08:00
+updated: 2026-12-09T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary:
   摘要：content/ 目录用来为你的应用创建一个基于文件的 CMS，但要点是它由 Nuxt Content 模块驱动而不是框架自带——官方在这一节写的是 Nuxt Content 读取你项目里的 content/ 目录并解析 .md、.yml、.csv 与 .json 文件来创建基于文件的 CMS，并给了四项能力：用内置组件渲染内容、用类 MongoDB 的 API 查询内容、用 MDC 语法在 Markdown 文件里使用你的 Vue 组件、自动生成导航。启用方式官方给的是"一条命令同时安装 @nuxt/content 模块并把它加进 nuxt.config.ts"：npx nuxt module add content。渲染内容的做法官方写得很具体：添加一个 catch-all 路由，在里面用 useAsyncData(route.path, () => queryCollection('content').path(route.path).first()) 按当前路径取到那条内容，再用 <ContentRenderer v-if="page" :value="page" /> 渲染出来——这意味着"为什么我的 markdown 放进 content/ 却不显示"通常不是目录问题，而是你还没有这条 catch-all 页面。
@@ -25,9 +27,11 @@ tags:
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
+<img src="https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="070 封面：内容" alt="编辑器中的文档写作界面" style="max-width:100%;border-radius:8px;"/>
+
 050 那张目录地图上，`content/` 是唯一一个被官方标注由模块启用的位置。这一篇就把这句话拆开，装什么、放什么、怎么让它显示出来。
 
-它由谁驱动，模块，不是框架。官方原话，`content/` 目录用于为你的应用创建一个基于文件的 CMS。Nuxt Content 读取你项目里的 `content/` 目录，并解析 `.md`、`.yml`、`.csv` 与 `.json` 文件，为你的应用创建一个基于文件的 CMS。
+它由谁驱动，模块，不是框架。`content/` 目录用于为你的应用创建一个基于文件的 CMS。Nuxt Content 读取你项目里的 `content/` 目录，并解析 `.md`、`.yml`、`.csv` 与 `.json` 文件，为你的应用创建一个基于文件的 CMS。
 
 主语是 Nuxt Content 这个模块。050 那句由 Nuxt Content 模块启用在这里得到落实，你项目里没有 `content/` 目录是完全正常的，对照 `app/`、`server/` 那些无条件生效的位置。
 
@@ -47,15 +51,15 @@ npx nuxt module add content
 
 所以如果你只写了 `mkdir content/` 而没有跑这一步，什么都不会发生，这就是 070 开头那句由模块启用的实际后果。
 
-放内容，一个文件就够。官方原话，把你的 markdown 文件放进 `content/` 目录。
+放内容，一个文件就够：把你的 markdown 文件放进 `content/` 目录。
 
 ```md [content/index.md]
 # Hello Content
 ```
 
-官方说，这个模块会自动加载并解析它们。
+这个模块会自动加载并解析它们。
 
-到这一步为止，你都还没有任何可见的页面。这是这一节最该说清的，模块加载并解析不等于给你一条路由。
+到这一步为止，你都还没有任何可见的页面——模块加载并解析，不等于给你一条路由。
 
 渲染，官方给的是一条 catch-all 页面。要渲染内容页面，添加一个 catch-all 路由，在其中使用 `<ContentRenderer>` 组件。
 
@@ -99,7 +103,7 @@ const { data: page } = await useAsyncData(route.path, () => {
 
 这段代码也回答了一个高频疑问，我的 markdown 放进 `content/` 了，为什么浏览器打开 `/about` 是 404。因为这条 catch-all 页面是你必须自己写的，官方在这一节给的就是它，而不是模块自动生成了路由。
 
-更深的内容能力，官方指向站外。官方原话，前往 content.nuxt.com 以了解更多 Content 模块的特性，例如如何构建查询，以及如何用 MDC 语法在你的 Markdown 文件里使用 Vue 组件。
+更深的内容能力，官方指向站外。前往 content.nuxt.com 以了解更多 Content 模块的特性，例如如何构建查询，以及如何用 MDC 语法在你的 Markdown 文件里使用 Vue 组件。
 
 官方在这一节只到能查、能用组件这一层，具体 API 归 `content.nuxt.com`。所以这一系列里关于 `content/` 就讲到这里，别指望在 Nuxt 主文档里找到 `queryCollection` 的全部方法列表。
 

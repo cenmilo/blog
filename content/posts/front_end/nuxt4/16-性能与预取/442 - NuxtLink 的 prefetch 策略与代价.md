@@ -1,8 +1,8 @@
 ---
 url: /posts/4d1442c9bc66bcffa114518c7f2990cc/
 title: 442 - NuxtLink 的 prefetch 策略与代价
-date: 2027-03-08T10:00:00+08:00
-updated: 2027-03-08T10:00:00+08:00
+date: 2027-12-16T09:00:00+08:00
+updated: 2027-12-16T09:00:00+08:00
 author: cmdragon
 
 summary:

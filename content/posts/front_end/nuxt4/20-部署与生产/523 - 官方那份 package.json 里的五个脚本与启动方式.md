@@ -1,8 +1,8 @@
 ---
 url: /posts/9f8a3c750e1412828064c85d6dfb9d36/
 title: 523 - 官方那份 package.json 里的五个脚本与启动方式
-date: 2027-04-04T10:00:00+08:00
-updated: 2027-04-04T10:00:00+08:00
+date: 2028-03-06T09:00:00+08:00
+updated: 2028-03-06T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/af9e69fd5a0e36679ede0827256f8e3b/
 title: 689 - 实战模块（一）：starter 给的目录、四个脚本与开发循环
-date: 2027-05-29T11:00:00+08:00
-updated: 2027-05-29T11:00:00+08:00
+date: 2028-08-19T09:00:00+08:00
+updated: 2028-08-19T09:00:00+08:00
 author: cmdragon
 
 summary:

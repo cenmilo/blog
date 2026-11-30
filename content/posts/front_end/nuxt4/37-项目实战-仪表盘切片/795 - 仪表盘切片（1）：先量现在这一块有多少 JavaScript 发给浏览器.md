@@ -1,8 +1,8 @@
 ---
 url: /posts/198cdc5d709d0419f272949d0b452339/
 title: 795 - 仪表盘切片（1）：先量现在这一块有多少 JavaScript 发给浏览器
-date: 2026-10-29T09:00:00+08:00
-updated: 2026-10-29T09:00:00+08:00
+date: 2028-12-03T09:00:00+08:00
+updated: 2028-12-03T09:00:00+08:00
 author: cmdragon
 
 summary:

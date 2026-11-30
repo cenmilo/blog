@@ -1,8 +1,8 @@
 ---
 url: /posts/e9e6b9e4a8e4382f4bc3aba7aea65d4f/
 title: 819 - 禁 JS 与 noScripts（1）：先把脚本全关掉这件事量在现在的站上
-date: 2026-11-02T09:00:00+08:00
-updated: 2026-11-02T09:00:00+08:00
+date: 2028-12-27T09:00:00+08:00
+updated: 2028-12-27T09:00:00+08:00
 author: cmdragon
 
 summary:

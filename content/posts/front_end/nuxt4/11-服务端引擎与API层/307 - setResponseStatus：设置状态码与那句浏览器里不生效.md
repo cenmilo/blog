@@ -1,8 +1,8 @@
 ---
 url: /posts/089383a6f229450b8cc8d32b5795bc6d/
 title: 307 - setResponseStatus：设置状态码与那句浏览器里不生效
-date: 2027-01-22T10:00:00+08:00
-updated: 2027-01-22T10:00:00+08:00
+date: 2027-08-03T09:00:00+08:00
+updated: 2027-08-03T09:00:00+08:00
 author: cmdragon
 
 summary:

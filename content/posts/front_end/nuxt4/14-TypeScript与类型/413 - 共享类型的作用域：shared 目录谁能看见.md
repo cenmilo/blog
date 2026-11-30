@@ -1,8 +1,8 @@
 ---
 url: /posts/a2a9fc29c9c8210e2108cbe717f470d2/
 title: 413 - 共享类型的作用域：shared 目录谁能看见
-date: 2027-02-26T11:00:00+08:00
-updated: 2027-02-26T11:00:00+08:00
+date: 2027-11-17T09:00:00+08:00
+updated: 2027-11-17T09:00:00+08:00
 author: cmdragon
 
 summary:

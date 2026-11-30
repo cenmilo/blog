@@ -1,8 +1,8 @@
 ---
 url: /posts/8328b8acbd98500584c175efb7feefed/
 title: 315 - useRequestHeader 与 useRequestHeaders：读一个头和读全部头
-date: 2027-01-25T09:00:00+08:00
-updated: 2027-01-25T09:00:00+08:00
+date: 2027-08-11T09:00:00+08:00
+updated: 2027-08-11T09:00:00+08:00
 author: cmdragon
 
 summary:

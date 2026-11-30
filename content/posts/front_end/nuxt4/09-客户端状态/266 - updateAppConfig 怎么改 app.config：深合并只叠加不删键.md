@@ -1,8 +1,8 @@
 ---
 url: /posts/363aeac2106409de7be00b9e97a03f3f/
 title: 266 - updateAppConfig 怎么改 app.config：深合并只叠加不删键
-date: 2027-01-08T11:00:00+08:00
-updated: 2027-01-08T11:00:00+08:00
+date: 2027-06-23T09:00:00+08:00
+updated: 2027-06-23T09:00:00+08:00
 author: cmdragon
 
 summary:

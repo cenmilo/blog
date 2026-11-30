@@ -1,8 +1,8 @@
 ---
 url: /posts/640b3af3157ad9dcdd2263d7b1e7df11/
 title: 645 - 编程式五函数：loadNuxt 两项、loadNuxtConfig 十一项与 diff 的五字段
-date: 2027-05-15T09:00:00+08:00
-updated: 2027-05-15T09:00:00+08:00
+date: 2028-07-06T09:00:00+08:00
+updated: 2028-07-06T09:00:00+08:00
 author: cmdragon
 
 summary:

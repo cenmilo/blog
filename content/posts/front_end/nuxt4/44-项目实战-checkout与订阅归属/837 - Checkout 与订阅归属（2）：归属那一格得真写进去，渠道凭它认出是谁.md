@@ -1,8 +1,8 @@
 ---
 url: /posts/7a2e9ec3f829d0ba97e9833a471ec0b6/
 title: 837 - Checkout 与订阅归属（2）：归属那一格得真写进去，渠道凭它认出是谁
-date: 2026-11-05T10:00:00+08:00
-updated: 2026-11-05T10:00:00+08:00
+date: 2029-01-14T09:00:00+08:00
+updated: 2029-01-14T09:00:00+08:00
 author: cmdragon
 
 summary:

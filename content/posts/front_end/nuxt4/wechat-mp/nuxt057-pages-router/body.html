@@ -1,0 +1,90 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="屏幕上的代码编辑界面" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">025 我们只建了两个页面文件，/about 就通了。这一篇讲这套文件到路由的映射规则本身，以及那条最容易在你已经写完代码之后才发现的硬规则，单根元素。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">pages 目录是可选的，还影响包体</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">先说一个容易忽略的性质：<strong>pages 目录是可选的，而且影响包体</strong>。官方专门在页面正文前挂了条 note——为了减小应用包体，只用 app.vue 时不会打包 vue-router。想强制启用，在 nuxt.config 里设 pages: true，或者提供一个 router.options.ts。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这条和 054 是同一件事的两个入口。054 说的是 app/pages/ 不存在时 Nuxt 不会打包 vue-router，这里给的是强制打开的开关，pages: true。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">什么时候用得上？054 里我说别随手建空的 pages 目录，但反过来，页面文件还没写、路由系统想先就位——比如准备写第一个页面的时候——pages: true 就是干这个的。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">文件名变路由，页面就是组件</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">再看文件和扩展名。页面就是 Vue 组件，Nuxt 支持的任何有效扩展名都行，默认六个：.vue、.js、.jsx、.mjs、.ts、.tsx。~/pages/ 里的每个页面，Nuxt 都会自动生成一条路由。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">同一个 index 页面，官方给了三种等价写法。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">&lt;!-- app/pages/index.vue --&gt;<br/>&lt;template&gt;<br/>&nbsp;&nbsp;&lt;h1&gt;Index page&lt;/h1&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">// pages/index.ts<br/>export default defineComponent({<br/>&nbsp;&nbsp;render () {<br/>&nbsp;&nbsp;&nbsp;&nbsp;return h('h1', 'Index page')<br/>&nbsp;&nbsp;},<br/>})</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">// pages/index.tsx<br/>export default defineComponent({<br/>&nbsp;&nbsp;render () {<br/>&nbsp;&nbsp;&nbsp;&nbsp;return &lt;h1&gt;Index page&lt;/h1&gt;<br/>&nbsp;&nbsp;},<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">最基本的映射就一条：<strong>app/pages/index.vue 映射到你应用的 / 路由</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">还有 054 讲过的前提：用 app.vue 的话，记得用 &lt;NuxtPage/&gt; 显示当前页面。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;!-- app/app.vue --&gt;<br/>&lt;template&gt;<br/>&nbsp;&nbsp;&lt;div&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- 全页面共享的标记，如 NavBar --&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;NuxtPage /&gt;<br/>&nbsp;&nbsp;&lt;/div&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">025 我讲过一次：不接 &lt;NuxtPage /&gt;，app.vue 渲染的是它自己。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">单根元素，注释也算</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">然后是那条硬规则。官方用了加粗的 must：<strong>页面必须单一根元素</strong>，路由过渡才启得起来。HTML 注释也算一个元素。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">注释也算元素，是这条规则里最阴的部分。官方把后果写得很具体：这条路由被服务端渲染或静态生成时，内容显示正常；可一旦在客户端导航中进入它，过渡失败，<strong>页面就是不出来</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">本地点链接进去空白、直接刷新或分享链接进来却正常——症状的官方解释就是这句。服务端渲染和客户端导航的检查点不同，多根节点只在后者那里出问题。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方给了三个对照例子，照抄。</p>
+
+<p style="font-size:15px;font-weight:bold;color:#3f3f3f;margin:0 0 10px;">能工作的：</p>
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">&lt;!-- app/pages/working.vue --&gt;<br/>&lt;template&gt;<br/>&nbsp;&nbsp;&lt;div&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- 只有一个根元素，注释在根元素里面 --&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;Page content<br/>&nbsp;&nbsp;&lt;/div&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:15px;font-weight:bold;color:#3f3f3f;margin:0 0 10px;">不能工作的，原因是一行注释：</p>
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">&lt;!-- app/pages/bad-1.vue --&gt;<br/>&lt;template&gt;<br/>&nbsp;&nbsp;&lt;!-- 注释跑到了根元素外面 --&gt;<br/>&nbsp;&nbsp;&lt;div&gt;Page content&lt;/div&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:15px;font-weight:bold;color:#3f3f3f;margin:0 0 10px;">不能工作的，三个并列 div：</p>
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;!-- app/pages/bad-2.vue --&gt;<br/>&lt;template&gt;<br/>&nbsp;&nbsp;&lt;div&gt;This page&lt;/div&gt;<br/>&nbsp;&nbsp;&lt;div&gt;Has more than one root element&lt;/div&gt;<br/>&nbsp;&nbsp;&lt;div&gt;And will not render when route<br/>&nbsp;&nbsp;&nbsp;&nbsp;changes during client side navigation&lt;/div&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">bad-1 和 working 摆在一起，差别只有一处：注释在根元素里面，还是根元素外面。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">所以这条规则的可执行版本就一句：<strong>模板最外层必须且只能有一个节点，注释写在它里面</strong>。054 那个 app.vue 三节点示例不受这条约束——约束的是页面；056 的错误页另有要求，布局要有单一根元素。三处各按各的文档来。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">建了页面不等于会被预渲染</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">还有条容易漏的 tip：只有没禁用 prerender.crawlLinks、且 prerender.routes 里至少有一个页面，你的页面才会被自动注册进预渲染。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">换句话说，建了页面不等于会被预渲染。和 038 那条兜底页空壳是同一族问题：<strong>静态产物的内容取决于构建期配置，不是文件在不在</strong>。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">05</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">导航：NuxtLink 与 navigateTo</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">页面之间导航，官方指定用 <strong>&lt;NuxtLink&gt;</strong>。它随 Nuxt 提供，不用像其它组件那样导入。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;template&gt;<br/>&nbsp;&nbsp;&lt;NuxtLink to="/"&gt;Home page&lt;/NuxtLink&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">编程式导航用 <strong>navigateTo()</strong>，官方附了一条必须遵守的 note：要么 await，要么在函数里 return 它的结果。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;script setup lang="ts"&gt;<br/>const name = ref('')<br/>const type = ref(1)<br/><br/>function navigate () {<br/>&nbsp;&nbsp;return navigateTo({<br/>&nbsp;&nbsp;&nbsp;&nbsp;path: '/search',<br/>&nbsp;&nbsp;&nbsp;&nbsp;query: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name: name.value,<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type: type.value,<br/>&nbsp;&nbsp;&nbsp;&nbsp;},<br/>&nbsp;&nbsp;})<br/>}<br/>&lt;/script&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方这个例子走的是 return 那条路，在函数里把结果返回出去。两条都合法，但既不 await 也不 return 不行。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">06</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">多个 pages 目录，靠图层</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">页面多了想分组，靠图层。默认所有页面都该在项目根的 app/pages 里，官方的说法是，可以用 Nuxt 图层创建页面分组。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">-| some-app/<br/>---| nuxt.config.ts<br/>---| pages/<br/>-----| app-page.vue<br/>-| nuxt.config.ts</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">// nuxt.config.ts<br/>export default defineNuxtConfig({<br/>&nbsp;&nbsp;extends: ['./some-app'],<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">注意图层里那个 pages/ 是 some-app/pages，不是 some-app/app/pages，通过 extends 并进主项目。图层完整的叠加规则在 068。</p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（057 节）的阅读笔记，路由映射与单根元素规则以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

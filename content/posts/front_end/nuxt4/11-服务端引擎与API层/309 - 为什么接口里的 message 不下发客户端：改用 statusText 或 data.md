@@ -1,8 +1,8 @@
 ---
 url: /posts/5e4591a3a7ee944a1ff0099dbcc933f3/
 title: 309 - 为什么接口里的 message 不下发客户端：改用 statusText 或 data
-date: 2027-01-23T09:00:00+08:00
-updated: 2027-01-23T09:00:00+08:00
+date: 2027-08-05T09:00:00+08:00
+updated: 2027-08-05T09:00:00+08:00
 author: cmdragon
 
 summary: >-

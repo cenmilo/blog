@@ -1,0 +1,63 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="显示器上的项目结构代码" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">051 讲的是别名指向哪。这一篇讲这些目录本身怎么定，六个配置项、各自的默认值、各自的基准。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">为什么值得单独一篇，因为它们的基准不是同一个，改了 srcDir 但 .nuxtignore 不生效这类问题，全在基准这一层。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">六项一览</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">先看默认值与基准。rootDir，默认 "/&lt;rootDir&gt;"，可被覆盖，nuxt ./my-app/ 会把它设为从当前工作目录算起的绝对路径，官方说通常不需要配置这个选项。srcDir，Nuxt 4 默认 "app"，Nuxt 3 配 compatibilityMode: 3 时是 "."，相对路径以 rootDir 为基准。serverDir，默认 "/&lt;rootDir&gt;/server"，相对路径同样相对 rootDir。buildDir，默认 "/&lt;rootDir&gt;/.nuxt"，官方没有给相对路径说明，默认已是绝对形态。typesDir，默认 "/&lt;rootDir&gt;/.nuxt"，相对路径会相对 rootDir。workspaceDir，默认 "/&lt;workspaceDir&gt;"，Nuxt 会尝试自动检测，可覆盖。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;"><strong>四个相对路径以 rootDir 为基准，srcDir、serverDir、typesDir，加上 071 讲 modulesDir 时也有一句配置路径相对于 options.rootDir</strong>。这一族是一致的。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">serverDir 不在 srcDir 里面</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">050 那张地图上，server/ 与 app/ 是并列的。现在有了配置层面的证据。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">srcDir 默认 app，应用在 &lt;rootDir&gt;/app。serverDir 默认 /&lt;rootDir&gt;/server，服务端在 &lt;rootDir&gt;/server，它的基准是 rootDir。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这条关系直接决定了 078 那个写法，.nuxtignore 里要写 app/pages/bar.vue，因为那个文件的真实路径是 &lt;rootDir&gt;/app/pages/bar.vue。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">还有一个反直觉点，084 会看到 watch 的基准是 srcDir，与这四个不同。同一个相对路径词，在不同配置项上基准不一样。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">第二条，dir 那九项为什么自带 app/。051 抄过 dir 一节的九个默认值。现在可以把为什么说明白了。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">dir.app 默认 "app"。dir.assets 默认 "app/assets"。dir.layouts 默认 "app/layouts"。dir.middleware 默认 "app/middleware"。dir.modules 默认 "modules"。dir.pages 默认 "app/pages"。dir.plugins 默认 "app/plugins"。dir.public 默认 "public"。dir.shared 默认 "shared"。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">它们都是相对项目根的路径，所以带 app/ 的那些就是在复述源目录在 app/ 下这件事，而 modules、public、shared 三项没有 app/ 前缀，因为它们本来就在根目录下，050 那张地图把这三个都画在与 app/ 并列的位置。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这两组并排看，dir 其实就是把这六个目录配置项摊平成一份可改的表。官方给这一节的建议也是同一个方向，自定义 Nuxt 使用的默认目录结构，除非必要，最好保持默认。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">typesDir 与 workspaceDir</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">第三条，typesDir 为什么单独存在。这一项的官方说明值得完整读。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方的原文是，<strong>定义生成的类型与 tsconfig.json 文件将被放置的目录。这默认取你的 buildDir，并与它分开，分开的好处是，当 Nuxt 到别处构建时，例如构建一个已经在开发模式下运行过的项目，你项目 tsconfig.json 所引用的那些配置仍然留在原地</strong>。如果指定的是相对路径，它会相对于你的 rootDir。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">翻译成一句话，buildDir 可以搬去别处构建，而类型引用不能跟着搬走，所以两者虽然默认同一个位置，却是两个独立可配的键。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这与 076 那份根 tsconfig.json 正好咬合，它里面写的四条 references 指向 ./.nuxt/tsconfig.app.json 这种路径，如果生成的类型目录跟着构建目录跑了，那四条引用就断了。typesDir 的存在就是防止这件事。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">第四条，workspaceDir 与 monorepo。官方写的是，定义你应用的工作区目录。在 monorepo 设置里通常会用到它。Nuxt 会尝试自动检测你的工作区目录，不过你可以在此覆盖它。通常不需要配置这个选项。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这条与 071 的 modulesDir 是一对，官方在那边写的是如果你的项目组织成 yarn workspace 风格的 monorepo，设置这个字段可能是必要的。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">于是 monorepo 里有两个自动检测可能不够、需要手动指的键，workspaceDir，工作区在哪，与 modulesDir，拿哪些目录做路径解析、类型是数组可给多个。而 068 的图层、067 的 extends、021 的 --cwd 是另外三条与 monorepo 相关的通道。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">别名叠回来：两套机制、一件事</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">把 051 那张别名表叠回来。alias 表里有两行值得与这里对照。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">{<br/>&nbsp;&nbsp;"~": "/&lt;rootDir&gt;/app",<br/>&nbsp;&nbsp;"~~": "/&lt;rootDir&gt;"<br/>}</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">注意它是硬编码到 &lt;rootDir&gt;/app 的绝对形态。于是有了一件容易踩的事。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">你改 srcDir，影响的是源码实际位置、.nuxtignore 前缀（078）、add-template 的生成路径（046）、app.config.ts 该放哪（055），不会自动带动别的。你改 alias['~']，影响的是 ~/... 这个写法解析到哪，而它默认写死为 &lt;rootDir&gt;/app。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">两者都写着 app，但它们是两份配置，官方在两处各自给了默认值，这一节没有说明它们的联动关系。所以真要动目录结构时，两处都要核对，这也是我把官方除非必要、最好保持默认那句重复一遍的原因，改一处而漏另一处，症状就是文件明明在那儿、~/ 却指到别处。后一句症状是我按两张默认值表推的判断，不是官方写在这里的话。</p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（079 节）的阅读笔记，目录配置默认值以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

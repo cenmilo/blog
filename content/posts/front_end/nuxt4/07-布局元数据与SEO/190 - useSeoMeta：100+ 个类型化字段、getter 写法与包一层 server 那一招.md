@@ -1,8 +1,8 @@
 ---
 url: /posts/e41cab52bbb038507e82722ba1a19366/
 title: 190 - useSeoMeta：100+ 个类型化字段、getter 写法与"包一层 server"那一招
-date: 2026-12-14T10:00:00+08:00
-updated: 2026-12-14T10:00:00+08:00
+date: 2027-04-08T09:00:00+08:00
+updated: 2027-04-08T09:00:00+08:00
 author: cmdragon
 
 summary: >-

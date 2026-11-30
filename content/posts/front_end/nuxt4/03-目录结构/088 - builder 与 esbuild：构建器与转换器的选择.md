@@ -1,9 +1,11 @@
 ---
 url: /posts/f1153dae6e6b8572a736239ca6c5f2a9/
 title: 088 - builder 与 esbuild：构建器与转换器的选择
-date: 2026-11-10T10:00:00+08:00
-updated: 2026-11-10T10:00:00+08:00
+date: 2026-12-27T09:00:00+08:00
+updated: 2026-12-27T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary: >-
   摘要：顶层 builder 管的是"打包应用 Vue 那一侧"用哪个构建器，类型是 'vite' | 'webpack' | 'rspack' | string | { bundle: (nuxt: Nuxt) => Promise<void> }、默认 "@nuxt/vite-builder"；Nuxt 自带三个官方构建器（默认的 Vite，以及 webpack 和 Rspack），但官方同时写明：如果用 webpack 或 rspack，必须确保 @nuxt/webpack-builder 或 @nuxt/rspack-builder 被显式安装进项目。构建器的接口是 NuxtBuilder，唯一必需的方法是 bundle，另有一个可选的 setupWatcher（只在用户通过 experimental.watcher: 'builder' 选入时，Nuxt 才调用它而不启动自己的开发文件监视器）。Nuxt 在 nuxt build 与 nuxt dev 期间各调用一次 bundle(nuxt)，时机是虚拟应用生成完、build:before 钩子触发之后，并且会把你的 bundle 包一层，让抛出的错误自动触发 build:error。要划清的界线是：可部署的服务端本身是由 Nitro 通过 @nuxt/nitro-server 产出的，不是构建器产出的。而 esbuild 这一节既不是开关也不是构建器，它只有一个 options，官方说明是"配置 Nuxt 内部使用、并传给其他构建器（如 Vite 或 webpack）的共享 esbuild 选项"，四格默认值分别是 jsxFactory "h"、jsxFragment "Fragment"、target "esnext"、tsconfigRaw 为 object。另有一条错误码值得记住：Nuxt 发现在 nuxt.config 旁边有独立的 vite.config 或 webpack.config 文件时会报 NUXT_B5004，因为 Nuxt 内部管理打包器并忽略这些文件，正确做法是把配置移进 nuxt.config 的 vite / webpack / nitro / postcss 对应键里再删掉外部文件。
@@ -25,6 +27,8 @@ tags:
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
+<img src="https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="088 封面：构建器" alt="多屏代码的开发工位" style="max-width:100%;border-radius:8px;"/>
+
 `nuxt.config` 里有三个都叫构建的东西，混在一起的后果是配置写了不生效。这一篇把它们分开：打包器选哪个、服务端由谁产出、esbuild 那一节到底管什么。
 
 先把三条线画清楚。
@@ -35,7 +39,7 @@ tags:
 | `server.builder` | 打包你的应用服务端那一侧 的构建器 | `server` 节里唯一的子项 |
 | Nitro | 可部署的服务端本身是由 Nitro 通过 `@nuxt/nitro-server` 产出的，不是 由构建器产出的。构建器通过一个带类型的契约把自己的输出交给 Nitro，由 Nitro 打包成最终的 `.output` | 官方构建器指南 |
 
-也就是说，`builder` 换掉不会改变你的服务端运行时从哪来。这两件事分别归两个键管，写错位置是白写。
+所以，`builder` 换掉不会改变你的服务端运行时从哪来。这两件事分别归两个键管，写错位置是白写。
 
 `builder`：三个官方构建器和一条硬性前提。
 

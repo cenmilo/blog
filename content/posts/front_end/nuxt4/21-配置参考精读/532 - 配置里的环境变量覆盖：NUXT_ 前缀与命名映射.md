@@ -1,8 +1,8 @@
 ---
 url: /posts/370d9c90ee50c60cfa77bd63940e96ca/
 title: 532 - 配置里的环境变量覆盖：NUXT_ 前缀与命名映射
-date: 2027-04-07T10:00:00+08:00
-updated: 2027-04-07T10:00:00+08:00
+date: 2028-03-15T09:00:00+08:00
+updated: 2028-03-15T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,0 +1,73 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="屏幕上的配置代码" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">018 讲的是 nuxt.config 里面写什么。这一篇讲这个文件本身，扩展名怎么选、那个不用导入的宏是什么、以及为什么你改了某个文件之后，整个 dev 服务器会重启而不是热更新。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">三种扩展名，和一份最小形态：<strong>nuxt.config 文件的扩展名可以是 .js、.ts 或 .mjs</strong>。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;// My Nuxt config<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">只有三种，注意没有 .cjs、也没有 .mts。对照 051 讲的 alias、015 讲的 ESM 与 CJS，这份文件本身就在构建期那一侧被读取，扩展名集合是它自己定的。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">defineNuxtConfig 不用导入</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方用 tip 标了一句，<strong>defineNuxtConfig 这个 helper 全局可用，无需导入</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">如果你更偏好，也可以显式地从 nuxt/config 导入 defineNuxtConfig。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">import { defineNuxtConfig } from 'nuxt/config'<br/><br/>export default defineNuxtConfig({<br/>&nbsp;&nbsp;// My Nuxt config<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这两段合起来是一篇小文章，为什么它能不导入就用。因为这份文件是由 CLI 进程读取的，下面它跑在哪一节会讲，框架在加载它时已经把这个宏备好了。<strong>全局可用是便利，不是魔法</strong>，而 017 讲约定的代价时提醒过，这类隐式全局，正是排查时要认出来的东西。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">四个触发完全重启的文件</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这一节最后那句，是这一篇最该记住的：<strong>为了确保你的配置保持最新，Nuxt 在检测到以下变化时会做一次完全重启——主配置文件、.env、.nuxtrc 与 .nuxtignore 这几个 dotfile</strong>。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">四样列得很具体。nuxt.config 管项目主配置，这一节与 050 讲过。.env 管环境变量，dev、build、generate 期被读，024、029 讲过。.nuxtrc 是另一种配置语法，对全局配置有用，050、047 讲过。.nuxtignore 在构建阶段忽略根目录里的文件，050 讲过。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这条规则的实操含义。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">改 .env 会让 dev 完全重启，不是热更新。这正是 018、029 那套运行时配置由环境变量覆盖的机制在开发期的表现，因为 runtimeConfig 是在进程启动时按环境解析的。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">它与 033 抄过的那句正好配对。当 dev 服务器 reload 或 restart 时，它会说明是什么引起的，而 nuxt.config 的变化还会列出真正不同的那些键，所以由一次只改格式的编辑触发的重启，可以和一次确实改了配置的重启区分开。reload 原地发生，restart 替换进程，这是 nuxt.config 或已安装依赖的变化所需要的。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">两句合起来读，这四类文件的改动走的是替换进程那条路，restart，而它会把原因打给你看，nuxt.config 那一条甚至会列出具体是哪个键变了。所以我改了配置怎么没生效的第一个排查动作，是去终端看它有没有报这次 restart。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">它跑在 CLI 进程里</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这就是为什么它不能用浏览器 API。034 抄过 dev 调试那一节的一段，正好用在这里：<strong>nuxt.config、模块与构建钩子运行在 CLI 进程里，它有自己的 inspector 在下一个端口，默认 9230</strong>。在 chrome://inspect 里把 localhost:9230 加为一个目标，点 Configure，或让你的编辑器指向它。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">nuxt.config 里不要碰浏览器对象，window、document，它根本不在浏览器里跑。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">要调试配置或模块加载，断点要打在 9230 那一侧，而不是服务端工作线程那个 9229，034 讲过。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">同理，官方在 alias 与图层那两处示例里给的都是构建期写法，fileURLToPath(new URL(...))、createResolver(import.meta.url)，051、067 讲过。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">它在其它四篇里的角色</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这一篇收尾时把 nuxt.config 这个文件在其他四篇里承担的角色串一遍，它的意义远不止写配置。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">它定义根目录。050 的原文是，Nuxt 应用的根目录，是包含 nuxt.config.ts 文件的那个目录。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">它是图层有效性的门槛。068 抄过，每个图层必须有一个 nuxt.config.ts 文件才会被识别为一个有效图层，即使它是空的。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">图层那份会与主配置合并。068 那份清单第一行的官方说明就是图层专属配置，会与主配置合并。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">它还能反过来影响自己的生成物。036 抄过，要定制类型配置，入口就是 nuxt.config 里的 typescript.*，而不是去改 tsconfig 文件。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">别在这份文件里做的事有两件。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">不要放密钥，对外的部分。018 那两条硬规则的落地方式是，能被浏览器读到的只有 runtimeConfig.public，app.config.ts 更是官方用 caution 明令禁放密钥，055 讲过。nuxt.config 顶层写的值是服务端侧的，但它会被打进构建环境，写进 git 就等于交出去，所以真正该走环境变量，029 那条生产环境没人替你加载 .env。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这一句是按 018、029、055 三节的规则合起来给的工程判断，官方在这一节没单独写。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">不要指望 nuxt.config 里能读到运行时配置。它跑在构建期 CLI 进程，034 讲过，运行时那份要 useRuntimeConfig()，018、065 那个 useRuntimeConfig(event) 的例子。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">全部选项去哪查。官方在这一节末尾给的入口是配置文档，在 Nuxt configuration 文档里发现所有可用选项。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这一系列里对应的位置，018 讲默认值与环境覆盖的两条硬规则，530 到 599 那七十篇逐节精读这份参考。现在你只要知道这份文件有边界、有基准、有重启代价，读参考时就知道自己在找什么。</p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（072 节）的阅读笔记，配置文件规则以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

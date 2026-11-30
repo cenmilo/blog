@@ -1,8 +1,8 @@
 ---
 url: /posts/928edf1259835cd70e77a16c14e750b0/
 title: 137 - key 与 pageKey：什么时候重建页面、重建与滚动和保活的分工
-date: 2026-11-26T11:00:00+08:00
-updated: 2026-11-26T11:00:00+08:00
+date: 2027-02-14T09:00:00+08:00
+updated: 2027-02-14T09:00:00+08:00
 author: cmdragon
 
 summary: >-

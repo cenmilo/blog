@@ -1,8 +1,8 @@
 ---
 url: /posts/7e88d82c5220cd7b2488f7da2c30c6eb/
 title: 095 - NuxtErrorBoundary：把客户端错误关在默认插槽里
-date: 2026-11-12T11:00:00+08:00
-updated: 2026-11-12T11:00:00+08:00
+date: 2027-01-03T09:00:00+08:00
+updated: 2027-01-03T09:00:00+08:00
 author: cmdragon
 
 summary:

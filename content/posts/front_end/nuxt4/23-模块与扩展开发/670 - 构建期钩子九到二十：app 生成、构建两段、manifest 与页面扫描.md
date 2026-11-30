@@ -1,8 +1,8 @@
 ---
 url: /posts/5421245ddda9cc9312731901891c83f3/
 title: 670 - 构建期钩子九到二十：app 生成、构建两段、manifest 与页面扫描
-date: 2027-05-23T10:00:00+08:00
-updated: 2027-05-23T10:00:00+08:00
+date: 2028-07-31T09:00:00+08:00
+updated: 2028-07-31T09:00:00+08:00
 author: cmdragon
 
 summary: >-

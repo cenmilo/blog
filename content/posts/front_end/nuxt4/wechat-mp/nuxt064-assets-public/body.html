@@ -1,0 +1,103 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="桌面上的开发工作区" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">图片放哪个目录这件事，多数人是靠试出来的。官方其实给了两节判据加一节机制，读完就不必试了。而机制那一节里有一个坑，几乎每个写动态图片列表的人都会撞。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">分工与 public/</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">Nuxt 用两个目录处理样式表、字体或图片这类资源。<strong>public/ 的内容按原样在服务器根路径提供</strong>，<strong>app/assets/ 按约定存放你希望构建工具（Vite 或 webpack）处理的资源</strong>。一句是原样提供，一句是交给构建工具处理，这就是这一篇的全部主线。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">public/ 是保住名字的那一批：包含在 public/ 目录里的文件在根路径提供，且不被构建过程修改。适合必须保住自己名字的文件，例如 robots.txt，或者大概率不会变的文件，例如 favicon.ico。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">-| public/<br/>---| favicon.ico<br/>---| og-image.png<br/>---| robots.txt</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">用法就是直接按 URL 引用。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">// app/app.vue<br/>useSeoMeta({<br/>&nbsp;&nbsp;ogImage: '/og-image.png',<br/>})</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;template&gt;<br/>&nbsp;&nbsp;&lt;img src="/img/nuxt.png" alt="Discover Nuxt"&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">注意路径里带着 /img/ 这一层，它是 public/img/ 的映射结果。例如引用 public/img/ 里的一张图片，它在静态 URL /img/nuxt.png 可用。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">tip：这在 Nuxt 2 里被称为 static/ 目录。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这一句对读旧资料有用，static/ 就是今天的 public/，617 到 629 讲迁移时会再遇到这类改名。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">app/assets/ 与三条事实</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方在 Assets 页给的处理链条说得很清楚：Nuxt 使用 Vite（默认）或 webpack 来构建并打包你的应用。这些构建工具的主要功能是处理 JavaScript 文件，但它们可以通过 Vite 的 plugins 或 webpack 的 loaders 扩展，以处理其它种类的资源，例如样式表、字体或 SVG。这一步会<strong>转换原始文件，主要出于性能或缓存目的</strong>，例如样式表压缩或浏览器缓存失效。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">转换与缓存失效这两个词解释了为什么这类文件的名字会变，哈希进文件名了。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这一节有三条容易被误读的事实。按约定，Nuxt 使用 app/assets/ 目录来存放这些文件，但<strong>这个目录没有自动扫描功能，你也可以给它用别的名字</strong>。在你应用的代码里，可以用 ~/assets/ 路径来引用位于 app/assets/ 的文件。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">&lt;template&gt;<br/>&nbsp;&nbsp;&lt;img src="~/assets/img/nuxt.png" alt="Discover Nuxt"&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">note：Nuxt 不会把 app/assets/ 目录里的文件以 /assets/my-file.png 这样的静态 URL 提供。如果你需要一个静态 URL，请使用 public/ 目录。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">没有自动扫描，这个目录不像 components/、middleware/ 那样按文件生成什么，050 那张地图上它是唯一一个由构建工具处理而非框架扫描注册定义的目录。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">可以换别的名字，051 里 dir.assets 的默认值是 "app/assets"，且它被别名为 ~assets。约定不是强制。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">不会以 /assets/xxx 提供，这是我把图片放进 app/assets 为什么 404 的官方答案。需要能被直接 URL 访问，放 public/。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">选哪张判据表：文件名必须稳定（robots.txt、favicon.ico），放 public/；需要能被固定 URL 访问到，放 public/；想让构建工具处理（压缩、缓存失效、哈希），放 app/assets/；样式表、字体这类要进打包图的，放 app/assets/；只有运行时才知道路径的，看下面两节。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">静态字面量会被改写，绑定的不会</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这一节是官方专门写的 Static vs. Dynamic src，也是最值钱的一段。当模板里的 src 是一个<strong>静态字符串字面量</strong>时，构建工具会把它改写成一个运行时 helper，该 helper 解析出最终 URL。像 /img/nuxt.png 这样的 public 路径会被包上一层，以便在页面渲染时应用你的 app.baseURL，而像 ~/assets/img/nuxt.png 这样的 bundled 路径还会额外变成一个 import，解析到带哈希的输出文件。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">&lt;template&gt;<br/>&nbsp;&nbsp;&lt;!-- Static paths are rewritten --&gt;<br/>&nbsp;&nbsp;&lt;img src="/img/nuxt.png"&gt;<br/>&nbsp;&nbsp;&lt;img src="~/assets/img/nuxt.png"&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">因为 app.baseURL 是在运行时应用的，所以即使 base URL 只在部署时才知道（例如通过 NUXT_APP_BASE_URL 设置），静态的 public 路径依然能工作，而且无论这个文件是否真的被构建处理，它都能工作。这种解析只发生在构建工具看得见的那些字面路径上。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">两种路径都会被改写，但改写的结果不同，public 路径加上 baseURL，assets 路径除了加 baseURL 还变成哈希后的 import。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">子路径部署时静态 public 路径仍然正确，因为 baseURL 是运行时才套上去的，016、029 讲过的 NUXT_APP_BASE_URL 场景。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">只对构建工具看得见的路径生效，这句是下面那个坑的来源。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">坑在这里：<strong>一个值在运行时才组装出来的绑定 :src，对构建工具是不透明的，所以这些改写都不会发生</strong>。字符串会按你写的样子原样使用。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">&lt;template&gt;<br/>&nbsp;&nbsp;&lt;!-- This does not work --&gt;<br/>&nbsp;&nbsp;&lt;img :src="`~/assets/img/${name}.png`"&gt;<br/>&lt;/template&gt;</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">因此像 /img/${name}.png 这样在运行时拼出的 public 路径不会被加上 app.baseURL 前缀。如果你的应用部署在站点根之下，请自己用 useRuntimeConfig().app.baseURL 给它加前缀，例如通过 joinURL。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这两句要连起来记，:src 拼出来的路径没人改写，~/assets/... 那种写法根本不工作，/img/... 虽然能命中文件，但在子路径部署时会漏掉 baseURL。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">三条解法</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">解法一，不需要处理就别处理，用 public/ 加 URL 引用。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">const imageUrl = computed(() =&gt; `/img/${props.name}.png`)</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">public/ 里的文件保留它们原本的文件名。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">解法二，Vite，可能的文件是有限个，显式列出 import。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">const logos = {<br/>&nbsp;&nbsp;light: () =&gt; import('./assets/img/logo-light.png?url'),<br/>&nbsp;&nbsp;dark: () =&gt; import('./assets/img/logo-dark.png?url'),<br/>}<br/><br/>const logoUrl = (await logos[props.theme]()).default</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">每一个 import 都有一个字面路径，所以 Vite 在构建期能找到这两个文件，同时在运行时只加载被选中的那个模块。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">解法三，Vite，一个目录里很多同扩展名的文件，用变量 dynamic import 或 glob。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 20px;">async function getImageUrl (name: string) {<br/>&nbsp;&nbsp;const image = await import(`./assets/img/${name}.png?url`)<br/>&nbsp;&nbsp;return image.default<br/>}</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">在这个例子里只有文件名可以是动态的。把目录与扩展名留在 import 里，Vite 才能在构建期找到那些可能的文件。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">复杂模式或需要一张可用文件的映射表时，用 import.meta.glob。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">const images = import.meta.glob&lt;string&gt;('./assets/img/*.{png,jpg,svg}', {<br/>&nbsp;&nbsp;query: '?url',<br/>&nbsp;&nbsp;import: 'default',<br/>})<br/><br/>async function getImageUrl (name: string) {<br/>&nbsp;&nbsp;const load = images[`./assets/img/${name}.png`]<br/>&nbsp;&nbsp;if (!load) {<br/>&nbsp;&nbsp;&nbsp;&nbsp;throw new Error(`Unknown image: ${name}`)<br/>&nbsp;&nbsp;}<br/>&nbsp;&nbsp;return await load()<br/>}</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">glob 导入默认是懒加载的。如果必须同步拿到这些 URL，添加 eager: true。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">const images = import.meta.glob&lt;string&gt;('./assets/img/*.{png,jpg,svg}', {<br/>&nbsp;&nbsp;query: '?url',<br/>&nbsp;&nbsp;import: 'default',<br/>&nbsp;&nbsp;eager: true,<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">每一个匹配的资源仍然会被包含进构建输出。懒加载按需加载每个匹配项，而 eager 的 glob 会一次性加载所有匹配项，可能增大你的初始 JavaScript 体积，或把小资源内联进来。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">最后一条警告单独记一下：<strong>在服务端渲染的标记里使用某个懒导入的 URL 之前，请先 await 它</strong>。Vite 的 new URL(..., import.meta.url) 模式与 SSR 不兼容。</p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（064 节）的阅读笔记，静态资源规则以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

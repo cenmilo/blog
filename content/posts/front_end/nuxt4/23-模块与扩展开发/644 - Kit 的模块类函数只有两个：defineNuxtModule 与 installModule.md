@@ -1,8 +1,8 @@
 ---
 url: /posts/3c4668366eda2b86d5de98234c6db075/
 title: 644 - Kit 的模块类函数只有两个：defineNuxtModule 与 installModule
-date: 2027-05-14T11:00:00+08:00
-updated: 2027-05-14T11:00:00+08:00
+date: 2028-07-05T09:00:00+08:00
+updated: 2028-07-05T09:00:00+08:00
 author: cmdragon
 
 summary:

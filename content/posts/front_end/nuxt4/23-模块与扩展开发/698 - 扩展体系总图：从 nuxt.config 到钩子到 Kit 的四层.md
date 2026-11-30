@@ -1,8 +1,8 @@
 ---
 url: /posts/7a1dd32294963c39e8b258d33ef80974/
 title: 698 - 扩展体系总图：从 nuxt.config 到钩子到 Kit 的四层
-date: 2027-06-01T11:00:00+08:00
-updated: 2027-06-01T11:00:00+08:00
+date: 2028-08-28T09:00:00+08:00
+updated: 2028-08-28T09:00:00+08:00
 author: cmdragon
 
 summary:

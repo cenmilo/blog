@@ -1,8 +1,8 @@
 ---
 url: /posts/63ce81f6aa1baa1107f40751a72186e3/
 title: 417 - CSS Modules 与 scoped：文档记载的支持范围
-date: 2027-02-28T09:00:00+08:00
-updated: 2027-02-28T09:00:00+08:00
+date: 2027-11-21T09:00:00+08:00
+updated: 2027-11-21T09:00:00+08:00
 author: cmdragon
 
 summary:

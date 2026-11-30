@@ -1,8 +1,8 @@
 ---
 url: /posts/823f7be26c740db5cf18dccdb990d7eb/
 title: 139 - setPageLayout：动态换布局的两个前提与 v4.3 的 props
-date: 2026-11-27T10:00:00+08:00
-updated: 2026-11-27T10:00:00+08:00
+date: 2027-02-16T09:00:00+08:00
+updated: 2027-02-16T09:00:00+08:00
 author: cmdragon
 
 summary: >-

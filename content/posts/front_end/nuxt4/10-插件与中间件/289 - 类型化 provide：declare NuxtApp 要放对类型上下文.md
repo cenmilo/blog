@@ -1,8 +1,8 @@
 ---
 url: /posts/eeb89cb0c68b8d1d17c03f82b68d6d42/
 title: 289 - 类型化 provide：declare NuxtApp 要放对类型上下文
-date: 2027-01-16T10:00:00+08:00
-updated: 2027-01-16T10:00:00+08:00
+date: 2027-07-16T09:00:00+08:00
+updated: 2027-07-16T09:00:00+08:00
 author: cmdragon
 
 summary:

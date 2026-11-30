@@ -1,8 +1,8 @@
 ---
 url: /posts/31d6305d1d8f9b537a19ef3914dc4b55/
 title: 699 - 模块开发排错：sourcemaps、--inspect 与 IDE 配置能查到哪一步
-date: 2027-06-02T09:00:00+08:00
-updated: 2027-06-02T09:00:00+08:00
+date: 2028-08-29T09:00:00+08:00
+updated: 2028-08-29T09:00:00+08:00
 author: cmdragon
 
 summary:

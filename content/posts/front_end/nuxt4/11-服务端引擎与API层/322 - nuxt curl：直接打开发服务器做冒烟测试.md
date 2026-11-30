@@ -1,8 +1,8 @@
 ---
 url: /posts/cac7c48b0efb2f5fcbd829c4c685ba28/
 title: 322 - nuxt curl：直接打开发服务器做冒烟测试
-date: 2027-01-27T10:00:00+08:00
-updated: 2027-01-27T10:00:00+08:00
+date: 2027-08-18T09:00:00+08:00
+updated: 2027-08-18T09:00:00+08:00
 author: cmdragon
 
 summary:

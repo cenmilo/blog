@@ -1,8 +1,8 @@
 ---
 url: /posts/f6fe6459234353927cd4b13fcdc6d199/
 title: 808 - 错误边界（2）：给这一块套上 NuxtErrorBoundary，抛错只吃掉这一块
-date: 2026-10-31T10:00:00+08:00
-updated: 2026-10-31T10:00:00+08:00
+date: 2028-12-16T09:00:00+08:00
+updated: 2028-12-16T09:00:00+08:00
 author: cmdragon
 
 summary:

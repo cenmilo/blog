@@ -1,8 +1,8 @@
 ---
 url: /posts/85737d134124550978edc151ef2972e2/
 title: 407 - 钩子与模块类型：NuxtConfig 与自定义字段
-date: 2027-02-24T11:00:00+08:00
-updated: 2027-02-24T11:00:00+08:00
+date: 2027-11-11T09:00:00+08:00
+updated: 2027-11-11T09:00:00+08:00
 author: cmdragon
 
 summary:

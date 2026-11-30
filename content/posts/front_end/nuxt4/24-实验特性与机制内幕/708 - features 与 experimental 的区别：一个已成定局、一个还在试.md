@@ -1,8 +1,8 @@
 ---
 url: /posts/f1c46ae625a8c79c5d0eeadc6281eda6/
 title: 708 - features 与 experimental 的区别：一个已成定局、一个还在试
-date: 2027-06-05T09:00:00+08:00
-updated: 2027-06-05T09:00:00+08:00
+date: 2028-09-07T09:00:00+08:00
+updated: 2028-09-07T09:00:00+08:00
 author: cmdragon
 
 summary: >-

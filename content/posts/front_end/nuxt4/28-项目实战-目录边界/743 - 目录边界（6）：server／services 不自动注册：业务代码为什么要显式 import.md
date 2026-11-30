@@ -1,8 +1,8 @@
 ---
 url: /posts/5133b7136338d1b1e583a9f24e8b7958/
 title: 743 - 目录边界（6）：server／services 不自动注册：业务代码为什么要显式 import
-date: 2026-10-20T14:00:00+08:00
-updated: 2026-10-20T14:00:00+08:00
+date: 2028-10-12T09:00:00+08:00
+updated: 2028-10-12T09:00:00+08:00
 author: cmdragon
 
 summary:

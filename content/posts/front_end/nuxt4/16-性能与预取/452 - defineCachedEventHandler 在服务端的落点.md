@@ -1,8 +1,8 @@
 ---
 url: /posts/86c0f22786099f101b89f9d49c952096/
 title: 452 - defineCachedEventHandler 在服务端的落点
-date: 2027-03-11T11:00:00+08:00
-updated: 2027-03-11T11:00:00+08:00
+date: 2027-12-26T09:00:00+08:00
+updated: 2027-12-26T09:00:00+08:00
 author: cmdragon
 
 summary:

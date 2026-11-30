@@ -1,8 +1,8 @@
 ---
 url: /posts/de847f25f637a01d9f4f6ce7449e27d8/
 title: 809 - 错误边界（3）：error 槽里那两样东西，显示与回去
-date: 2026-10-31T11:00:00+08:00
-updated: 2026-10-31T11:00:00+08:00
+date: 2028-12-17T09:00:00+08:00
+updated: 2028-12-17T09:00:00+08:00
 author: cmdragon
 
 summary:

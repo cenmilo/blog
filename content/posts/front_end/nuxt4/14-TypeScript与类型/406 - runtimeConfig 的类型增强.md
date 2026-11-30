@@ -1,8 +1,8 @@
 ---
 url: /posts/d57e1544c0abfdf004adfaa7b3b8bc6a/
 title: 406 - runtimeConfig 的类型增强
-date: 2027-02-24T10:00:00+08:00
-updated: 2027-02-24T10:00:00+08:00
+date: 2027-11-10T09:00:00+08:00
+updated: 2027-11-10T09:00:00+08:00
 author: cmdragon
 
 summary:

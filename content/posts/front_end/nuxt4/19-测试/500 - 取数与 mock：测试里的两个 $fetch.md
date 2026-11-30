@@ -1,8 +1,8 @@
 ---
 url: /posts/098e1fb2f405f92ce80689f0db63649e/
 title: 500 - 取数与 mock：测试里的两个 $fetch
-date: 2027-03-27T11:00:00+08:00
-updated: 2027-03-27T11:00:00+08:00
+date: 2028-02-12T09:00:00+08:00
+updated: 2028-02-12T09:00:00+08:00
 author: cmdragon
 
 summary:

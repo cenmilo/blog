@@ -1,8 +1,8 @@
 ---
 url: /posts/cbe7ef8c83f5341303324e49e39f01ea/
 title: 759 - 接口错误契约（4）：状态短语只放 ASCII，表里没有的码也有兜底
-date: 2026-10-23T12:00:00+08:00
-updated: 2026-10-23T12:00:00+08:00
+date: 2028-10-28T09:00:00+08:00
+updated: 2028-10-28T09:00:00+08:00
 author: cmdragon
 
 summary:

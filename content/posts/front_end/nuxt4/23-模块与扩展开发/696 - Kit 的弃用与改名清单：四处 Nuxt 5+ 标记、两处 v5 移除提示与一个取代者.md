@@ -1,8 +1,8 @@
 ---
 url: /posts/5fc541006ddd1dec97297deef20bd552/
 title: 696 - Kit 的弃用与改名清单：四处 Nuxt 5+ 标记、两处 v5 移除提示与一个取代者
-date: 2027-06-01T09:00:00+08:00
-updated: 2027-06-01T09:00:00+08:00
+date: 2028-08-26T09:00:00+08:00
+updated: 2028-08-26T09:00:00+08:00
 author: cmdragon
 
 summary: >-

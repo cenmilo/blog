@@ -1,8 +1,8 @@
 ---
 url: /posts/e7d96848be3ed1a462caa9c2326fc512/
 title: 421 - assets 里的样式：走打包器才有 hash
-date: 2027-03-01T10:00:00+08:00
-updated: 2027-03-01T10:00:00+08:00
+date: 2027-11-25T09:00:00+08:00
+updated: 2027-11-25T09:00:00+08:00
 author: cmdragon
 
 summary:

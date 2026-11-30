@@ -1,0 +1,65 @@
+<p style="text-align:center;margin:0 0 30px;"><img src="assets/hero.jpg" alt="戴耳机的开发者坐在屏幕前" style="max-width:100%;border-radius:8px;"/></p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">前面有一整篇讲这个目录里生成了什么文件。这一篇只解决一个动作：把它挪走。看起来就是一行配置，实际上有一串东西读着它，其中最容易被漏掉的那个还牵扯到类型。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">01</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">buildDir 官方只有两句话</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">它是什么，定义你的 Nuxt 构建文件将被放置的目录。什么时候用，<strong>很多工具假定 .nuxt 是隐藏目录（因为它以 . 开头）。如果这造成了问题，你可以用这个选项来阻止</strong>。类型与默认，string，默认 "/&lt;rootDir&gt;/.nuxt"。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">官方给的示例也短。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;buildDir: 'nuxt-build',<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">注意这两句话的份量：官方只把 buildDir 用在某个工具不能处理带点的目录名这一类问题上，没有推荐你为了整洁或为了缓存策略去改它。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">挪走之前，先记住这个目录的三条规矩。这三条与 buildDir 无关，但改了路径之后仍然全部成立。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">一，这个目录应当加进 .gitignore，避免把开发构建产物推进仓库。官方 gitignore 页列的那一行是 .nuxt。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">二，你不应该碰里面的任何文件，因为运行 nuxt dev 时整个目录会被重新创建。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">三，Nuxt 为模块提供了一个虚拟文件系统（VFS），让模块可以往这个目录里加模板而不必写到磁盘。想看生成的文件，官方指的路是开发模式打开 Nuxt DevTools，进 Virtual Files 标签页。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">第三条决定了：不是所有你能看到的生成文件都真的落在这个目录里。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">02</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">有六处读着 buildDir</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">nuxt cleanup，删除你的构建目录，也就是 .nuxt，除非 buildDir 另有说明——只要 buildDir 写对了，cleanup 会自动跟到新位置。Kit 的模板接口，addTemplate 类接口在构建期间把给定模板渲染进虚拟文件系统，并可选地写到项目 buildDir 的磁盘上，不提供 dst 时，它会从 filename 路径和 nuxt 的 buildDir 选项生成——模块不写死路径，跟着走。Kit 的 writeTypes，生成 tsconfig.json 并写入项目的 buildDir。hooks 里的官方示例，path.join(builder.nuxt.options.buildDir, 'extra-file') 然后写文件——官方自己就是读这个选项来定位目录的。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">自定义构建器的两半要说清。生产这一侧，它把客户端和（若 nuxt.options.ssr）服务端构建跑完，把产物写入 nuxt.options.buildDir 并注册为构建输出，示例取法 resolve(nuxt.options.buildDir, 'dist/server')。开发这一侧，<strong>构建输出通常接到活的、内存里的源，而不是磁盘上的文件</strong>，例如 SSR 入口可能由打包器的内存输出提供，客户端清单可能从 dev 模块图计算，而不是从 nuxt.options.buildDir 读取。所以 dev 下目录里没文件不等于没构建。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">一句话总结这张表：该跟着 buildDir 的地方都会跟着，你不需要为它们逐个改配置。真正需要你操心的只有下面这一处。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">03</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">关键的一刀：typesDir 与它分开</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">typesDir 的官方定义连着给了几句，最要紧的是设计理由那句。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">定义放置生成的类型和 tsconfig.json 文件的目录。它默认取你的 buildDir，不改时，类型和构建产物在同一个目录。<strong>之所以与 buildDir 分开，是为了让项目 tsconfig.json 所引用的那些配置，在 Nuxt 到别处构建时依然留在原位</strong>（正如构建一个已经运行过开发的项目时那样）。相对路径相对 rootDir，默认 "/&lt;rootDir&gt;/.nuxt"，与 buildDir 同为 rootDir 基准。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">于是会出现一个反直觉但正确的结果。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">export default defineNuxtConfig({<br/>&nbsp;&nbsp;buildDir: 'nuxt-build',<br/>})</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">构建产物搬到 nuxt-build/，生成的类型仍然留在 .nuxt/。<strong>这不是 bug，是官方那句 separate from it 的直接体现</strong>。它保住的正是项目根那个文件里的引用。</p>
+
+<p style="font-family:Consolas,Monaco,monospace;font-size:14px;background:#2b2f36;color:#d8e0ea;border-radius:6px;padding:14px 16px;line-height:1.7;margin:0 0 24px;">{<br/>&nbsp;&nbsp;"files": [],<br/>&nbsp;&nbsp;"references": [<br/>&nbsp;&nbsp;&nbsp;&nbsp;{ "path": "./.nuxt/tsconfig.app.json" },<br/>&nbsp;&nbsp;&nbsp;&nbsp;{ "path": "./.nuxt/tsconfig.server.json" },<br/>&nbsp;&nbsp;&nbsp;&nbsp;{ "path": "./.nuxt/tsconfig.shared.json" },<br/>&nbsp;&nbsp;&nbsp;&nbsp;{ "path": "./.nuxt/tsconfig.node.json" }<br/>&nbsp;&nbsp;]<br/>}</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">Nuxt 会自动生成 .nuxt/tsconfig.app.json、.nuxt/tsconfig.server.json、.nuxt/tsconfig.node.json 和 .nuxt/tsconfig.shared.json 这几个文件，里面包含推荐的基础 TypeScript 配置，以及对自动导入、API 路由类型、路径别名等等的引用。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">如果你希望类型也跟着搬家，得显式再写一个 typesDir: 'nuxt-build'。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">这时候根 tsconfig.json 里那四条指向 .nuxt/ 的引用就成了你要核对的东西，它们是硬写成 .nuxt 的，而官方对这个文件的告诫是：不建议直接修改此文件的内容，因为这样做可能覆盖 Nuxt 或其他模块依赖的重要设置。请通过 nuxt.config.ts 来扩展它。所以能改的入口是配置而不是那个文件，typescript.tsConfig 与逐上下文的覆盖项才是官方给的口子。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">所以 typesDir 属于能不动就别动的那一类：动它收益是目录整齐，代价是类型链路可能整条断掉，而断掉的表现是编辑器一片红、nuxt typecheck 找不到东西，跟改动本身看起来毫无关系。</p>
+
+<p style="text-align:center;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:3px;line-height:1;margin:50px 0 0;">04</p>
+<p style="text-align:center;font-size:21px;font-weight:bold;color:#333333;margin:10px 0 26px;">该不该改：三个场景</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">某个工具处理不了以 . 开头的目录，这正是官方给出的用例：只设 buildDir，让类型继续留在 .nuxt。想让构建产物和生成类型彻底分开存放，buildDir 与 typesDir 分别设置，设完必须实测 nuxt prepare 与 nuxt typecheck。只是嫌 .nuxt 太乱、想换个名字，不改，清理交给 nuxt cleanup，查看交给 DevTools 的 Virtual Files。</p>
+
+<p style="font-size:16px;line-height:1.8;color:#3f3f3f;margin:0 0 20px;">另外别忘了 .gitignore：官方列的是 .nuxt 这一行，如果你把目录挪成了不带点的名字，那一行就盖不住新目录，需要自己补。</p>
+
+<p style="font-size:14px;line-height:1.8;color:#8a8a8a;margin:40px 0 0;border-top:1px solid #eeeeee;padding-top:18px;">说明：本文是 Nuxt 官方文档目录结构章节（087 节）的阅读笔记，buildDir 与 typesDir 规则以官方文档为准。文中 0xx 编号指本系列的其它篇目。</p>

@@ -1,8 +1,8 @@
 ---
 url: /posts/b60258e7ea7be5ca45f1d96f75d22244/
 title: 434 - 什么时候用 NuxtPicture 而不是 NuxtImg
-date: 2027-03-05T11:00:00+08:00
-updated: 2027-03-05T11:00:00+08:00
+date: 2027-12-08T09:00:00+08:00
+updated: 2027-12-08T09:00:00+08:00
 author: cmdragon
 
 summary:

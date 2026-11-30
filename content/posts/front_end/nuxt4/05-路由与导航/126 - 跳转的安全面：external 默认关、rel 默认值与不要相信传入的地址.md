@@ -1,8 +1,8 @@
 ---
 url: /posts/9ea4da62e6e817f504d854f2680d06b0/
 title: 126 - 跳转的安全面：external 默认关、rel 默认值与不要相信传入的地址
-date: 2026-11-23T09:00:00+08:00
-updated: 2026-11-23T09:00:00+08:00
+date: 2027-02-03T09:00:00+08:00
+updated: 2027-02-03T09:00:00+08:00
 author: cmdragon
 
 summary: >-

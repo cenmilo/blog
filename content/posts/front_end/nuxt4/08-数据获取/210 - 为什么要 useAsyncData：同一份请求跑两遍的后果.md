@@ -1,8 +1,8 @@
 ---
 url: /posts/a7efd584b6f57554e18f271b78a3160c/
 title: 210 - 为什么要 useAsyncData：同一份请求跑两遍的后果
-date: 2026-12-21T09:00:00+08:00
-updated: 2026-12-21T09:00:00+08:00
+date: 2027-04-28T09:00:00+08:00
+updated: 2027-04-28T09:00:00+08:00
 author: cmdragon
 
 summary:

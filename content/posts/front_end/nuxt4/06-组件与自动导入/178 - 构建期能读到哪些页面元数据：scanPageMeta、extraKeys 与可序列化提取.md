@@ -1,8 +1,8 @@
 ---
 url: /posts/9c588ffeee60b348234ea689af915e6d/
 title: 178 - 构建期能读到哪些页面元数据：scanPageMeta、extraKeys 与可序列化提取
-date: 2026-12-10T10:00:00+08:00
-updated: 2026-12-10T10:00:00+08:00
+date: 2027-03-27T09:00:00+08:00
+updated: 2027-03-27T09:00:00+08:00
 author: cmdragon
 
 summary: >-

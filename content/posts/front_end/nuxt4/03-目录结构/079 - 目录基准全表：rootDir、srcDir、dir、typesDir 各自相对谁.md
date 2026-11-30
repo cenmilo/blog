@@ -1,9 +1,11 @@
 ---
 url: /posts/4a0e595386902328f890c7eefc80ee2e/
 title: 079 - 目录基准全表：rootDir、srcDir、dir、typesDir 各自相对谁
-date: 2026-11-07T10:00:00+08:00
-updated: 2026-11-07T10:00:00+08:00
+date: 2026-12-18T09:00:00+08:00
+updated: 2026-12-18T09:00:00+08:00
 author: cmdragon
+
+cover: https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary:
   摘要：这一系列里出现的目录类配置项有六个，官方给它们的默认值与基准各不相同，混用就是"改了没生效"的常见来源。rootDir 定义应用的根目录，默认是 /<rootDir>，官方明确它可以被覆盖（运行 nuxt ./my-app/ 会把 rootDir 设为从当前工作目录算起那个路径的绝对路径）并写了"通常不需要配置这个选项"。srcDir 定义源目录，相对路径以 rootDir 为基准，默认在 Nuxt 4 是 "app"、在 compatibilityMode 为 3 的 Nuxt 3 是 "."。serverDir 默认 /<rootDir>/server 且相对路径同样以 rootDir 为基准——注意它的基准是 rootDir 而不是 srcDir，所以服务端目录与 app/ 是并列关系。buildDir 默认 /<rootDir>/.nuxt，官方说明许多工具假定以 . 开头的是隐藏目录、如有问题可用该选项避开。typesDir 定义生成的类型与 tsconfig 文件放在哪里，官方写明它默认取你的 buildDir、与它分开是为了让项目 tsconfig.json 引用的那些配置在 Nuxt 到别处构建时仍留在原地，相对路径以 rootDir 为基准，默认 /<rootDir>/.nuxt。workspaceDir 定义工作区目录，官方说它常用于 monorepo、Nuxt 会尝试自动检测但可在此覆盖、通常不需要配置。dir 一节里那九个子项默认值多数带着 app/ 前缀（例如 dir.pages 默认 "app/pages"），而官方给这一节的建议就是"除非必要最好保持默认"。
@@ -24,6 +26,8 @@ tags:
 
 
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
+
+<img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="079 封面：目录基准" alt="显示器上的项目结构代码" style="max-width:100%;border-radius:8px;"/>
 
 051 讲的是别名指向哪。这一篇讲这些目录本身怎么定，六个配置项、各自的默认值、各自的基准。
 
@@ -70,13 +74,13 @@ tags:
 
 第三条，`typesDir` 为什么单独存在。这一项的官方说明值得完整读，它解释了一个非常具体的工程场景。
 
-官方原话，定义生成的类型与 `tsconfig.json` 文件将被放置的目录。这默认取你的 `buildDir`，并与它分开，分开的好处是，当 Nuxt 到别处构建时，例如构建一个已经在开发模式下运行过的项目，你项目 `tsconfig.json` 所引用的那些配置仍然留在原地。如果指定的是相对路径，它会相对于你的 `rootDir`。
+官方的原文是，定义生成的类型与 `tsconfig.json` 文件将被放置的目录。这默认取你的 `buildDir`，并与它分开，分开的好处是，当 Nuxt 到别处构建时，例如构建一个已经在开发模式下运行过的项目，你项目 `tsconfig.json` 所引用的那些配置仍然留在原地。如果指定的是相对路径，它会相对于你的 `rootDir`。
 
 翻译成一句话，`buildDir` 可以搬去别处构建，而类型引用不能跟着搬走，所以两者虽然默认同一个位置，却是两个独立可配的键。
 
 这与 076 那份根 `tsconfig.json` 正好咬合，它里面写的四条 `references` 指向 `./.nuxt/tsconfig.app.json` 这种路径，如果生成的类型目录跟着构建目录跑了，那四条引用就断了。`typesDir` 的存在就是防止这件事。
 
-第四条，`workspaceDir` 与 monorepo。官方原话，定义你应用的工作区目录。在 monorepo 设置里通常会用到它。Nuxt 会尝试自动检测你的工作区目录，不过你可以在此覆盖它。通常不需要配置这个选项。
+第四条，`workspaceDir` 与 monorepo。官方写的是，定义你应用的工作区目录。在 monorepo 设置里通常会用到它。Nuxt 会尝试自动检测你的工作区目录，不过你可以在此覆盖它。通常不需要配置这个选项。
 
 这条与 071 的 `modulesDir` 是一对，官方在那边写的是如果你的项目组织成 yarn workspace 风格的 monorepo，设置这个字段可能是必要的。
 

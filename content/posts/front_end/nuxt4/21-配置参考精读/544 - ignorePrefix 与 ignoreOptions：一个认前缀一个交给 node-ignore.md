@@ -1,8 +1,8 @@
 ---
 url: /posts/89607e2d93fcc9989f56c48b4e6d46f7/
 title: 544 - ignorePrefix 与 ignoreOptions：一个认前缀一个交给 node-ignore
-date: 2027-04-11T10:00:00+08:00
-updated: 2027-04-11T10:00:00+08:00
+date: 2028-03-27T09:00:00+08:00
+updated: 2028-03-27T09:00:00+08:00
 author: cmdragon
 
 summary: >-

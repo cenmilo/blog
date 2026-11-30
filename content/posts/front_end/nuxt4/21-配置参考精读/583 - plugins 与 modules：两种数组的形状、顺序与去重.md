@@ -1,8 +1,8 @@
 ---
 url: /posts/adcb2c450adf4924171f0d880e4c2ab7/
 title: 583 - plugins 与 modules：两种数组的形状、顺序与去重
-date: 2027-04-24T10:00:00+08:00
-updated: 2027-04-24T10:00:00+08:00
+date: 2028-05-05T09:00:00+08:00
+updated: 2028-05-05T09:00:00+08:00
 author: cmdragon
 
 summary: >-

@@ -1,8 +1,8 @@
 ---
 url: /posts/406c3b9694823dbb1e9aa145e8468152/
 title: 318 - useRequestFetch：服务端取数时把请求头带上
-date: 2027-01-26T09:00:00+08:00
-updated: 2027-01-26T09:00:00+08:00
+date: 2027-08-14T09:00:00+08:00
+updated: 2027-08-14T09:00:00+08:00
 author: cmdragon
 
 summary: >-

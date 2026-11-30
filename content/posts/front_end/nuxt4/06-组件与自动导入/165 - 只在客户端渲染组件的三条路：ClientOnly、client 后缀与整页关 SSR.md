@@ -1,8 +1,8 @@
 ---
 url: /posts/e3fb70bf061f39c3a88b881f9cd32e06/
 title: 165 - 只在客户端渲染组件的三条路：ClientOnly、client 后缀与整页关 SSR
-date: 2026-12-06T09:00:00+08:00
-updated: 2026-12-06T09:00:00+08:00
+date: 2027-03-14T09:00:00+08:00
+updated: 2027-03-14T09:00:00+08:00
 author: cmdragon
 
 summary: >-

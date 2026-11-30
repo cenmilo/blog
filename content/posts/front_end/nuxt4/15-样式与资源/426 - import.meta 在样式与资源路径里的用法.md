@@ -1,8 +1,8 @@
 ---
 url: /posts/e6859a028b7638657ef0d2ec895288b8/
 title: 426 - import.meta 在样式与资源路径里的用法
-date: 2027-03-03T09:00:00+08:00
-updated: 2027-03-03T09:00:00+08:00
+date: 2027-11-30T09:00:00+08:00
+updated: 2027-11-30T09:00:00+08:00
 author: cmdragon
 
 summary:

@@ -1,8 +1,8 @@
 ---
 url: /posts/3ec9b7ce1d854bc6cdc108e30c2f05b1/
 title: 797 - 仪表盘切片（3）：岛屿拿不到页面状态，只能用 props 递进去
-date: 2026-10-29T11:00:00+08:00
-updated: 2026-10-29T11:00:00+08:00
+date: 2028-12-05T09:00:00+08:00
+updated: 2028-12-05T09:00:00+08:00
 author: cmdragon
 
 summary:

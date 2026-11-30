@@ -1,8 +1,8 @@
 ---
 url: /posts/c1336773232bdb7cd9ecd309aa2424d1/
 title: 613 - 服务端类迁移：一句没有运行时 Nuxt 依赖与三步清理
-date: 2027-05-04T10:00:00+08:00
-updated: 2027-05-04T10:00:00+08:00
+date: 2028-06-04T09:00:00+08:00
+updated: 2028-06-04T09:00:00+08:00
 author: cmdragon
 
 summary:

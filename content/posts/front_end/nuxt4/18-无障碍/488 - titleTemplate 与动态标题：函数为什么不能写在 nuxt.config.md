@@ -1,8 +1,8 @@
 ---
 url: /posts/d5b109d6a1bb659af49ea8b25289f332/
 title: 488 - titleTemplate 与动态标题：函数为什么不能写在 nuxt.config
-date: 2027-03-23T11:00:00+08:00
-updated: 2027-03-23T11:00:00+08:00
+date: 2028-01-31T09:00:00+08:00
+updated: 2028-01-31T09:00:00+08:00
 author: cmdragon
 
 summary:

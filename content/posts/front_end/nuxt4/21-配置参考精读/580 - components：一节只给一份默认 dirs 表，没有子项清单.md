@@ -1,8 +1,8 @@
 ---
 url: /posts/7779812878e1c32f49812e44b66cc07a/
 title: 580 - components：一节只给一份默认 dirs 表，没有子项清单
-date: 2027-04-23T10:00:00+08:00
-updated: 2027-04-23T10:00:00+08:00
+date: 2028-05-02T09:00:00+08:00
+updated: 2028-05-02T09:00:00+08:00
 author: cmdragon
 
 summary: >-
