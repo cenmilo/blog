@@ -29,11 +29,11 @@ tags:
 
 <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="062 封面：组件" alt="暗色键盘上的代码界面" style="max-width:100%;border-radius:8px;"/>
 
-025 我让你记住标签名就是文件名。那是一句简化说法。这一篇给它补上真正的规则，路径也在名字里，而你能用三种方式干预这件事。
+025 我让你记住"标签名就是文件名"，那是简化说法。真实规则里路径也参与：组件放进子目录，目录名就被拼进名字。
 
-先说这条性质：`components/` 目录就是放所有 Vue 组件的地方，Nuxt 会自动导入这里的任何组件，连同你使用的任何模块所注册的组件。
+`components/` 目录就是放 Vue 组件的地方，放进去就自动导入，不用写 import，你装的模块注册的组件也一并算数。
 
-例子就是最常见的那个形态。
+最常见的形态长这样：
 
 ```bash [Directory Structure]
 -| components/
@@ -51,27 +51,21 @@ tags:
 </template>
 ```
 
-括号里那半句容易被忽略，但它是这一章后半段，库作者那节，的前提，模块注册的组件走的是同一套自动导入。
+括号里那半句别跳过，后半段讲库作者那节要用到——模块注册的组件走的就是同一套自动导入。
 
-名字怎么生成：组件放在嵌套目录里时，比如 `components/base/foo/Button.vue`，名字基于它自己的路径目录与文件名，重复的段会被去掉，得到 `<BaseFooButton />`。
+组件一进嵌套目录，名字就跟着路径走。比如 `components/base/foo/Button.vue`，名字拿路径目录加文件名拼出来，重复的段会被去掉，得到 `<BaseFooButton />`。
 
-配套有条 note：为了清晰，建议组件的文件名与它的名字匹配，上面那个例子可以把 `Button.vue` 重命名为 `BaseFooButton.vue`。
+官方建议文件名跟名字保持一致，那个例子就是把 `Button.vue` 改名成 `BaseFooButton.vue`。不然文件里叫 Button，模板里写 BaseFooButton，找起来总得多想一步。
 
-这张推导要看得准，`base` 加 `foo` 加 `Button` 得到 `BaseFooButton`，各段首字母大写拼起来。而重复段被去掉这句你在 059 的布局命名表里刚见过同一条规则，框架这套路径生成名字的逻辑是共用的。
+`base`、`foo`、`Button` 各取一段，首字母大写拼起来，就得到 `BaseFooButton`。"重复的段会被去掉"这句你该眼熟，059 的布局命名表里是同一条规则，Nuxt 从路径生成名字的逻辑是共用的。
 
-想分组但不动名字，就用圆括号目录：`components/base/(foo)/Button.vue` 的名字会跳过分组目录，结果是 `<BaseButton />`。
+想分组但不动名字，用圆括号目录。`components/base/(foo)/Button.vue` 生成的是 `<BaseButton />`，`(foo)` 整段被跳过。
 
-对照上面那两条，`(foo)` 与 `foo` 的唯一区别就是后者进名字、前者不进。058 讲路由时圆括号目录也是同一个语义，URL 里被忽略。圆括号等于这只表达目录组织意图。
+对照着看，`(foo)` 和 `foo` 唯一的区别就是前者不进名字。这个语义 058 你已经见过，路由那边的圆括号目录也是在 URL 里被忽略。圆括号就表达一件事：这段只是我拿来组织目录的，别的什么都不干。
 
-干预命名的手段有三个，各管一段。
+改名字的手段就三样：圆括号管"跳过这一段"，上面说完了；`pathPrefix: false` 管整个路径都不参与，只按文件名注册；`prefix` 管给某个目录的所有组件统一加前缀。后两个写在 `nuxt.config` 里，挨个看。
 
-圆括号分组目录，写在目录名上，改的是跳过这一段、不进名字，官方依据是组件的名字会跳过分组目录。
-
-`pathPrefix: false` 写在 `nuxt.config` 的扩展形式里，改的是完全不用路径、只按名字。
-
-`prefix: 'Special'` 写在某个目录项上，给这个目录统一加一个前缀。
-
-`pathPrefix: false` 的说明：如果你希望仅基于组件的名字来自动导入，而不是基于路径，就在扩展形式的配置对象里把 `pathPrefix` 选项设为 `false`。
+想只按组件自己的名字自动导入、路径完全不参与，就把 `pathPrefix` 设为 `false`。注意它写在扩展形式的配置对象里，不是顶层开关。
 
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
@@ -84,13 +78,11 @@ export default defineNuxtConfig({
 })
 ```
 
-这会按 Nuxt 2 的策略注册组件：`~/components/Some/MyComponent.vue` 将可用作 `<MyComponent>` 而不是 `<SomeMyComponent>`。
+效果是回到 Nuxt 2 的注册策略：`~/components/Some/MyComponent.vue` 用的时候直接写 `<MyComponent>`，不再是 `<SomeMyComponent>`。
 
-这一条在升级语境里分量更重，它是把默认的路径前缀策略换回旧策略的开关。而新写项目里，我理解它更适合你已经有按名字引用组件的旧代码或习惯的场景，这一句是我的读法，官方在这里只描述了行为。
+从老项目迁过来的人最需要它——代码里已经写满按名字引用的标签，开了开关就不用逐个改。新项目我倒不建议一上来就关，路径前缀好歹能看出组件住在哪个目录。这是我自己的偏好，官方只描述了行为。
 
-默认只扫 `~/components` 一个目录。想加别的目录、或改变这个目录某个子文件夹里的扫描方式，就把额外目录加进配置。
-
-官方这份数组注释很多，我原样保留，每条注释都是路径到组件名的实例。
+默认只扫 `~/components` 一个目录。想加别的目录，或者只改某个子文件夹的扫描方式，就把目录写进配置数组。下面这段注释值得逐条读，每条都是一个"路径 => 组件名"的实例。
 
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
@@ -114,15 +106,9 @@ export default defineNuxtConfig({
 })
 ```
 
-这段里有两条顺序要求，官方各写了一句。
+数组的顺序不是随便排的。注释里那句写得很直白：要在 `~/components` 的子目录上做覆盖，`'~/components'` 本身就得放最后。note 补了原因，目录是按顺序扫描的。合起来就一条：具体目录在前，宽泛的殿后。顺序写反，子目录上想做的覆盖就不作数了。
 
-注释里那条，如果你在 `~/components` 的子目录上要应用覆盖，这一项，`'~/components'` 本身，必须放在最后。
-
-紧跟的 note，任何嵌套目录都需要先加，因为它们是按顺序扫描的。
-
-两句合起来是一个规则，更具体的，嵌套，目录写在前面，宽泛的 `~/components` 写在最后。写反了的表现就是你以为会被子目录规则覆盖的名字，被通用规则抢走了。
-
-每个目录项还接受 `pattern` 与 `ignore` 两个 glob 选项，控制在 `path` 之内扫描哪些文件。组件住在不符合默认布局的嵌套目录里时很有用，比如领域驱动的结构。
+每个目录项还接受 `pattern` 与 `ignore` 两个 glob 选项，管 `path` 之内到底扫哪些文件。组件住在不合常规的嵌套结构里时靠它救场，比如按领域拆的目录。
 
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
@@ -137,11 +123,9 @@ export default defineNuxtConfig({
 })
 ```
 
-有条 note：如果指定了 `pattern`，`extensions` 选项就没有效果，所以请确保你的 pattern 匹配上你想扫描的文件扩展名。
+有个容易忽略的点：一旦指定了 `pattern`，`extensions` 选项就失效了，扩展名得靠 pattern 自己匹配进来。配了 `extensions` 却发现没生效，多半就是这儿。
 
-这条 note 是那种配了但没生效的经典来源，`pattern` 一写，扩展名过滤就由 pattern 负责了。
-
-什么算组件：默认情况下，扩展名在 `nuxt.config.ts` 的 `extensions` 键里被指定的文件都算。想收紧哪些扩展名被注册为组件，用组件目录声明的扩展形式及其 `extensions` 键。
+什么样的文件会被当成组件？默认跟着全局 `extensions` 键走，057 抄过那六个：`.vue`、`.js`、`.jsx`、`.mjs`、`.ts`、`.tsx`。所以随手放进 `components/` 的 .js 文件其实也会被注册。想收紧就在目录项里写 `extensions`。
 
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
@@ -154,9 +138,9 @@ export default defineNuxtConfig({
 })
 ```
 
-判据是默认跟着全局 `extensions` 走，057 抄过那六个默认扩展名，`.vue`、`.js`、`.jsx`、`.mjs`、`.ts`、`.tsx`。想收紧成只认 `.vue`，就在目录项里写 `extensions`。
+收紧成只剩 `.vue` 之后，这个目录里的 .ts、.js 文件就不会再被注册了，写在里面的工具函数也别指望自动导入，挪去 `utils/`。
 
-npm 包里的组件靠 `addComponent`：在一个本地模块里用它注册，就能自动导入。
+npm 包里的组件，在本地模块里用 `addComponent` 注册，注册完就自动导入。
 
 ```ts [~/modules/register-component.ts]
 import { addComponent, defineNuxtModule } from '@nuxt/kit'
@@ -182,15 +166,15 @@ export default defineNuxtModule({
 </template>
 ```
 
-这三个字段的关系是本页这一段最实用的信息。`name` 是你在模板里写的标签名，`export` 是包里那个 named 导出名，`filePath` 是包名。注释行给出的等价写法是 `import { MyComponent as MyAutoImportedComponent } from 'my-npm-package'`，这三字段就是在声明一次这样的导入。
+`name`、`export`、`filePath` 三字段合起来就是一次导入声明。`name` 是你在模板里写的标签名，`export` 是包里的导出名，`filePath` 是包名。注释里那行 `import { MyComponent as MyAutoImportedComponent } from 'my-npm-package'` 就是它对应的原始写法。
 
-注意文件位置，`~/modules/register-component.ts`，`modules/` 目录是 050 那张地图里的本地模块位置。`addComponent` 的完整字段在 160 展开。
+文件放在 `~/modules/` 下，050 那张目录地图里本地模块的位置。`addComponent` 还有别的字段，160 再展开。
 
-库作者侧是 `addComponentsDir`：做一个带自动 tree-shaking 与组件注册的 Vue 组件库超级简单，用 `@nuxt/kit` 提供的 `addComponentsDir` 方法在你的 Nuxt 模块里注册组件目录。
+库作者是另一套入口。想让别人装个包就用上自动导入的组件，用 `@nuxt/kit` 的 `addComponentsDir` 在你的 Nuxt 模块里注册组件目录，tree-shaking 它顺手就做了。
 
-官方给的目录树是一个装在 `node_modules` 里的库，`awesome-ui/components/Alert.vue`、`Button.vue` 加一个 `nuxt.ts`。
+官方的示例库叫 `awesome-ui`，装在 `node_modules` 里，`components/` 放着 `Alert.vue`、`Button.vue`，另有一个 `nuxt.ts` 当模块入口。
 
-模块侧的实现是这样。
+模块侧就几行。
 
 ```ts
 import { addComponentsDir, createResolver, defineNuxtModule } from '@nuxt/kit'
@@ -208,7 +192,7 @@ export default defineNuxtModule({
 })
 ```
 
-消费侧只需要两件事，把模块加进 `modules`。
+消费侧要做的就一件事，把模块加进 `modules`。
 
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
@@ -229,17 +213,13 @@ export default defineNuxtConfig({
 
 组件会自动只在被使用时导入，更新 `node_modules/awesome-ui/components/` 里的组件也支持 HMR。
 
-有两处值得停下来。
+`prefix: 'awesome'` 在模板里出现了两种写法，`<AwesomeButton>` 和 `<awesome-alert>`。这不矛盾，Vue 对大小写和连字符一视同仁，两个标签命中的是同一个注册名，挑顺眼的用。
 
-`prefix: 'awesome'` 的效果在模板里出现了两种形态，`<AwesomeButton>` 与 `<awesome-alert>`。Vue 的标签名对大小写与连字符是等价的，所以这两种写法命中的是同一个注册名。这一句是我对这个现象的解释，官方只是把两行都写在同一个示例里。
+`createResolver(import.meta.url)` 这个组合 015 提过，ESM 里没有 `__dirname`，它就是替代品，从模块自己的位置往外解析路径。
 
-`createResolver(import.meta.url)` 加 `resolver.resolve('./components')`，015 讲 ESM 时抄过 ESM 里没有 `__dirname`，这里就是官方给的标准替代写法。
+文件名上还有几个约定后缀，各有专篇，这篇只指个路。`Comments.client.vue` 那种 `.client.vue` 后缀只在客户端渲染，165 细说；`HighlightedMarkdown.server.vue` 是服务端组件，渲染用的库不进客户端包，169 到 174 加 008 讲透；`.global.vue` 后缀，或者直接放进 `components/global/` 目录，就是全局注册，176 讲；用的时候加 `Lazy` 前缀变成动态导入，166 到 168，连延迟水合一起说。
 
-`components/` 这一层有四个约定后缀，每个的机制各有专篇，这里只做索引。
-
-`Comments.client.vue` 只在客户端渲染，深入在 165。`HighlightedMarkdown.server.vue` 是服务端组件，也就是岛屿，渲染所需的库不进客户端包，深入在 169 到 174 与 008。`.global.vue` 后缀或 `components/global` 目录是全局注册，每个全局组件单独一个 chunk，深入在 176。使用时加 `Lazy` 前缀是动态导入、懒加载那个组件，深入在 166 到 168，含延迟水合。
-
-四条里最该记住的警告是全局注册那条，官方在正文里写了两次每个全局组件会被渲染进单独一个 chunk，所以别过度使用这个特性，而 `global: true` 那种把全部组件都注册成全局的配置，官方的措辞是尽管不推荐。
+全局注册那条附带个警告：每个全局组件会被打成单独一个 chunk，别过度使用。`global: true` 那种把整个目录全注册成全局的配置，官方的措辞是"尽管不推荐"，话说得挺重了。
 
 ## 自查
 

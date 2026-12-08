@@ -80,7 +80,7 @@ tags:
 
 第 9 条与下面 `ignorePrefix` 的默认值 `-` 是同一意图的两份表达，差别就在作用域，`**/-*.*` 是全局 glob，而 `ignorePrefix` 只写那四个目录。
 
-`ignorePrefix`，作用域写死在四个目录。官方这一句的限定词很关键，我完整抄。
+`ignorePrefix`，作用域只限四个目录。这一句的限定词很关键，我完整抄。
 
 官方的原文是，`app/pages/`、`app/layouts/`、`app/middleware/` 与 `public/` 目录里的任何文件，如果它的文件名以 `ignorePrefix` 指定的前缀开头，就会在构建过程中被忽略。其意图是防止某些文件在构建后的应用里被处理或被提供出去。默认情况下 `ignorePrefix` 被设为 `-`，也就是忽略任何以 `-` 开头的文件。
 

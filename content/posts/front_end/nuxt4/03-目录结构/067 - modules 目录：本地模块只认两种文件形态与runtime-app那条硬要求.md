@@ -1,6 +1,6 @@
 ---
 url: /posts/8831d4d6ce53a25cb230285136cb8c90/
-title: 067 - modules 目录：本地模块只认两种文件形态，以及 runtime/app 那条硬要求
+title: 067 - modules 目录：本地模块只认两种文件形态，组件必须放在 runtime/app
 date: 2026-12-06T09:00:00+08:00
 updated: 2026-12-06T09:00:00+08:00
 author: cmdragon
@@ -29,17 +29,17 @@ tags:
 
 <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="067 封面：本地模块" alt="笔记本电脑上的架构草图" style="max-width:100%;border-radius:8px;"/>
 
-045 讲的是装别人的模块。这一篇讲在你自己项目里写模块，`modules/` 目录。它只有三条规则，但其中一条不遵守就会类型报错。
+045 讲的是装别人的模块，这一篇讲在你自己项目里写模块。`modules/` 目录规矩不多，但有一条不守就是类型报错。
 
-定位与那两种文件形态。使用 modules/ 目录来在你的应用里自动注册本地模块。这里是一个好地方，用来放置你在构建应用过程中开发的任何本地模块。
+`modules/` 目录用来在你的应用里自动注册本地模块，构建过程中写的本地模块就放这儿。
 
-自动注册的文件匹配模式是，`modules/*/index.ts` 与 `modules/*.ts`。你不需要把这些本地模块另外加进你的 `nuxt.config.ts`。
+自动注册只认两种文件形态：`modules/*/index.ts` 与 `modules/*.ts`，不需要再把它们加进你的 `nuxt.config.ts`。
 
-这两条模式把所有可能的形态钉死了，目录加 `index.ts`，或者一个平铺的 `.ts` 文件。对照 063、066 那条只扫顶层的规则，这里的取舍是同样的味道，别的形态，比如 `modules/hello/main.ts`，不会被注册。这一句是我按官方只列这两种模式得出的判断。
+形态就这么两种：目录加 `index.ts`，或者一个平铺的 `.ts` 文件。对照 063、066 那条只扫顶层的规则，这里是同样的取舍——别的形态，比如 `modules/hello/main.ts`，不会被注册。这一句是我按官方只列这两种模式得出的判断。
 
 无需再加进 `nuxt.config` 这句，与 061 讲插件时那句所有插件自动注册、不需要额外加进 nuxt.config，是同一条设计。框架这一层的约定就是，目录里有等于生效。
 
-`nuxt/kit` 不用装，那条注释很值钱。官方在这个例子的第一行放了一段注释，我单独拎出来，因为它回答了一个非常常见的犹豫。
+`nuxt/kit` 不用装，这个常见犹豫的答案就写在示例第一行的注释里：
 
 ```ts [modules/hello/index.ts]
 // `nuxt/kit` is a helper subpath import you can use when defining local modules
@@ -76,19 +76,17 @@ export default defineEventHandler(() => {
 
 启动 Nuxt 时，`hello` 模块会被注册，而 `/api/hello` 路由将可用。
 
-这段里有四处值得学。
+导入源写的是 `nuxt/kit`，不是 `@nuxt/kit`——注释说这是个辅助子路径导入，你不需要把 `@nuxt/kit` 加进项目依赖。062 那节库作者示例里写的倒是 `@nuxt/kit`，那是发布成 npm 包的情形，两个导入源各对应一种场合。
 
-一，导入源写的是 `nuxt/kit`，不是 `@nuxt/kit`。官方注释明说这是一个辅助子路径导入，并给出结论，你不需要把 `@nuxt/kit` 加进项目依赖。对比 062 那节库作者示例里写的是 `@nuxt/kit`，那是发布成 npm 包的情形，两个导入源分别对应两种场合，官方这两节各写了一处。
+`createResolver(import.meta.url)` 加 `resolver.resolve('./runtime/...')` 这套组合也值得记。015 讲过 ESM 里没有 `__dirname`，051 的 alias 示例用的是 `fileURLToPath(new URL(...))`，模块内部就用这一节这套。
 
-二，`createResolver(import.meta.url)` 加 `resolver.resolve('./runtime/...')`。015 讲过 ESM 里没有 `__dirname`，051 的 alias 示例用的也是 `fileURLToPath(new URL(...))`，这一节给的是模块内部的官方写法。
+模块还得起名字，`meta.name`。044 里 `.nuxtrc` 那套 setups 记账同样靠 `meta.name` 与 `meta.version`，630 到 699 会展开。
 
-三，`meta.name`。模块要有名字，对照 044 里 `.nuxtrc` 那套 setups 记账需要 `meta.name` 与 `meta.version` 的机制，630 到 699 会展开。
+`addComponentsDir` 里那行 `pathPrefix: true` 的注释是替模块作者写的冲突预防提示：组件名带上前缀，免得和使用者代码或别的模块撞名。062 那个 `prefix: 'awesome'` 是同一个目的的另一种写法。
 
-四，`addComponentsDir` 里那行注释，`pathPrefix: true`，Prefix your exports to avoid conflicts with user code or other modules。这是官方替模块作者写的冲突预防提示，组件名带上前缀，免得和使用者代码或别的模块撞名。062 那个 `prefix: 'awesome'` 是同一个目的的另一种写法。
+还有条硬要求：所有组件、页面、组合式函数以及其它本来会放在你 `app/` 目录里的文件，都必须放在 `modules/your-module/runtime/app/` 下面，这样它们才能被正确地类型检查。这条最容易被忽略，漏了就是类型报错。
 
-那条 note，应用侧文件必须住进 `runtime/app/`。这一节最容易被忽略、也最该守的硬要求，请注意，所有组件、页面、组合式函数以及其它本来会放在你 `app/` 目录里的文件，都需要放在 `modules/your-module/runtime/app/` 下面。这保证了它们能够被正确地进行类型检查。
-
-注意官方给的理由，不是为了能运行，而是为了能被正确类型检查。这条与 031、036 那套类型按上下文分四份 tsconfig 是同一件事，应用侧代码要落在 app 上下文里，`tsconfig.app.json` 才会覆盖到它。
+理由不是为了能运行，是为了类型检查。这条与 031、036 那套类型按上下文分四份 tsconfig 是同一件事——应用侧代码要落在 app 上下文里，`tsconfig.app.json` 才会覆盖到它。
 
 所以模块内部的目录形状是固定的一套。
 
@@ -103,11 +101,11 @@ modules/hello/
 
 `runtime/app/components` 这个路径不是随便起的，它就是上面那段示例代码里 `addComponentsDir` 的 `path`。
 
-执行顺序：模块按以下顺序执行——首先，加载在 `nuxt.config.ts` 里定义的模块；然后，执行在 `modules/` 目录里找到的模块，且它们按字母序加载。
+模块按以下顺序执行：先加载在 `nuxt.config.ts` 里定义的模块，然后执行 `modules/` 目录里找到的模块，按字母序加载。
 
 这一条对调试很关键，本地模块永远跑在你显式声明的那些模块之后。如果你的本地模块依赖某个第三方模块先完成初始化，它在 `nuxt.config` 的 `modules` 数组里时顺序是安全的，如果你把它放进 `modules/` 目录，它就退到后面去了。
 
-官方接着说，你可以通过在每个目录名前面加一个数字来改变本地模块的顺序。
+要调整本地模块的顺序，在每个目录名前面加一个数字就行：
 
 ```bash [Directory structure]
 modules/
@@ -116,13 +114,11 @@ modules/
   2.second-module.ts
 ```
 
-注意官方这里给的编号是 `1.`、`2.`，没有补零。但 060 与 061 两处讲字母序编号时都同一条 note，文件名按字符串排序，`10.` 会排在 `2.` 之前，官方给个位数加 `0` 正是为此。这一节自己没重复那条 note，本地模块一旦过十个，我会照 061 的建议补零，这是我的做法。
+官方给的编号是 `1.`、`2.`，没补零。060 与 061 讲字母序编号时都提过同一条 note：文件名按字符串排序，`10.` 会排在 `2.` 之前，所以个位数要补零。这一节没重复那条 note，但本地模块一旦过十个，我照 061 的建议补零，这是我的做法。
 
-三种模块的位置，别再混。把这一串读过的篇目收成一张表。
+三种模块的位置，别再混。`nuxt.config` 的 `modules` 数组里放的是已安装的第三方模块，045 装的，注册方式是你在配置里点名；`modules/` 放的是本项目本地模块，自动注册，只认那两种模式，顺序在数组之后；`layers/` 放的是图层，可复用的代码与配置整包，用 `extends` 或目录自动注册，050 说过这个目录里的图层会被自动注册；`app/plugins/` 放的是插件，自动注册，运行在应用创建时，061 讲过。
 
-`nuxt.config` 的 `modules` 数组里放的是已安装的第三方模块，045 装的，注册方式是你在配置里点名。`modules/`，本项目，放的是本地模块，自动注册，两种模式，顺序在数组之后。`layers/` 放的是图层，可复用的代码与配置整包，用 `extends` 或目录自动注册，050 说的这个目录里的图层会被自动注册。`app/plugins/` 放的是插件，自动注册，运行在应用创建时，061 讲过。
-
-009 那篇我讲过模块、插件、图层各是什么，这张表是它在目录层面的落地。
+009 讲过模块、插件、图层各是什么，这一篇把它们在目录层面摆齐了。
 
 ## 自查
 

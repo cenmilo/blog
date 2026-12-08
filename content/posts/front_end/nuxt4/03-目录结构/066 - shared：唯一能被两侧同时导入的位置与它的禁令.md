@@ -29,41 +29,29 @@ tags:
 
 <img src="https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="066 封面：共享边界" alt="代码界面上的边界划分" style="max-width:100%;border-radius:8px;"/>
 
-065 那条两侧不许互引的禁令，官方把解释留在了这一页。`shared/` 是唯一的合法共用位置，但它自己有条更严的禁令。
+065 说过两侧代码不许互引，那两边都要用的东西放哪？放在 `shared/`，这是唯一合法的共用位置，v3.14+ 才有。它自己还背着一条更严的禁令：里面的代码不能导入任何 Vue 或 Nitro 代码——一个两侧共用的目录，反倒谁都不能导入。
 
-`shared/` 的定位：用来在 Vue 应用与 Nitro 服务器之间共享功能。它有两条前置事实——这个目录在 Nuxt v3.14+ 才可用；里面的代码不能导入任何 Vue 或 Nitro 代码。
+为什么不能混？因为 Nuxt 构建的是两个独立的包：Vue 应用一个，管客户端与服务端渲染；Nitro 服务器一个，管 API 路由、服务端中间件、服务端插件。两个包独立打包、跑在不同的上下文里，而 `shared/` 里的代码会同时进到两个包里，所以它哪边都不能导入。
 
-这三句要连起来读，否则会觉得矛盾，既然它是给两侧共用的位置，为什么它自己谁都不能导入。答案在下一节。
+013 说同一份代码跑两个地方，这话到这里该精确化：不是一份代码两个环境，是两个独立构建产物，中间有一段可以重叠，那段就是 `shared/`。
 
-为什么不能混，两套包、两个上下文。这一节的标题就是问题本身，Why You Cannot Mix Vue and Nitro Code。Nuxt 构建两个独立的包，Vue 应用，客户端与服务端渲染，与 Nitro 服务器，API 路由、服务端中间件、服务端插件。它们独立打包并运行在不同的上下文里。`shared/` 目录里的代码会同时用在两个包里，所以它两边都不能导入。
+后果分两个方向说。
 
-这段把 013 那句同一份代码跑两个地方精确化了，不是一份代码两个环境，而是两个独立构建产物，只是中间有一段可以重叠。
+把 Vue 侧代码引进 Nitro：组件与组合式函数需要 Vue 应用运行时，通常还要 Nuxt 上下文，比如 `useNuxtApp()` 或 `useRoute()`，这俩在 Nitro 里都不存在。导进去可能导致构建或运行时错误，还会把 Vue 应用的依赖拉进服务端包。
 
-两个方向各自的后果，官方分别写了小节。
+最后那半句别放过，那是包体层面的后果，不只是报错。`useRoute()` 在中间件里不准，060 讲过；它在 Vue 应用之外的上下文里根本不存在，013、065 也提过。
 
-方向一，把 Vue 侧代码引进 Nitro。组件与组合式函数需要 Vue 应用运行时，而且通常还需要 Nuxt 上下文，例如 `useNuxtApp()` 或 `useRoute()`，这两者在 Nitro 里都不存在。把它们导入服务端代码可能导致构建或运行时错误，并可能把 Vue 应用的依赖拉进你的服务端包。
+把服务端代码引进 Vue 应用：Node API、Nitro 工具、服务端路由处理器这类代码绝不该在浏览器里跑，导进应用可能破坏客户端构建、在浏览器里报运行时错误，或者把服务端逻辑泄漏进客户端包。
 
-注意最后那半句是包体层面的后果，不只是报错与否。`useRoute()` 在中间件里不准，060 讲过，在 Vue 应用之外的上下文里根本不存在，013、065 讲过。
+泄漏那条最要命，它不报错——你的密钥、内部调用逻辑被堂而皇之打进用户能下载的 JS 里。055 讲过别把密钥放 `app.config`，它会进客户端包，同一族风险。
 
-方向二，把服务端代码引进 Vue 应用。服务端专用代码，例如 Node API、Nitro 工具，或服务端路由处理器，绝不应在浏览器里运行。把它导入你的应用可能破坏客户端构建、在浏览器里造成运行时错误，或把服务端逻辑泄漏进客户端包。
+`import type` 是个例外。类型在编译期被擦除，不会把运行时代码拉进另一个包，所以只跨边界导类型，多半真的能跑。尽管如此，共享类型（比如 API 响应类型）还是放 `shared/types/`，那里在两个上下文里都被自动导入。
 
-把服务端逻辑泄漏进客户端包这一句是最该警惕的，它的后果不是报错，而是你的密钥、内部调用逻辑被打包进了用户能下载的 JS 里。对照 055 那条不要把密钥放进 `app.config`、它会进客户端包，是同一族风险。
+为什么不图这个省事？一是边界清晰；二是防后患，`import type` 哪天去掉 `type` 就成了真导入，那时候才炸；三是跟项目引用的类型上下文一致，031、036 那四份 tsconfig 里的 `shared` 就是这一层。
 
-`import type` 那一节，官方自己承认看起来能用。这一小节写得很诚实，值得整段读。`import type` 在编译期被擦除，不会把运行时代码拉进另一个包，所以只导入类型跨越这条边界也许看起来是能工作的。尽管如此，请把共享类型，例如 API 响应类型，保留在 `shared/types/`，那里在两个上下文里都被自动导入。这样能保持边界清晰、避免以后把一个类型导入不小心变成一次值导入，并且符合 Nuxt 为 app、server 与 shared 代码准备的、相互独立的类型上下文。
+types 目录的分工也顺出来了：只在一个上下文用的类型，留在那个上下文旁边，`app/types/` 只有 Vue 应用自动导入，`server/types/` 只有 Nitro 自动导入，两边都要的才进 `shared/types/`。063 那条 tip 的完整版就是这张表。
 
-官方在这里给了三条为什么不图省事的理由。
-
-边界清晰。
-
-避免日后误改成值导入，`import type` 去掉 `type` 就成了真导入，那时候才炸。
-
-与项目引用的类型上下文一致，031、036 那四份 tsconfig 里的 `shared` 就是这一层。
-
-紧接着一句把三个 types 目录的分工钉住，只在一个上下文用到的类型可以留在那个上下文旁边，`app/types/` 只在 Vue 应用里自动导入，`server/types/` 只在 Nitro 服务器里自动导入。当一个类型被两边都需要时，请使用 `shared/types/`。
-
-这张表就是 063 那条 tip 的完整版。`app/types/` 只有 Vue 应用能自动导入，`server/types/` 只有 Nitro 服务器能，`shared/types/` 两侧都能。
-
-用法，一个函数，两侧调用。官方给的两种导出形式，与 063 那套一样。
+用法就是一个函数两侧调用。两种导出形式都行，与 063 那套一样：
 
 ```ts [shared/utils/capitalize.ts]
 export const capitalize = (input: string) => {
@@ -79,7 +67,7 @@ export default function (input: string) {
 
 现在你可以在你的 Nuxt 应用与 `server/` 目录里使用自动导入的工具函数。
 
-然后是两个文件的对照，这才是 `shared/` 的存在价值。
+然后是两个文件的对照，`shared/` 的价值全在这对文件里。
 
 ```vue [app/app.vue]
 <script setup lang="ts">
@@ -101,9 +89,9 @@ export default defineEventHandler((event) => {
 })
 ```
 
-同一份格式化逻辑，浏览器里那份渲染与服务端那个接口用的是同一个函数，不会出现两边规则不一致。这正是 063 结尾那句要在 `server/api` 用 `app/utils` 是不行的之后唯一的正确去处。
+同一份格式化逻辑，页面渲染和 server 接口用的是同一个函数，两边规则不会跑偏。063 结尾说过在 `server/api` 里用 `app/utils` 不行，`shared/` 就是给这种情况准备的。
 
-扫描范围：只有 `shared/utils/` 与 `shared/types/` 里的文件会被自动导入。规则与那棵树要一起读。这两个目录的嵌套子目录里的文件不会被自动导入，除非你把这些目录同时加进 `imports.dirs` 与 `nitro.imports.dirs`。
+扫描范围只有两个：`shared/utils/` 与 `shared/types/`，这两个目录的嵌套子目录不扫，除非把它们同时加进 `imports.dirs` 与 `nitro.imports.dirs`。哪一层算顶层，那棵树说得很直白：
 
 ```bash [Directory Structure]
 -| shared/
@@ -118,17 +106,13 @@ export default defineEventHandler((event) => {
 -----| bar.ts             # Auto-imported
 ```
 
-把这五行读成一个清单。`shared/capitalize.ts` 不自动导入，因为它不在 `utils/` 或 `types/` 里。`shared/formatters/lower.ts` 不自动导入，同上。`shared/utils/lower.ts` 自动导入，因为它位于 `shared/utils/` 顶层。`shared/utils/formatters/upper.ts` 不自动导入，因为它在 `utils/` 的嵌套子目录里。`shared/types/bar.ts` 自动导入，因为它位于 `shared/types/` 顶层。
+对着树看就清楚了。自动导入的只有两个：`shared/utils/lower.ts` 和 `shared/types/bar.ts`，都躺在顶层。剩下三个全不导入——`shared/capitalize.ts` 和 `shared/formatters/lower.ts` 压根不在那两个目录里，`shared/utils/formatters/upper.ts` 虽然在 `utils/` 里，但是嵌套了一层。门槛叠着两层：进对目录，还得是顶层。
 
-两个门槛叠在一起，既要进对的那两个目录，又只能是顶层。
+扫描行为也和 063 对上了：`shared/utils` 与 `shared/types` 的自动导入怎么工作、怎么扫描，跟 `app/composables/`、`app/utils/` 完全相同。
 
-官方在这里还确认了一次与 063 的一致性，`shared/utils` 与 `shared/types` 的自动导入如何工作与如何扫描，与 `app/composables/` 与 `app/utils/` 目录完全相同。
+除非那句里的"同时"是关键。063 给的例子只改了 `imports.dirs`，那是应用侧；`shared/` 被两套构建各自消费，配置就得配两遍，Nitro 那份在 `nitro.imports.dirs` 下。只配一边的症状很典型，页面里能用、`server/api` 里报找不到，或者反过来——这个因果是我按"同时"二字推出来的。
 
-注意那句除非你把这些目录同时加进 `imports.dirs` 与 `nitro.imports.dirs` 里的同时，063 给的例子只改了 `imports.dirs`，那是应用侧，这里官方要求两侧各配一遍，因为 `shared/` 是被两套构建各自消费的，配置项也是两套，Nitro 那份在 `nitro.imports.dirs` 下。
-
-只配一边会出现的症状很典型，页面里能用、`server/api` 里报找不到，或者反过来。这个因果是我按官方同时二字推出来的。
-
-其余文件怎么引，`#shared` 别名：你在 `shared/` 文件夹里创建的其它任何文件，必须使用 `#shared` 别名手动导入，由 Nuxt 自动配置。
+不在这两个目录里的文件，用 `#shared` 别名手动导入，这个别名由 Nuxt 自动配置。
 
 ```ts [Importing From #shared]
 // For files directly in the shared directory
@@ -145,7 +129,7 @@ import upper from '#shared/utils/formatters/upper'
 
 `#shared` 你也见过两次，051 那张默认别名表里 `"#shared": "/<rootDir>/shared"`，063 那张边界表里它是两侧共用的引用入口。
 
-于是这一节的取舍很干净。一个通用工具函数，两侧都要用、且不想写 import，放 `shared/utils/` 顶层。一个共享类型，放 `shared/types/` 顶层。想按目录细分组织，比如 `shared/utils/formatters/upper.ts`，写 `import upper from '#shared/utils/formatters/upper'`，要么就配那两条 dirs。只想给一侧用的东西，别放 `shared/`，放 `app/utils/` 或 `server/utils/`。
+落到选型上就这几条。通用工具函数两侧都要用、又不想写 import，放 `shared/utils/` 顶层；共享类型放 `shared/types/` 顶层；想按目录细分，比如 `shared/utils/formatters/upper.ts`，就写 `import upper from '#shared/utils/formatters/upper'`，或者配那两条 dirs。只想给一侧用的东西别放 `shared/`，回 `app/utils/` 或 `server/utils/` 去。
 
 ## 自查
 

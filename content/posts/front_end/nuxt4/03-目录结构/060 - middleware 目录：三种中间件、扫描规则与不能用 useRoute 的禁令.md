@@ -1,6 +1,6 @@
 ---
 url: /posts/d0ab308fd555598abb61894de72b6a33/
-title: 060 - middleware 目录：三种中间件、扫描规则与那条不能用 useRoute 的禁令
+title: 060 - middleware 目录：三种中间件、扫描规则，为什么不能用 useRoute
 date: 2026-11-29T09:00:00+08:00
 updated: 2026-11-29T09:00:00+08:00
 author: cmdragon

@@ -275,7 +275,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 })
 ```
 
-示例里带了 `getSSRProps`，服务端渲染时指令要提供的属性。warning 把要求写死：如果你注册一个 Vue 指令，<strong>必须在客户端与服务端两侧都注册它</strong>，除非你只在其中一侧渲染时使用它。如果这个指令只在客户端有意义，你总可以把它移到 `~/plugins/my-directive.client.ts`，并在 `~/plugins/my-directive.server.ts` 里为服务端提供一个桩指令。
+示例里带了 `getSSRProps`，服务端渲染时指令要提供的属性。warning 一句话：如果你注册一个 Vue 指令，<strong>必须在客户端与服务端两侧都注册它</strong>，除非你只在其中一侧渲染时使用它。如果这个指令只在客户端有意义，你总可以把它移到 `~/plugins/my-directive.client.ts`，并在 `~/plugins/my-directive.server.ts` 里为服务端提供一个桩指令。
 
 这就是这一节最可执行的做法，一个纯客户端指令等于 `.client.ts` 写实现加 `.server.ts` 写空壳。少了那个桩，服务端渲染就会出问题。
 
