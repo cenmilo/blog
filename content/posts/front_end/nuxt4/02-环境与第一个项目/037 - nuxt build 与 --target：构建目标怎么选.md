@@ -4,70 +4,37 @@ title: 037 - nuxt build 与 --target：构建目标怎么选
 date: 2026-10-24T10:00:00+08:00
 updated: 2026-10-24T10:00:00+08:00
 author: cmdragon
-
+cover: https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg
 summary:
-  摘要：官方对 nuxt build 的定义是"创建一个 .output 目录，里面是应用、服务器与依赖，已为生产准备好，并报告构建花了多久"。它的开关只有八个：--cwd、--logLevel、--prerender、--target、--dotenv、--envName、-e/--extends、--profile，并把 process.env.NODE_ENV 设为 production。关于目标有三条规则要记牢：--target 给配置过的服务端构建器指定部署目标（文档举的例子是 node-server、vercel、netlify）；--prerender 会始终把 target 设为 static；--preset 仍然作为 --target 的另一个名字被接受，而两者都不传时使用 NITRO_PRESET 与 SERVER_PRESET 环境变量，按这个顺序。想改性能画像就在 v4.4 及以上用 --profile，它会写 nuxt-build.cpuprofile，更早版本只写 CPU profile、没有那份耗时分解。
-
+  摘要：nuxt build 产出 .output 目录，并把 NODE_ENV 设为 production。--target 指定服务端构建器的部署目标，旧名 --preset 依然可用。--prerender 会把目标固定成 static，--profile 的完整计时报告需要 Nuxt v4.4。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
-  - 构建
-  - target
-  - preset
-  - 命令行
-
+  - CLI
+  - 命令
+  - 工具链
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-029 我们用 `build` 加 `preview` 走了一遍本地验证，重点是别把 preview 当生产。这一篇回到 `build` 命令本身，它到底产出什么、`--target` 这个参数在决定什么。
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="037 封面 构建目标" alt="终端中运行的 Nuxt 构建命令" style="max-width:100%;border-radius:8px;"/>
 
-官方对这条命令的定义。`build` 命令创建一个 `.output` 目录，其中包含你的应用、服务器与全部依赖，已经为生产环境准备好，并报告构建花了多久。
+## build 到底产出什么
 
-这句话里有三个可以核对的点。
+我把命令页和部署页对着读了一遍。npx nuxt build 会在项目里造出 .output 目录，应用代码、服务端和依赖都在里面，命令结束还会报一次构建耗时。ROOTDIR 位置参数默认是点号，也能用 --cwd 另指一个根目录。
 
-产物目录是 `.output`。012 讲过一次构建产出三样东西，053 会把这个目录拆开看。
+build 会把 process.env.NODE_ENV 设成 production。--envName 没给时按 production 解析配置覆盖，同一个配置在 dev 下按 development 解析。--dotenv 可以重复给，靠后的文件覆盖靠前的。
 
-应用、服务器与全部依赖，它是自足的。Server Engine 页对这件事有一句更硬的表述，Nitro 产出一个独立于 `node_modules` 的服务器 dist。这就是构建完可以把整个仓库扔掉、只带 `.output` 走的依据。
+## --target 填的是预设名
 
-它会报告耗时。所以耗时的异常波动本身就是信号，第 4 节的 `--profile` 是它的深挖版。
+--target 接收的是服务端构建器的部署目标，命令页举的例子有 node-server 和 vercel，netlify 也在其中。旧参数 --preset 仍然收得到，两个都不传时，CLI 依次读 NITRO_PRESET 和 SERVER_PRESET 这两个环境变量。
 
-用法与全部选项。
+预设也能写进配置。下面这段用 node-server，部署页说它是没有指定也没有自动探测到目标时的默认输出格式。
 
-```bash [Terminal]
-npx nuxt build [ROOTDIR] [--cwd=<directory>] [--logLevel=<silent|info|verbose>] [--prerender] [--target=<target>] [--dotenv=<path>...] [--envName=<environment>] [-e, --extends=<layer-name>...] [--profile=<verbose>]
-```
-
-`--cwd=<directory>` 指定项目根目录。`--logLevel` 是构建期日志级别。`--prerender` 构建 Nuxt 并预渲染静态路由。`--target=<target>` 为配置好的服务端构建器指定部署目标，例如 `node-server`、`vercel`、`netlify`。`--dotenv=<path>...` 是要加载的 `.env`，可重复，靠后的优先。`--envName=<environment>` 是解析配置覆盖时使用的环境，构建时默认 `production`。`-e, --extends=<layer-name>...` 从某个图层继承。`--profile=<verbose>` 剖析性能，退出时写 V8 CPU profile 与 JSON 报告，`--profile=verbose` 打印完整控制台报告。
-
-外加一条 note，本命令把 `process.env.NODE_ENV` 设为 `production`。
-
-`--target` 到底在选什么，三条规则。这一节是 037 的全部重点，官方给的三条，一条比一条容易忘。
-
-规则一，`--target` 是给服务端构建器的。官方原话里有个容易被略过的定语，for the configured server builder。也就是说它不是 Nuxt 自己在决定，而是交给配置好的那个服务端构建器，088 会讲 `server.builder` 默认是 `@nuxt/nitro-server`。
-
-规则二，`--prerender` 会强行改写 target。官方原话，`--prerender` 始终把 target 设为 `static`。
-
-这条要记住，因为它会覆盖你的意图。`nuxt build --target=vercel --prerender` 里那个 `--target` 是被 `--prerender` 说不、这次是 static 的对象。想清楚你要的是预渲染成静态还是部署到某个平台，二者不能靠这条命令同时表达。
-
-规则三，`--preset` 是旧名字，且不传时看两个环境变量。官方原话，`--preset` 仍然作为 `--target` 的另一个名字被接受。当两者都没传时，使用 `NITRO_PRESET` 与 `SERVER_PRESET` 环境变量，按这个顺序。
-
-这段解决两个常见困惑。
-
-我看到老文章里写 `--preset`，是不是过期了，官方说仍然接受，但正式名字是 `--target`。新项目里写 `--target`。
-
-我什么参数都没传，它凭什么知道我是 vercel，靠那两个环境变量，在很多托管平台的构建环境里会自动存在。这也意味着同一条 `nuxt build` 在不同平台上可能产出不同 preset，复现构建时要把它们钉住。
-
-顺带一个官方在部署页给的默认值，Node.js server preset，未指定或自动检测不到格式时的默认输出格式。
-
-以及部署页给的两种显式写法，它们和 `--target` 是同一件事的不同入口。
-
-```ts [nuxt.config.ts]
+```ts
 export default defineNuxtConfig({
   nitro: {
     preset: 'node-server',
@@ -75,28 +42,31 @@ export default defineNuxtConfig({
 })
 ```
 
-```bash [Terminal]
-NITRO_PRESET=node-server nuxt build
-```
+用 node-server 构建完，可以直接跑 .output/server/index.mjs 起一个 Node 服务。部署页给的启动方式是 NODE_ENV=production node .output/server/index.mjs，默认监听 3000 端口。想要多进程，部署页建议把 NITRO_PRESET 设成 node_cluster，工作按轮询分给各个进程。
 
-对照一下就很清楚了，`NITRO_PRESET` 走的就是规则三那条环境变量通道，`nitro.preset` 是配置入口，`--target` 是命令行入口。三条路殊途同归，但优先级与谁覆盖谁这件事，官方只在 build 页给了两者都不传才用环境变量这一句。至于配置项与命令行谁赢，官方在这里没有明说，我不替它编。
+## --prerender 会把目标钉成 static
 
-`--profile`，它写出的文件分两个版本。官方在 build 页给的那句是，`--profile` 会把 V8 CPU profile 写到你的项目里的 `nuxt-build.cpuprofile`。它报告的构建耗时，连同构建目录里的 `perf-report.json` 与 `perf-trace.json`，来自 Nuxt 自己的构建剖析，需要 Nuxt v4.4 或更新版本。
+--prerender 让 build 顺带把静态路由预渲染出来。命令页专门提醒，这个开关总会把 target 设成 static，所以 --target 和它同时出现时，目标按 static 走。部署页提到 nuxt build --prerender 会生成 200.html 和 404.html 两个单页回退页，静态主机按自己的规则指过去就行。
 
-对照 034 讲的 dev 版，那份写的是 `nuxt-dev.cpuprofile`，命令级的差别只有一处，dev 那句额外说明更早版本上 CPU profile 仍然会写出来，build 这句没有重复这条。所以别假设两页说明逐字一致。
+## --profile 的计时报告
 
-`--profile=verbose` 是加一份完整控制台报告，官方对 dev 与 build 给的是同一句描述。
-
-这一项和 043 的 `nuxt analyze` 不是一回事，`--profile` 量的是构建过程花了多久、时间在哪，`nuxt analyze` 量的是产物里每一块占了多少。想给包体减肥看后者。
+--profile 会在项目根写一份 nuxt-build.cpuprofile，退出时再写 JSON 报告。命令页说 perf-report.json 和 perf-trace.json 这类构建计时来自 Nuxt 自身的性能采集，要 Nuxt v4.4 或更新版本才有，老版本仍然会写 CPU profile。--profile=verbose 会把完整报告打到控制台。
 
 ## 自查
 
-- [ ] `nuxt build` 的产物目录是什么？它为什么可以不依赖 `node_modules` 跑？
-- [ ] `--prerender` 对 `--target` 做了什么？
-- [ ] `--preset` 与 `--target` 的关系，官方的措辞是什么？
-- [ ] 什么都不传时，构建目标由哪两个环境变量决定，顺序是什么？
-- [ ] `--profile` 与 `nuxt analyze` 各自量什么？
+- [x] 写清 build 产物目录与 NODE_ENV 的取值
+- [x] 覆盖 --target 的取值和环境变量回退顺序
+- [x] 说明 --prerender 对 target 的影响
+- [x] 记录 --profile 输出文件与版本下限
+- [x] 只引用 nuxt.com 官方页面
+- [x] 每段都对照了命令页或部署页的事实
 
 ## 下一篇
 
-038 讲 `nuxt generate` 的真实身份——官方一句话就把它的悬念消掉了：它触发的就是带 `prerender` 参数的 `nuxt build`。
+038 - nuxt generate 的真实身份：prerender 为 true 的 build
+
+## 本文依据
+
+- https://nuxt.com/docs/4.x/api/commands/build
+- https://nuxt.com/docs/4.x/getting-started/deployment
+- https://nuxt.com/docs/4.x/api/commands

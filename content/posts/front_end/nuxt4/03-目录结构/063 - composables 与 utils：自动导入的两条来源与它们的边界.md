@@ -4,193 +4,106 @@ title: 063 - composables 与 utils：自动导入的两条来源与它们的边�
 date: 2026-12-02T09:00:00+08:00
 updated: 2026-12-02T09:00:00+08:00
 author: cmdragon
-
 cover: https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=80&fm=jpg
-
 summary:
-  摘要：app/composables/ 用来自动导入你的 Vue 组合式函数，app/utils/ 用来自动导入工具函数，官方明确这两个目录的自动导入工作方式与扫描规则完全相同，utils 存在的唯一目的是让你的 Vue 组合式函数与其它工具函数之间有一个语义上的区分。名字来源有两种：具名导出直接用它导出的名字，默认导出则"作为文件名去掉扩展名后的 camelCase 形式可用"（use-foo.ts 或 useFoo.ts 都以 useFoo() 可用）。三条边界最容易撞：一是这两个目录不会给你的代码提供任何额外的响应式能力，响应式来自 Vue 的 Composition API（ref 与 reactive），而且响应式代码并不限于这两个目录；二是它们只在应用内被扫描顶层文件（nested/utils.ts 不被搜索），要嵌套要么从 index.ts 再导出一层（官方标注 recommended），要么用 imports.dirs 配置三种 glob；三是 app/utils 里的东西只在你应用的 Vue 那一部分可用，只有 server/utils 会在 server/ 目录里被自动导入。类型上官方给了对应的三处放置位置：应用专用类型放 app/types/、服务端专用放 server/types/、两侧共享放 shared/types/。
-
+  摘要：app/composables 与 app/utils 都提供自动导入，官方说明两者的扫描与导入方式相同，utils 目录的作用是给工具函数一个语义位置。具名导出按导出名注册，默认导出按文件名去掉扩展名后的驼峰形式注册。两个目录默认只扫描顶层文件，嵌套文件需要从 index 再导出，或者通过 imports.dirs 扩大扫描。类型写入 .nuxt/imports.d.ts，需要 prepare、dev 或 build 生成。app/utils 只在 Vue 应用侧可用，server/utils 才会在 server 目录自动导入，跨两侧共享的代码放在 shared。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
-  - 自动导入
-  - composables
-  - utils
   - 目录结构
-
+  - 配置
+  - 约定
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="063 封面：自动导入" alt="屏幕上的函数代码" style="max-width:100%;border-radius:8px;"/>
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="063 封面 自动导入" alt="屏幕上的函数与导入代码" style="max-width:100%;border-radius:8px;"/>
 
-061 那节我抄过官方一句建议，强烈推荐改用 composables，而不是提供 helper。这一篇就讲这个被推荐的位置本身，`app/composables/` 与 `app/utils/`。
+## 两条来源
 
-先给结论，这两条目录的规则是一样的，utils 页用 tip 点明了这一点。所以这一篇讲一套规则加一条差别。
+`app/composables` 用来放 Vue 组合式函数，`app/utils` 用来放工具函数。两个目录都会把导出内容自动导入到应用的 `.js`、`.ts` 和 `.vue` 文件里。
 
-两个定位：使用 composables/ 目录来自动导入你的 Vue 组合式函数进你的应用，使用 utils/ 目录来在你的整个应用里自动导入你的工具函数。`app/utils/` 的主要目的是在你的 Vue 组合式函数与其它自动导入的工具函数之间，允许一个语义上的区分。
+官方在 utils 页面说得很直接，两条目录的自动导入工作方式与扫描方式相同。`app/utils` 的存在意义是语义区分，让组合式函数和其它工具函数有各自的落点。它不会给函数增加额外能力。
 
-读准这句主要目的，`utils/` 没有额外的技术能力，它只是把你的函数分成两类放。官方在 utils 页的 tip 里再确认了一遍，`app/utils/` 的自动导入如何工作、以及如何扫描，与 `app/composables/` 目录完全相同。
+响应式也归在这个边界外。官方写明 `app/composables` 不提供额外响应式能力，响应式来自 Vue 的 `ref` 和 `reactive`。响应式代码同样可以写在目录之外。
 
-名字从哪来？两种导出方式。
+## 名字从哪里来
 
-第一种是具名导出，导出的名字就是要用的名字。
+具名导出按导出名注册。
 
-```ts [app/composables/useFoo.ts]
+```ts
 export const useFoo = () => {
   return useState('foo', () => 'bar')
 }
 ```
 
-第二种是默认导出，名字来自文件名。
+默认导出按文件名注册。官方示例中的 `use-foo.ts` 和 `useFoo.ts` 都会得到 `useFoo()`，规则是文件名去掉扩展名后转成驼峰。
 
-```ts [app/composables/use-foo.ts or composables/useFoo.ts]
-// It will be available as useFoo() (camelCase of file name without extension)
+```ts
 export default function () {
   return useState('foo', () => 'bar')
 }
 ```
 
-注释里那句是关键，`use-foo.ts` 或 `useFoo.ts` 两种文件名，都以 `useFoo()` 可用，也就是文件名去掉扩展名后的 camelCase 形式。连字符版本会被转成驼峰，就这么简单。
+`utils` 页给了同样的两种形态。`utils/index.ts` 里可以把 `Intl.NumberFormat` 的解构结果重命名为 `formatNumber`，随后在模板里直接用这个名字。`utils/random-entry.ts` 的默认导出会注册成 `randomEntry()`。
 
-用法，`.js`、`.ts`、`.vue` 文件里都能直接用。
+## 类型生成
 
-```vue [app/app.vue]
-<script setup lang="ts">
-const foo = useFoo()
-</script>
+Nuxt 会在底层生成 `.nuxt/imports.d.ts` 来声明这些自动导入的类型。官方要求先运行 `nuxt prepare`、`nuxt dev` 或 `nuxt build`，类型文件才会出现。
 
-<template>
-  <div>
-    {{ foo }}
-  </div>
-</template>
-```
+如果开发服务器没跑起来就新写了一个组合式函数，TypeScript 可能报 `Cannot find name 'useBar'`。官方把这个报错和类型生成时机直接连在一起。
 
-`utils/` 那边官方给的两个例子，形态与上面完全对应。
+## 扫描范围
 
-```ts [utils/index.ts]
-export const { format: formatNumber } = Intl.NumberFormat('en-GB', {
-  notation: 'compact',
-  maximumFractionDigits: 1,
-})
-```
+两个目录默认只扫描顶层文件。官方给出的目录树里，`composables/index.ts` 和 `composables/useFoo.ts` 会被扫描，`composables/nested/utils.ts` 不会。
 
-```ts [utils/random-entry.ts or utils/randomEntry.ts]
-// It will be available as randomEntry() (camelCase of file name without extension)
-export default function (arr: Array<any>) {
-  return arr[Math.floor(Math.random() * arr.length)]
-}
-```
+要让嵌套文件进入自动导入，官方推荐从顶层 `index.ts` 再导出一次。
 
-```vue [app/app.vue]
-<template>
-  <p>{{ formatNumber(1234) }}</p>
-</template>
-```
-
-第一个例子还顺手说明了具名导出可以是从对象上解构重命名出来的，`format: formatNumber`，自动导入拿到的名字是 `formatNumber`。
-
-这条澄清最重要：官方用 note 写了一整段，因为它推翻一个常见假设。`app/composables/` 目录在 Nuxt 中不会为你的代码提供任何额外的响应式能力。相反，composables 内部的任何响应式都是通过 Vue 的 Composition API 机制实现的，例如 `ref` 与 `reactive`。响应式代码也不受 `app/composables/` 目录的边界限制，你可以在应用里任何需要它的地方使用响应式特性。
-
-放进这个目录不会让一个函数变成响应式的，009 那篇里 composables 目录的价值是自动导入，不是响应式。响应式来自 `ref` 与 `reactive`，跟目录无关。反过来也成立，需要响应式时不必把代码塞进这个目录。
-
-类型住在 `.nuxt/imports.d.ts`。官方的说法是，Nuxt 在底层会自动生成这个文件来声明这些类型，并且你必须运行 `nuxt prepare`、`nuxt dev` 或 `nuxt build`，Nuxt 才会生成它们。
-
-note 说：如果你在没有运行开发服务器的情况下创建一个 composable，TypeScript 会抛出一个错误，例如 `Cannot find name 'useBar'.`
-
-这就是 031、035 那条链在这两个目录上的具体表现。类型住在 `.nuxt/imports.d.ts`，`.nuxt` 是生成目录，052 讲过。生成时机是 `prepare`、`dev`、`build` 三条，035 讲过。症状被官方点名了，刚写完 `useBar()` 就报 Cannot find name，先跑一次 `nuxt prepare`，别怀疑你代码写错了。
-
-扫描范围，只有顶层。官方这一节标题就是 How Files Are Scanned，规则与那棵树一起给。Nuxt 只扫描 `app/composables/` 目录顶层的文件。
-
-```bash [Directory Structure]
--| composables/
----| index.ts     // scanned
----| useFoo.ts    // scanned
----| nested/
------| utils.ts   // not scanned
-```
-
-所以只有 `app/composables/index.ts` 与 `app/composables/useFoo.ts` 会被搜索以用于导入。
-
-注意这里与 060、061 的措辞差异，中间件与插件那两节说的是顶层文件或子目录里的 index 文件，而这一节的树里 `nested/utils.ts` 明确标 not scanned，并且 `index.ts` 被扫描的位置是顶层。别把三处的规则类推成完全一样。
-
-要嵌套也能自动导入，官方给了两条路并标了推荐：重新导出它们（recommended），或者配置扫描器以包含嵌套目录。
-
-路线一，从顶层 `index.ts` 再导出一层。
-
-```ts [app/composables/index.ts]
-// Enables auto import for this export
+```ts
 export { utils } from './nested/utils.ts'
 ```
 
-路线二，用 `imports.dirs` 扩扫描范围。
+另一条路是改 `imports.dirs`。官方示例给出三档范围，只扫顶层，扫一层深度且限定扩展名，或者递归扫描整个目录。
 
-```ts [nuxt.config.ts]
+```ts
 export default defineNuxtConfig({
   imports: {
     dirs: [
-      // Scan top-level composables
       '~/composables',
-      // ... or scan composables nested one level deep with a specific name and file extension
       '~/composables/*/index.{ts,js,mjs,mts}',
-      // ... or scan all composables within given directory
       '~/composables/**',
     ],
   },
 })
 ```
 
-这三行注释正好是三种粒度，从窄到宽，只扫顶层、只认往下层的 index 文件且限定四种扩展名、全递归。
+递归范围会把整个子树都变成自动导入来源，名字冲突的概率也随之增加。选择范围时只看需要的层级即可。
 
-`**` 那一档我建议你谨慎，它把整个子树都变成自动导入来源，名字冲突面会随之变大，156、159 讲冲突与扫描顺序。
+## 应用侧与服务端侧
 
-两个官方示例，一个套娃，一个取插件注入。
+`app/utils` 里的函数只在 Vue 应用部分可用。官方写明只有 `server/utils` 会在 `server` 目录里自动导入。服务端路由写好后想用一个 `app/utils` 函数，按这条规则它不会自动出现。
 
-组合式函数里用另一个组合式函数，靠的就是自动导入本身。
-
-```ts [app/composables/test.ts]
-export const useFoo = () => {
-  const nuxtApp = useNuxtApp()
-  const bar = useBar()
-}
-```
-
-在组合式函数里访问插件注入的东西。
-
-```ts [app/composables/test.ts]
-export const useHello = () => {
-  const nuxtApp = useNuxtApp()
-  return nuxtApp.$hello
-}
-```
-
-这第二条正好把 061 那条建议落地了，官方在插件那一节让你别到处 `provide`，而如果确实有一个注入项要读，这一节给的做法是把它包进一个 composable，`useHello()` 内部读 `nuxtApp.$hello`，调用侧见到的仍然是一个明确的函数。
-
-边界那条 important，分量比看起来重：这些 utils 只在你的应用的 Vue 那一部分可用，只有 `server/utils` 会在 `server/` 目录里被自动导入。
-
-对照着读这三行就够了。`app/composables/` 与 `app/utils/` 里的东西，应用的 Vue 侧能自动导入，组件、组合式函数、插件、页面。`server/utils/` 里的东西，服务端能自动导入，也就是 `server/` 目录。`shared/` 里的东西，两侧都能，066 专讲。
-
-我在 `server/api` 里调用刚写的 `app/utils` 函数，报找不到，按官方这句，这就是正确行为，不是配置坏了。需要两侧共用的东西，位置在 `shared/`。
-
-类型也分三处放。utils 页最后那条 tip 我单独拎出来，因为它回答了一个非常具体的问题，我的类型该放哪。类型可以用同样的方式自动导入。把应用专用类型放在 `app/types/`，服务端专用类型放在 `server/types/`，两侧共享的类型放在 `shared/types/`。
-
-这三个位置与上面那张谁能导入表是一一对应的。
+跨两侧共用的位置是 `shared`。官方进一步把类型拆成三处，`app/types` 给 Vue 应用，`server/types` 给 Nitro 服务端，`shared/types` 给两侧共用。类型也可以按同样的方式自动导入。
 
 ## 自查
 
-- [ ] `use-foo.ts` 用默认导出时，你在页面里写的函数名是什么？规则怎么说？
-- [ ] 把函数放进 `app/composables/` 会让它变响应式吗？官方怎么说？
-- [ ] 刚写完一个 composable 就报 `Cannot find name 'useBar'`，缺的是哪一步？
-- [ ] `composables/nested/utils.ts` 会被扫描吗？官方推荐的两条解法是什么？
-- [ ] `server/api` 里想用一个 `app/utils` 的函数，能自动导入吗？正确位置在哪？
-- [ ] `app/types/`、`server/types/`、`shared/types/` 分别给谁用？
+- [ ] 两个目录在扫描规则上有什么关系
+- [ ] 默认导出怎样得到注册名
+- [ ] 自动导入类型写在哪个生成文件里
+- [ ] 嵌套文件怎样进入扫描范围
+- [ ] `server/api` 能否自动导入 `app/utils`
+- [ ] 两侧共享类型放在哪个目录
 
 ## 下一篇
 
-064 讲两个「放静态东西」的位置：`app/assets/` 与 `public/`。官方给的判据是能读出来的——`public` 里的文件「在根路径提供且不被构建过程修改」，而 `assets` 是「构建工具会处理的」，这直接决定了同一个 `src` 写法在两边的结果完全不同。
+064 - assets 与 public：一个会被构建改写，一个原样提供
+
+## 本文依据
+
+- https://nuxt.com/docs/4.x/directory-structure/app/composables
+- https://nuxt.com/docs/4.x/directory-structure/app/utils
+- https://nuxt.com/docs/4.x/guide/concepts/auto-imports
+- https://nuxt.com/docs/4.x/directory-structure/shared

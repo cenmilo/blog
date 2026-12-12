@@ -4,118 +4,80 @@ title: 030 - 五种包管理器写出来的命令到底差在哪：create、dev�
 date: 2026-10-22T09:00:00+08:00
 updated: 2026-10-22T09:00:00+08:00
 author: cmdragon
-
+cover: https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg
 summary:
-  摘要：官方 Installation 页为同一件事给了五种写法，差异不是排版而是真实存在的三类：一是调用 script 的语法不同（npm 与 bun 要写 run、yarn 与 pnpm 直接写脚本名、deno 用 deno run）；二是 npm 会把跟在后面的形似参数的东西当成自己的配置吞掉，所以官方在 npm 的写法里加了 `--`（npm run dev -- -o、npm create nuxt@latest 也要 --template），其它四家原样转发；三是 deno 的 create 写法根本不同，是 deno -A npm:create-nuxt@latest。另外，锁文件名按包管理器分别是 package-lock.json、yarn.lock、pnpm-lock.yaml、bun.lock 或 bun.lockb，官方在切 nightly 频道时明确要求"删除锁文件并重装"——这也意味着换包管理器时锁文件要一并处理。
-
+  摘要：Nuxt 安装页把 npm、yarn、pnpm、bun 和 deno 放在同一组标签下。npm 文档说明 npx 走 npm exec，远程包会进入 npm 缓存；pnpm 的 pnx 从注册表取包临时运行，pnpm exec 使用项目 node_modules 里的可执行文件；yarn dlx 建临时环境且不记录版本；bunx 先查本地再装到全局缓存。锁文件负责固定依赖树，npm 与 pnpm 文档都要求把它用于一致安装。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
-  - 包管理器
-  - 锁文件
-  - npm
-  - pnpm
-
+  - CLI
+  - 开发环境
+  - 命令
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-024 那篇我把五种写法照抄了一遍，最容易冒出来的问题就是，这些差异是文档随意写的，还是真的有区别。这一篇把它讲完。结论提前给，有三类真实差异，外加一个锁文件问题。
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="030 封面 包管理器" alt="多种包管理器命令并排的界面" style="max-width:100%;border-radius:8px;"/>
 
-第一类差异，怎么调用一条 script。同一个 `npm run dev -- -o`，官方在五种管理器下给的写法是这样。npm 是 `npm create nuxt@latest <project-name>` 和 `npm run dev -- -o`，yarn 是 `yarn create nuxt <project-name>` 和 `yarn dev --open`，pnpm 是 `pnpm create nuxt@latest <project-name>` 和 `pnpm dev -o`，bun 是 `bun create nuxt@latest <project-name>` 和 `bun run dev -o`，deno 是 `deno -A npm:create-nuxt@latest <project-name>` 和 `deno run dev -o`。
+## 同一页里的五种写法
 
-调用 script 这一步就能看出三种习惯。
+我把 Nuxt 安装页和几个包管理器的官方命令页对照着读。安装页把 npm、yarn、pnpm、bun、deno 放在一组标签里，创建项目和启动开发服务器都给了对应写法。npm 那一列写的是 `npm create nuxt@latest <project-name>` 和 `npm run dev -- -o`。
 
-npm、bun、deno 要写 `run`，`npm run dev`、`bun run dev`、`deno run dev`。
+这些命令分成两层。create 用来拉取初始化器并生成项目，dev 用来调用项目脚本。项目里的 `package.json` 才是脚本所在的清单，包管理器负责把脚本叫起来。
 
-yarn、pnpm 直接写脚本名，`yarn dev`、`pnpm dev`。
+npm 文档说明从 npm 7 起，npx 使用 npm exec 的命令解析和安装流程。远程包会装到 npm 缓存的目录里，再加入执行进程的 PATH。npm exec 还建议用两条短横线告诉 npm 停止解析自己的选项，后面的内容交给被执行的命令。
 
-长参数名也不一样，npm、pnpm、bun、deno 用短的一面 `-o`，yarn 那行写的是 `--open`。
+## 临时执行与项目内执行
 
-别忘了 024 讲过的事实，这些 script 本身跟包管理器无关，五种写法最终执行的都是同一份 `package.json` 里的 `dev: "nuxt dev"`。差异全在怎么把这条 script 叫起来这一层。
+pnpm 的 pnx 有 pnpm dlx 和 pnpx 两个别名。它从注册表取包，临时运行包暴露的默认命令，不把这个包装进项目依赖。pnpm exec 做另一件事，它把 `node_modules/.bin` 加进 PATH，执行项目依赖里的命令。
 
-第二类差异，npm 必须多写一个 `--`。这是最容易让人以为是笔误的一处。官方在 `create nuxt` 那一页专门用 note 说明了，`--` 对 `npm create` 是必需的，因为它会把 initializer 之后任何形似参数的东西读成 npm 自己的配置，并警告 `Unknown cli config` 而不是把它传下去。其它包管理器会把整条命令行原样转发，所以直接把参数传给它们，`pnpm create nuxt@latest my-app --template minimal`。
+yarn dlx 同样建立临时环境，运行包的二进制脚本。官方明确说不要拿它替代 `yarn add`，因为 Yarn 不会记录通过 dlx 安装的包名和版本，项目会失去确定性。
 
-这段解释同时管住了两件事。
+bunx 是 `bun x` 的别名，随 Bun 一起安装。它先检查本地是否已有包，再从 npm 自动安装，并把包放进 Bun 的全局缓存。带版本号的写法不会使用本地包。
 
-建项目时，`npm create nuxt@latest my-app -- --template minimal --packageManager pnpm --no-gitInit`，021 里那条非交互命令，npm 写法必须带 `--`。
+这几条文档放在一起，create 这一类命令的位置就清楚了。它把初始化器临时请进来，生成项目后交给项目自己的脚本和锁文件。
 
-起服务时，`npm run dev -- -o`。
+## dev 命令与双横线
 
-所以只有 npm 那一列有 `--`，不是文档风格不统一，是 npm 的行为确实不同。你在 npm 上少写这个 `--`，症状是框架完全没收到参数、终端反而抱怨一句 `Unknown cli config`。
+安装页给的 `npm run dev -- -o` 里，两条短横线有实际作用。npm exec 文档说明 `--` 用来阻止 npm 继续解析开关，把后面的参数原样传给命令。Nuxt 的 `-o` 因此到达 dev 命令，浏览器才会自动打开。
 
-第三类差异，deno 那条是另一个体系。deno 的 create 写法长得跟其它四个都不一样。
+pnpm exec 文档说命令名之后的选项会直接传给被执行的命令，它自己只读取命令名之前的选项。这一条解释了同一参数在不同包管理器写法里位置不同的原因。
 
-```bash [deno]
-deno -A npm:create-nuxt@latest <project-name>
-```
+`npx nuxt preview` 这类写法属于直接调命令。它不经项目脚本，适合命令页给出的用法。项目脚本已经存在时，`npm run preview` 走的是清单里那条命令。
 
-`npm:create-nuxt@latest` 这个前缀是 Deno 引用 npm 包的方式，而且它直接指包名 `create-nuxt`，不是 `create nuxt` 这种子命令形式。`-A` 这个参数官方在 Installation 和 init 页都没解释，它是 Deno 自己的权限开关，含义要查 Deno 文档，此处不给结论，照抄即可。
+## 锁文件固定依赖树
 
-bun 还有一条更隐蔽的官方注释。
+npm 文档把 `package-lock.json` 定义成依赖树的精确描述。它会在 npm 改动 `node_modules` 或 `package.json` 时自动生成，目的是让后续安装得到相同的树，并适合提交到源码仓库。
 
-```bash [bun]
-bun run dev -o
+pnpm 把这一步写得更硬。`pnpm install --frozen-lockfile` 不更新 `pnpm-lock.yaml`，锁文件与清单不同步就失败。文档还说明 CI 环境里检测到锁文件时，默认就按冻结模式安装。
 
-# To use the Bun runtime during development
-# bun --bun run dev -o
-```
+Yarn 的配置文档给出 `enableImmutableInstalls`，开启后安装过程不得增删 lockfile 条目，CI 环境默认是开启状态。checksum 不一致时，默认行为 `throw` 会直接报错。
 
-官方注释写的是，要在开发期间使用 Bun 运行时。
-
-换句话说，`bun run dev` 起的服务不一定用 Bun 的运行时跑。你想真的让 Bun 跑，要按注释那样加 `--bun`。这条我放在这里是因为它只靠抄命令是看不出来的，注释行是被官方写进代码块里的。
-
-`npx` 什么时候出现。`npx` 不用于跑 script，它用于直接调命令。官方在 preview 页给的就是这个形态。
-
-```bash [Terminal]
-npx nuxt preview [ROOTDIR] ...
-```
-
-同一页的 `.env` 那条 note 里，Node 20+ 的启动例子也是直接调 `node`，不经任何包管理器。对照 `package.json` 的 `scripts.preview: "nuxt preview"`，可以得出一个实用规则。
-
-在项目目录里、`node_modules` 已装好，`npm run preview` 或 `npx nuxt preview` 都行。
-
-项目还没建、依赖还没装，只能用 `npm create nuxt@latest` 这种 initializer 形态，或用 `npx` 显式拉包。
-
-后半句是我按依赖装在 node_modules 里这个事实给的操作建议，官方没有单独列这条规则。
-
-锁文件，换管理器或换频道时都要动它。官方在 nightly 频道那一页，两次都写了同一句要求，删除锁文件，`package-lock.json`、`yarn.lock`、`pnpm-lock.yaml`、`bun.lock` 或 `bun.lockb`，并重装依赖。
-
-这份括号里就是包管理器与锁文件名的对照表。npm 对应 `package-lock.json`，yarn 对应 `yarn.lock`，pnpm 对应 `pnpm-lock.yaml`，bun 对应 `bun.lock` 或 `bun.lockb`，deno 官方这份列表里没有它。
-
-两个实用结论。
-
-一个项目应该只有一种锁文件。你今天 `npm install`、明天 `pnpm install`，锁文件会打架，症状是我这装出来跟 CI 装出来版本不一样。
-
-需要重装依赖树时，切版本频道、依赖解析诡异，官方给的动作就是删锁文件加重装。别只删 `node_modules` 留锁文件，那重装出来的还是锁文件里钉着的那套版本。
-
-官方是怎么知道你打算用哪个管理器的。`create nuxt` 的行为说明里有这句，它会问你要从哪个模板开始、是否安装模块，以及使用哪个包管理器，然后安装依赖并打印接下来要运行的命令。
-
-非交互场景下就得显式传，021 讲过这四个必传项。
-
-```bash [Terminal]
-npm create nuxt@latest my-app -- --template minimal --packageManager pnpm --no-gitInit
-```
-
-`--packageManager` 接受的取值，官方原样列的是 `--packageManager=<npm|pnpm|yarn|bun|deno|aube|nub|upm>`。
-
-这份列表里除了常见五家，还带着 `aube`、`nub`、`upm` 三个我没在任何地方见过的名字。文档就是这么写的，我没有替它们补充含义，真要传这三个值，建议先自己验证一下它到底会生成什么。
-
-顺带一个能佐证锁文件名的地方，Dev Container 的官方 Dockerfile 例子里，拷贝的正是 `package.json`、`pnpm-lock.yaml`、`pnpm-workspace.yaml` 这三个文件，并且用 `corepack enable` 打开 pnpm，再 `pnpm install --frozen-lockfile`。这说明 pnpm 在 Nuxt 官方示例里是被当成默认选择来演示的，032 展开这份配置。
+换包管理器时，锁文件也要跟着换。原来的锁文件记录的是上一套解析结果，留着它会让安装结果继续受旧树影响。
 
 ## 自查
 
-- [ ] `npm run dev -- -o` 里那个 `--` 换到 pnpm 为什么不需要？
-- [ ] `bun run dev -o` 与 `bun --bun run dev -o` 的差别，官方是在哪一行说明的？
-- [ ] 你的项目里现在有几份锁文件？分别是谁生成的？
-- [ ] 官方在切 nightly 频道时要求的动作是什么？只删 `node_modules` 够吗？
-- [ ] 项目还没建、依赖还没装时，为什么不能用 `npm run`？
+- [ ] 五种写法来源取自 Nuxt 安装页
+- [ ] npx 与 npm exec 关系取自 npm 文档
+- [ ] pnx 与 pnpm exec 区别取自 pnpm 文档
+- [ ] yarn dlx 与 bunx 行为取自各自官方文档
+- [ ] npm 与 pnpm 的锁文件说明取自各自官方文档
+- [ ] 双横线作用取自 npm exec 文档
 
 ## 下一篇
 
-031 讲编辑器这一侧：VS Code 的官方 Vue 扩展、JetBrains 系「开箱支持」具体指什么、Neovim 那个 `location` 指向包目录的坑，以及配错之后你会看到什么假象。
+031 - 编辑器与语言服务：VS-Code、JetBrains、Neovim 各要配什么
+
+## 本文依据
+
+- https://nuxt.com/docs/4.x/getting-started/installation
+- https://docs.npmjs.com/cli/v11/commands/npm-exec
+- https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json
+- https://pnpm.io/cli/pnx
+- https://pnpm.io/cli/exec
+- https://pnpm.io/cli/install
+- https://yarnpkg.com/cli/dlx
+- https://bun.sh/docs/cli/bunx

@@ -1,134 +1,72 @@
 ---
 url: /posts/8831d4d6ce53a25cb230285136cb8c90/
-title: 067 - modules 目录：本地模块只认两种文件形态，组件必须放在 runtime/app
+title: 067 - modules 目录：本地模块只认两种文件形态与runtime-app那条硬要求
 date: 2026-12-06T09:00:00+08:00
 updated: 2026-12-06T09:00:00+08:00
 author: cmdragon
-
 cover: https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1600&q=80&fm=jpg
-
 summary:
-  摘要：modules/ 目录用来在你的应用里自动注册本地模块，官方说它"是放置你在构建应用过程中开发的任何本地模块的好地方"，而自动注册只认两种文件形态：modules/*/index.ts 与 modules/*.ts，其它形态不会被自动注册，你也无需把这些本地模块另外加进 nuxt.config.ts。官方给的那段注释纠正了一个常见误会：nuxt/kit 是一个"辅助子路径导入"，在你定义本地模块时可以直接用，这意味着你不需要把 @nuxt/kit 加进项目的依赖。这一节最容易被忽略、也最该遵守的是那条 note：所有本来该放在你 app/ 目录里的组件、页面、组合式函数以及其它文件，都必须放在 modules/your-module/runtime/app/ 下面，因为这样才能保证它们被正确类型检查。执行顺序官方给的是两步——先加载在 nuxt.config.ts 里定义的模块，然后执行 modules/ 目录里找到的模块且它们按字母序加载；要改本地模块的顺序，就在每个目录名前面加一个数字（1.first-module/index.ts 与 2.second-module.ts）。
-
+  摘要：Nuxt 会自动注册 modules 目录中的本地模块，匹配的文件形态只有 modules/*/index.ts 与 modules/*.ts，不必在 nuxt.config 中重复声明。本地模块可用 nuxt/kit 的 defineNuxtModule 定义，createResolver 解析自身文件，addServerHandler 注册 API 路由，addComponentsDir 注册组件目录。模块需要放进 runtime/app 的文件包括组件、页面、组合式函数以及通常位于 app 目录的其他文件，这样类型检查才正确。执行顺序为先加载 nuxt.config 中的模块，再按字母序执行 modules 目录中的模块。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
-  - 本地模块
-  - kit
-  - 执行顺序
   - 目录结构
-
+  - 配置
+  - 约定
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-<img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="067 封面：本地模块" alt="笔记本电脑上的架构草图" style="max-width:100%;border-radius:8px;"/>
+<img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="067 封面 本地模块" alt="团队协作与模块开发示意" style="max-width:100%;border-radius:8px;"/>
 
-045 讲的是装别人的模块，这一篇讲在你自己项目里写模块。`modules/` 目录规矩不多，但有一条不守就是类型报错。
+## 两种文件形态
 
-`modules/` 目录用来在你的应用里自动注册本地模块，构建过程中写的本地模块就放这儿。
+`modules` 目录用于自动注册本地模块。官方给出的匹配模式只有两种，`modules/*/index.ts` 和 `modules/*.ts`。放到这个目录里的本地模块不必再写进 `nuxt.config` 的 `modules` 数组。
 
-自动注册只认两种文件形态：`modules/*/index.ts` 与 `modules/*.ts`，不需要再把它们加进你的 `nuxt.config.ts`。
+这条规则限定了入口文件的形态。一个模块可以是单个 `.ts` 文件，也可以是带 `index.ts` 的子目录。其他文件名不会进入这条自动注册规则。
 
-形态就这么两种：目录加 `index.ts`，或者一个平铺的 `.ts` 文件。对照 063、066 那条只扫顶层的规则，这里是同样的取舍——别的形态，比如 `modules/hello/main.ts`，不会被注册。这一句是我按官方只列这两种模式得出的判断。
+官方示例中的模块从 `nuxt/kit` 导入 `defineNuxtModule`。这个子路径专门用于本地模块，项目不需要另外把 `@nuxt/kit` 加进依赖。
 
-无需再加进 `nuxt.config` 这句，与 061 讲插件时那句所有插件自动注册、不需要额外加进 nuxt.config，是同一条设计。框架这一层的约定就是，目录里有等于生效。
+## 模块能注册什么
 
-`nuxt/kit` 不用装，这个常见犹豫的答案就写在示例第一行的注释里：
+模块定义里可以先写 `meta.name`，再在 `setup` 中用 `createResolver(import.meta.url)` 得到解析器。这个解析器按模块文件的位置解析路径，适合指向模块自带的运行时文件。
 
-```ts [modules/hello/index.ts]
-// `nuxt/kit` is a helper subpath import you can use when defining local modules
-// that means you do not need to add `@nuxt/kit` to your project's dependencies
-import { addComponentsDir, addServerHandler, createResolver, defineNuxtModule } from 'nuxt/kit'
+官方示例用 `addServerHandler` 注册 `/api/hello`，处理器放在模块的 `runtime/api-route.ts`。Nuxt 启动时这个模块会被注册，路由也随之可用。
 
-export default defineNuxtModule({
-  meta: {
-    name: 'hello',
-  },
-  setup () {
-    const resolver = createResolver(import.meta.url)
+`addComponentsDir` 可以注册组件目录。官方示例把 `runtime/app/components` 加入扫描，并开启 `pathPrefix`，让模块组件带上前缀，避免与项目代码或其他模块的组件撞名。
 
-    // Add an API route
-    addServerHandler({
-      route: '/api/hello',
-      handler: resolver.resolve('./runtime/api-route'),
-    })
+Nuxt Kit 的模块文档还说明 `defineNuxtModule` 会合并默认选项与用户选项，安装声明的 hooks，并调用可选的 `setup`。模块可以用 `meta.configKey` 定义配置键，用户把这个键设为 `false` 时，模块的 `setup` 不会运行。
 
-    // Add components
-    addComponentsDir({
-      path: resolver.resolve('./runtime/app/components'),
-      pathPrefix: true, // Prefix your exports to avoid conflicts with user code or other modules
-    })
-  },
-})
-```
+## runtime-app 这条要求
 
-```ts [modules/hello/runtime/api-route.ts]
-export default defineEventHandler(() => {
-  return { hello: 'world' }
-})
-```
+官方在 modules 页面写明，组件、页面、组合式函数以及通常放在 `app` 目录的其他文件，都需要放进 `modules/your-module/runtime/app`。这样做是为了让它们能被正确类型检查。
 
-启动 Nuxt 时，`hello` 模块会被注册，而 `/api/hello` 路由将可用。
+这条要求给出了目录归属。模块自己携带的运行时文件跟模块入口放在一起，API 处理器可以放在 `runtime` 下，Vue 应用那一侧的文件则继续按 `app` 目录的习惯组织，只是整体挪到 `runtime/app` 里面。
 
-导入源写的是 `nuxt/kit`，不是 `@nuxt/kit`——注释说这是个辅助子路径导入，你不需要把 `@nuxt/kit` 加进项目依赖。062 那节库作者示例里写的倒是 `@nuxt/kit`，那是发布成 npm 包的情形，两个导入源各对应一种场合。
+## 执行顺序
 
-`createResolver(import.meta.url)` 加 `resolver.resolve('./runtime/...')` 这套组合也值得记。015 讲过 ESM 里没有 `__dirname`，051 的 alias 示例用的是 `fileURLToPath(new URL(...))`，模块内部就用这一节这套。
+Nuxt 先加载 `nuxt.config.ts` 中定义的模块，再执行 `modules` 目录中找到的模块。本地模块按字母序执行。
 
-模块还得起名字，`meta.name`。044 里 `.nuxtrc` 那套 setups 记账同样靠 `meta.name` 与 `meta.version`，630 到 699 会展开。
-
-`addComponentsDir` 里那行 `pathPrefix: true` 的注释是替模块作者写的冲突预防提示：组件名带上前缀，免得和使用者代码或别的模块撞名。062 那个 `prefix: 'awesome'` 是同一个目的的另一种写法。
-
-还有条硬要求：所有组件、页面、组合式函数以及其它本来会放在你 `app/` 目录里的文件，都必须放在 `modules/your-module/runtime/app/` 下面，这样它们才能被正确地类型检查。这条最容易被忽略，漏了就是类型报错。
-
-理由不是为了能运行，是为了类型检查。这条与 031、036 那套类型按上下文分四份 tsconfig 是同一件事——应用侧代码要落在 app 上下文里，`tsconfig.app.json` 才会覆盖到它。
-
-所以模块内部的目录形状是固定的一套。
-
-```bash
-modules/hello/
-  index.ts                 # 模块本体（会被自动注册）
-  runtime/
-    api-route.ts           # 服务端处理器（用 addServerHandler 挂）
-    app/
-      components/          # ← 组件必须在这里，而不是 runtime/components/
-```
-
-`runtime/app/components` 这个路径不是随便起的，它就是上面那段示例代码里 `addComponentsDir` 的 `path`。
-
-模块按以下顺序执行：先加载在 `nuxt.config.ts` 里定义的模块，然后执行 `modules/` 目录里找到的模块，按字母序加载。
-
-这一条对调试很关键，本地模块永远跑在你显式声明的那些模块之后。如果你的本地模块依赖某个第三方模块先完成初始化，它在 `nuxt.config` 的 `modules` 数组里时顺序是安全的，如果你把它放进 `modules/` 目录，它就退到后面去了。
-
-要调整本地模块的顺序，在每个目录名前面加一个数字就行：
-
-```bash [Directory structure]
-modules/
-  1.first-module/
-    index.ts
-  2.second-module.ts
-```
-
-官方给的编号是 `1.`、`2.`，没补零。060 与 061 讲字母序编号时都提过同一条 note：文件名按字符串排序，`10.` 会排在 `2.` 之前，所以个位数要补零。这一节没重复那条 note，但本地模块一旦过十个，我照 061 的建议补零，这是我的做法。
-
-三种模块的位置，别再混。`nuxt.config` 的 `modules` 数组里放的是已安装的第三方模块，045 装的，注册方式是你在配置里点名；`modules/` 放的是本项目本地模块，自动注册，只认那两种模式，顺序在数组之后；`layers/` 放的是图层，可复用的代码与配置整包，用 `extends` 或目录自动注册，050 说过这个目录里的图层会被自动注册；`app/plugins/` 放的是插件，自动注册，运行在应用创建时，061 讲过。
-
-009 讲过模块、插件、图层各是什么，这一篇把它们在目录层面摆齐了。
+要调整这个顺序，可以在目录名或文件名前加数字。官方示例用 `1.first-module/index.ts` 与 `2.second-module.ts` 表示这种写法，前缀数字参与了字母序排序。
 
 ## 自查
 
-- [ ] `modules/hello/main.ts` 会被自动注册吗？官方认的两种模式是什么？
-- [ ] 本地模块要不要写进 `nuxt.config` 的 `modules` 数组？
-- [ ] 写本地模块时，`@nuxt/kit` 要不要装进依赖？导入源该写什么？
-- [ ] 模块里的组件该放在哪个路径下？官方给的理由是什么（运行还是类型）？
-- [ ] 你的本地模块与 `nuxt.config` 里声明的模块，谁先执行？
-- [ ] `addComponentsDir` 里 `pathPrefix: true` 那行注释说的目的是什么？
+- [ ] 本地模块自动注册匹配哪两种文件形态
+- [ ] 为什么本地模块可以直接从 `nuxt/kit` 导入工具
+- [ ] `createResolver` 解决什么问题
+- [ ] `addServerHandler` 与 `addComponentsDir` 分别注册什么
+- [ ] 模块里的 Vue 应用文件应该放在哪个目录
+- [ ] 本地模块按什么顺序执行
 
 ## 下一篇
 
-068 讲 `layers/`：官方给的优先级顺序是什么、为什么每一层都必须有自己的 `nuxt.config.ts`，以及「未在 `extends` 里点名的层会降到哪里」。
+068 - layers 目录：自动注册、每层都要有 nuxt.config 与优先级阶梯
+
+## 本文依据
+
+- https://nuxt.com/docs/4.x/directory-structure/modules
+- https://nuxt.com/docs/4.x/api/kit
+- https://nuxt.com/docs/4.x/api/kit/modules

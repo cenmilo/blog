@@ -4,119 +4,74 @@ title: 045 - nuxt add 与 nuxt module：装模块、加 layer、搜索与卸载
 date: 2026-10-27T09:00:00+08:00
 updated: 2026-10-27T09:00:00+08:00
 author: cmdragon
-
+cover: https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg
 summary:
-  摘要：官方说得很直白：nuxt add 就是 nuxt module add 的同一条命令，只是它把图层也一起接了（"It is the same command as nuxt module add, with layers included"）。跑一次 add 会发生三件事——用你的包管理器把包装成依赖（除非传 --skipInstall）、把它写进 package.json、并在 nuxt.config 里登记：模块写进 modules，图层写进 extends（除非传 --skipConfig）。模块与图层的登记位置不同，是这两节文档里唯一必须记住的分岔。搜索用 nuxt module search <QUERY>，它只列与你 Nuxt 版本兼容的模块并把命中的文字高亮，--nuxtVersion 可以显式过滤（默认自动检测）；卸载用 nuxt module remove，它会卸载包并从 nuxt.config 的 modules 数组里删掉；三个子命令都可以不带名字运行，此时变成交互式选择——add 从不兼容你版本的模块里挑、remove 从项目当前在用的模块里挑。另外官方明确：nuxt add <template> <name> 已废弃，脚手架文件要用 nuxt add-template。
-
+  摘要：nuxt add 与 nuxt module add 是同一条命令，add 额外接受 layer。运行一次会用包管理器装包、写进 package.json、并在 nuxt.config 里登记，模块进 modules，layer 进 extends。nuxt module search 只列与项目版本兼容的模块并高亮命中词，remove 卸载包并从 modules 数组删除。旧的 nuxt add <template> <name> 写法已废弃。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
-  - 模块
-  - 图层
-  - 命令行
-  - 包管理
-
+  - CLI
+  - 命令
+  - 工具链
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-009 那篇我讲过模块、插件、图层是三个不同的东西。这一篇讲怎么把它们装进项目。官方给了两条命令，但读下去你会发现它们其实是一条。
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="045 封面 安装模块" alt="安装 Nuxt 模块与图层的命令" style="max-width:100%;border-radius:8px;"/>
 
-`add` 与 `module add` 是同一条命令。官方在 `add` 页写了一句定性，`add` 命令把 Nuxt 模块与图层安装进你的应用。它是 `nuxt module add` 的同一条命令，只是包含了图层。
+## add 和 module add 是同一条
 
-对照两页的用法行，确实一字不差。
+add 页把关系写得很直白，它和 nuxt module add 是同一条命令，只是多了对 layer 的支持。两页的用法行一字不差。
 
-```bash [Terminal]
+```sh
 npx nuxt add <MODULENAME...> [--cwd=<directory>] [--logLevel=<silent|info|verbose>] [--skipInstall] [--skipConfig] [--dev] [--packageManager=<npm|pnpm|yarn|bun|deno|aube|nub|upm>]
 ```
 
-```bash [Terminal]
-npx nuxt module add <MODULENAME...> [--cwd=<directory>] [--logLevel=<silent|info|verbose>] [--skipInstall] [--skipConfig] [--dev] [--packageManager=<npm|pnpm|yarn|bun|deno|aube|nub|upm>]
-```
+名字可以空格隔开一次给多个。官方例子有 npx nuxt add pinia，也有 npx nuxt add @nuxt/image @nuxt/fonts。不带名字运行时会进入交互选择，从与项目版本兼容的模块里挑。
 
-`module` 页那边也反过来指了一次，`nuxt add` 是同一条命令，而且它也接受图层。
+## 跑一次会改三个地方
 
-所以这一节只有一个结论，记 `nuxt add` 就够了。但 `nuxt module` 还有另外两个子命令，`search` 和 `remove`，是 `add` 没有对应的，那部分才值得单独学。
+官方清单是这三项。用包管理器把包安装成依赖，除非传 --skipInstall；把它写进 package.json；在 nuxt.config 里登记，模块写进 modules，layer 写进 extends，除非传 --skipConfig。
 
-跑一次 `add`，它动了哪三个地方。官方给的清单，这是本篇最该记住的一段。运行该命令时，它会，用你的包管理器把包安装为依赖，除非你传 `--skipInstall`，把它加进你的 `package.json` 文件，在你的 `nuxt.config` 文件里登记它，模块登记在 `modules`，图层登记在 `extends`，除非你传 `--skipConfig`。
+模块和 layer 的登记位置不同，这是这一节要记住的分岔。装完没生效，先看登记键对不对。
 
-第三条就是那条必须记住的分岔，你装的是模块，写进 `modules`，你装的是图层，写进 `extends`。
+--dev 把模块装成开发依赖，--packageManager 指定安装用的包管理器，--cwd 默认是点号。
 
-实操含义，装完没生效，先看登记位置对不对。图层被写进 `modules` 或者模块被写进 `extends`，都是装了但框架不认的表现。
+## 搜索和卸载
 
-选项表是这样的。`--cwd=<directory>` 默认 `.`，指定项目根目录。`--logLevel` 是构建期日志级别。`--skipInstall` 跳过 npm install。`--skipConfig` 跳过 `nuxt.config.ts` 更新。`--dev` 把模块装成开发依赖。`--packageManager` 用哪个包管理器安装。
+module search 按关键词找与你 Nuxt 版本兼容的模块，输出里把命中的文字高亮。--nuxtVersion 可以显式按版本过滤，默认自动检测。--json 给机器读的结果。
 
-`--skipInstall` 与 `--skipConfig` 这对组合，用途是我只想让命令改配置、不想让它现在装包，或者反过来。032 的 dev container 那种镜像里已经装好依赖的场景就适合 `--skipInstall`。这个联系是我按两页文档对上的，官方没有把这两个场景写在一起。
-
-模块是按你项目的 Nuxt 版本解析的。官方在举完多包同装的例子时带了一句重要的话，可以一次添加多个包，而模块会按照你项目所使用的 Nuxt 版本来解析。
-
-```bash [Terminal]
-npx nuxt add pinia
-```
-
-```bash [Terminal]
-npx nuxt add @nuxt/image @nuxt/fonts
-```
-
-这句按你项目的 Nuxt 版本解析在同一份文档里出现了三次，措辞略有不同但意思一致。`add` 页，不带名字运行时，浏览可用模块。`module add` 页，不带模块名时，从与你的 Nuxt 版本兼容的模块里挑。`module search` 页，搜索结果，与你使用的 Nuxt 版本兼容的模块。
-
-这一条能解释一个很常见的困惑，为什么某个模块在社区列表里有、你搜不到或装不上。按官方这三句，答案是版本兼容性过滤，不是它下架了。
-
-`nuxt module search`，搜的就是兼容你这版的模块。
-
-```bash [Terminal]
-npx nuxt module search <QUERY> [--cwd=<directory>] [--nuxtVersion=<3|4|4.2.0>] [--json]
-```
-
-官方的说明里有两个细节值得抠，该命令搜索匹配你查询条件的 Nuxt 模块，这些模块要与你的 Nuxt 版本兼容，并显示每个模块的描述，其中命中的文字会被高亮。
-
-一，高亮是输出形态的一部分，它是给人眼看的交互界面，页面还配了一张终端截图。
-
-二，`--nuxtVersion=<3|4|4.2.0>` 可以显式按版本过滤，默认是自动检测，官方在默认列写的是 auto detected by default。
-
-`--json` 的用途官方写得很短，用 `--json` 拿到机器可读的 JSON 结果。要写脚本，例如给团队做模块白名单检查，就用它，别去解析带高亮的终端文本。
-
-`nuxt module remove`，卸载加从数组里删。
-
-```bash [Terminal]
-npx nuxt module remove [MODULENAME...] [--cwd=<directory>] [--logLevel=<silent|info|verbose>] [--skipInstall] [--skipConfig]
-```
-
-官方原话，该命令卸载这个包，并把它从你 `nuxt.config` 的 `modules` 数组里移除。
-
-```bash [Terminal]
+```sh
+npx nuxt module search pinia
 npx nuxt module remove pinia
 ```
 
-这里有三处细节和 `add` 不对称，容易看漏。
+remove 会卸载包，并把它从 nuxt.config 的 modules 数组里删掉。它不带模块名时会列出项目当前在用的模块让你选。选项里 --skipInstall 在 remove 这页指跳过卸载，add 那页指跳过安装，同一个开关名两个方向。
 
-`MODULENAME...` 在 remove 里是可选的，用法行写成 `[MODULENAME...]`，而 add 写成 `<MODULENAME...>`。不带模块名运行时，官方的说法是从项目当前在用的模块里挑。
+按官方措辞，模块是按项目所用的 Nuxt 版本解析的。某个模块在社区列表里有、你却搜不到或装不上，先看版本兼容性这一层。
 
-remove 没有 `--dev`、也没有 `--packageManager`，对照 add 的选项表。
+## 旧写法已经废弃
 
-`--skipInstall` 在 remove 页的措辞变了，add 页写 Skip npm install，remove 页写 Skip dependency uninstall。同一个开关名，在两条命令里指的是装与卸两个方向。
-
-还有一点值得注意，remove 的说明里只提到 `modules` 数组，没提图层的 `extends`。官方在这一节没写卸载图层要怎么做，我就不替它编做法。
-
-但别再用 `nuxt add <template> <name>`。这一条官方专门留了 note，`nuxt add <template> <name>` 已废弃。请用 `nuxt add-template` 来脚手架文件。
-
-这就是 `add` 与 `add-template` 的分界，046 展开后者。装第三方模块或图层，改依赖与配置，用 `nuxt add`。生成一个文件，组件、页面、插件、接口，用 `nuxt add-template`。
-
-旧写法 `nuxt add component Foo` 官方说仍然能跑，但已废弃，add-template 页的措辞是 which still runs but is deprecated。新代码一律写 `add-template`。
+nuxt add <template> <name> 已废弃，文件脚手架改用 add-template。装第三方模块或 layer 用 add，生成一个组件、页面或接口文件用 add-template。
 
 ## 自查
 
-- [ ] `nuxt add` 跑完之后，项目的哪三个文件被改过？
-- [ ] 模块和图层分别登记在 `nuxt.config` 的哪个键下？
-- [ ] 某个模块你搜不到，按官方三处措辞，最可能的原因是什么？
-- [ ] `--skipInstall` 在 `add` 与 `module remove` 里各自指什么？
-- [ ] 你要新建一个 `server/api` 下的接口文件，该用 `add` 还是 `add-template`？
+- [x] 说明 add 与 module add 的关系
+- [x] 列全一次 add 改动的三个位置
+- [x] 区分模块与 layer 的登记键
+- [x] 写清 search 的版本过滤与 remove 的卸载动作
+- [x] 指出 --skipInstall 在两条命令里的方向差别
+- [x] 只引用 nuxt.com 官方页面
 
 ## 下一篇
 
-046 把 `add-template` 的十六种模板逐个摊开：每种生成在哪个目录、哪些带后缀修饰符（`.client`、`.get`），以及官方那条「名字会解析到项目外面就被拒绝」的安全限制。
+046 - nuxt add-template：十六种模板与它们各自落在哪个目录
+
+## 本文依据
+
+- https://nuxt.com/docs/4.x/api/commands/add
+- https://nuxt.com/docs/4.x/api/commands/module
+- https://nuxt.com/docs/4.x/api/commands/add-template

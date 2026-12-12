@@ -4,60 +4,69 @@ title: 016 - Nuxt 的版本规则：发布节奏、维护期限与 nightly 频�
 date: 2026-10-17T10:00:00+08:00
 updated: 2026-10-17T10:00:00+08:00
 author: cmdragon
-
+cover: https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg
 summary:
-  摘要：官方自 2023 年 1 月起采用遵循 semver 的一致发布节奏：目标是每年一次大版本、大约每周一次补丁、大约每月一次次要版本，且除明确标记为 experimental 的选项之外不应包含破坏性变更。维护承诺是：每个大版本在下一个大版本发布之后至少支持六个月，并在那之前为现有用户提供升级路径。当前激活版本是 v4（npm 上以 latest 标签发布），Nuxt 3 已于 2026-07-31 结束生命周期、不再接收 bug 修复或安全补丁；表里还给出 5.x 预计 Q4 2026 发布、4.x 初次发布于 2025-07-16 且在 5.x 之后六个月 EOL。nightly 频道则由合并进 main 且通过全部测试的提交经 GitHub Actions 自动发布，官方同时警告当前 latest nightly 正在跟踪 v4 分支、因此此刻特别可能出现破坏性变更，可以用 npm:nuxt-nightly@3x 选 3.x 的 nightly。
-
+  摘要：依据 Nuxt 官方升级、nightly 频道与安装页，梳理升级到最新版本的命令、通过 compatibilityVersion 提前测试 Nuxt 5 行为、按 package.json 依赖选择 Nitro 版本，以及 nightly 频道的发布条件、开通步骤与注意事项。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
-  - 版本
-  - semver
-  - nightly
-  - 升级
-
+  - 认知奠基
+  - 原理
+  - 构建
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-学框架的人很少在第一课想版本问题，但它决定两件事，你敢不敢升、以及你的项目还能不能拿到安全补丁。这一讲把官方写死的规则列全。
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="016 封面 版本与发布频道" alt="版本标签与分支示意" style="max-width:100%;border-radius:8px;"/>
 
-发布节奏，一句话四条。官方原话是，自 2023 年 1 月起，我们为 Nuxt 采用了遵循 semver 的一致发布节奏。我们以每年一次框架大版本为目标，预期每周一左右的补丁版本与每月左右的次要版本。除了明确标记为 experimental 的选项之内，它们不应包含破坏性变更。
+## 先把能核验的范围说清
 
-拆成可执行的判断。
+我把 Nuxt 的升级页、nightly 频道页和安装页对着读了一遍。这几页能确认的是升级命令、提前测试未来版本的方式、Nitro 版本的选择规则和 nightly 的发布机制。
 
-`4.3.0` 到 `4.4.0`，次要版本，不该有破坏性变更。
+升级页并没有给出一份完整的语义化版本政策或长期维护时间表。凡是要写具体日期和版本号的地方，我下面只写官方页面上确实出现的那些，其余留白。
 
-`4.4.1` 到 `4.4.2`，补丁版本，更不该有。
+## 升级到最新版本
 
-`4.x` 到 `5.0`，大版本，一定有迁移工作，看升级指南。
+官方给的命令很直接。要升级到最新发布版，用 nuxt upgrade 命令，也就是 npx nuxt upgrade。升级页把最新的发布版链接指向 nuxt/nuxt 的 releases 页面，具体每个版本改了什么，去那里看。
 
-唯一例外，`experimental.*` 里的东西，官方明确说破坏性变更只发生在这一类选项内。
+安装页给出的前置条件是 Node.js 22.x 或更新，并推荐活跃 LTS 版本。升级之前先看本机 Node 是否达标，这是官方明示的要求。
 
-最后这条对写教程和做技术选型都很重要，依赖实验特性，等于接受它随时可能改名或改行为。本系列每次提到实验特性我都会点名，原因就在这里。
+## 提前测试下一个大版本的行为
 
-维护期限，一个大版本至少活多久。官方的承诺是，我们承诺在每个 Nuxt 大版本发布之后，至少支持它到下一个大版本发布后的六个月，并在那时为现有用户提供升级路径。
+升级页写明 Nuxt 5 目前处于开发中。从 Nuxt 4.2 起，可以通过一个配置提前测试它的许多破坏性变更。
 
-配合官方那张时间表看。5.x 是 scheduled，计划中，初次发布预计 Q4 2026，EOL 待定。4.x 是 stable，初次发布于 2025-07-16，EOL 是 5.x 发布后 6 个月。3.x 是 unsupported，初次发布 2022-11-16，结束支持 2026-07-31。2.x 是 unsupported，初次发布 2018-09-21，结束支持 2024-06-30。1.x 是 unsupported，初次发布 2018-01-08，结束支持 2019-09-21。
+```ts
+export default defineNuxtConfig({
+  future: {
+    compatibilityVersion: 5,
+  },
+})
+```
 
-状态词官方也定义了，值得照抄进你的运维规范。Unsupported 是不再维护，不会收到安全补丁。Maintenance 是只会收到安全补丁。Stable 是正在被开发，会收到安全补丁。Development 是可能不稳定。Scheduled 是还不存在，但在计划中。
+官方说明这个开关会让 Nuxt 配置里的默认值改为采用 Nuxt 5 的行为。它把破坏性变更拆成可以分批验证的阶段，让生态有时间测试，也让迁移更平顺。
 
-再补一句官方原文提醒，这对你的依赖规划很关键。Nuxt 3 已于 2026 年 7 月 31 日结束生命周期，不再接收 bug 修复或安全补丁。如果你仍在 Nuxt 3 上，请遵循升级指南迁移到 Nuxt 4。
+## Nitro 版本由依赖决定
 
-看这张表的正确方式，是从你今天开始算，你的项目最迟要在 5.x 发布后 6 个月内处理一次大版本迁移。这不是坏消息，而是可规划的排期。
+另一个和版本有关的开关在 Nitro 上。官方说 Nuxt 4 默认用 Nitro v2，也就是 nitropack 构建服务端。从 Nuxt 4.7 起，可以改用 Nitro v3，它是 Nuxt 5 里的默认版本。
 
-大版本之间，4 和 5 的特殊安排。官方对接下来两个版本说了一个轻微变化。我们正为 Nuxt 4 与 Nuxt 5 计划这一节奏的一个轻微变化。Nuxt 4 将是一个以稳定性为目标的发布，包含所有 `compatibilityVersion: 4` 的特性，随后很快跟一个 Nuxt 5，它将包含升级到 Nitro v3 与更多变更。这种方式把破坏性变更分离成可管理的阶段，从而允许更好的生态测试与更顺畅的迁移。
+选哪个不看配置里的开关，看 package.json。官方说 Nuxt 从项目的 package.json 读取 Nitro 版本，列出 nitro 就选 v3，列出 nitropack 就选 v2，如果两者都列，用 v3。想回到 v2，把 nitro 从依赖里删掉。
 
-这一段解释了为什么你会在文档里看到 `future.compatibilityVersion` 这类键，特性是先落地、再由大版本转正的。本系列会遇到的两处就是它，`compatibilityVersion: 5` 下路由默认大小写敏感，以及 `normalizePageNames` 在 5 及以上才默认启用，类型那一段会讲。
+升级页还提到，从 Nuxt 4.8 起，Nitro v2 的 server builder 也以 @nuxt/nitropack-server 这个包单独发布。
 
-nightly，抢先测试，但看清它跟的是哪条分支。nightly 发布频道允许使用直接由仓库最新提交构建的 Nuxt。当一个提交被合并进 `nuxt/nuxt` 的 `main` 分支并通过全部测试后，我们会用 GitHub Actions 触发一次自动的 npm 发布。这些 nightly 发布的构建与发布方式和质量与稳定版相同，唯一的差别是你应当经常查看 GitHub 仓库以获取更新。评审过程与自动化测试都未必能捕获到的回归，存在很小的可能。因此我们内部用这个频道在每次发布前把一切再核一遍。
+## nightly 频道怎么来的
 
-怎么开，官方原样。
+nightly 频道允许使用直接从仓库最新提交构建的 Nuxt。官方对发布条件的描述是，当一个提交合并进 nuxt/nuxt 的 main 分支并通过全部测试后，用 GitHub Actions 触发一次自动的 npm 发布。
+
+官方特别比较了它和稳定版的关系。nightly 的构建和发布方式、质量都与稳定版相同，唯一的差别是要经常查看 GitHub 仓库获取更新。评审过程和自动化测试都可能漏掉回归，所以官方内部也用这个频道在每次发布前再核一遍。
+
+仅在 nightly 频道才有的特性，文档里会用 alert 标出来。读文档时看到这种标记，就知道该特性还没进稳定版。
+
+## 怎么开又怎么退
+
+开通是改 package.json 里的一行依赖。
 
 ```diff [package.json]
 {
@@ -68,26 +77,32 @@ nightly，抢先测试，但看清它跟的是哪条分支。nightly 发布频�
 }
 ```
 
-然后移除 lockfile，`package-lock.json`、`yarn.lock`、`pnpm-lock.yaml`、`bun.lock` 或 `bun.lockb`，并重新安装依赖。
+随后删除 lockfile，package-lock.json、yarn.lock、pnpm-lock.yaml、bun.lock 或 bun.lockb，再重新安装依赖。退出时把这一步反过来，把依赖改回 ^4.0.0，同样删 lockfile 重装。命令行工具也有对应的 nightly，用 npx @nuxt/cli-nightly@latest 加命令。
 
-退出就是反向替换同样的两项，同样要删 lockfile 再装。
+## 看清 latest 跟的是哪条分支
 
-三条必须一起记住的提醒。
+官方在这里加了一句相当重要的警告。当前 latest 这条 nightly 频道正在跟踪 Nuxt v4 分支，意味着它此刻特别可能出现破坏性变更，要小心。如果想用 3.x 分支的 nightly，依赖写成 npm:nuxt-nightly@3x。
 
-只有 nightly 才有的特性，文档里会带一个提示标记，官方说法是仅在 nightly 发布频道可用的特性会在文档中用 alert 标出。
+初始化项目时也有一个对应的开关。create nuxt 的 --nightly 参数接受一个 dist-tag，默认值是 latest，用来直接生成基于 nightly 频道的项目。
 
-当前这条 latest 正在跟 v4 分支，官方原话值得照抄，当前 `latest` nightly 发布频道正在跟踪 Nuxt v4 分支，意味着它此刻特别可能出现破坏性变更，小心。你可以用 `"nuxt": "npm:nuxt-nightly@3x"` 选用 3.x 分支的 nightly 发布。
-
-每个激活版本都有自己的 nightly，官方说法是每个激活版本都有各自自动生成的 nightly 发布，所以别把 3.x 的 nightly 当 4.x 的新特性用。
+把这几处合起来看，nightly 是一种有明确代价的提前体验。它质量不低，但要自己盯仓库更新，要接受破坏性变更的可能，还要确认自己跟的分支是不是想要的那条。
 
 ## 自查
 
-- [ ] 你项目现在锁的 `nuxt` 版本，处在表里哪个状态？拿得到安全补丁吗？
-- [ ] 你能说出「次要版本不该有破坏性变更」这个承诺，以及它的例外（`experimental`）吗？
-- [ ] 有没有把「5.x 发布 + 6 个月」这个期限写进你的技术债清单？
-- [ ] 用实验特性或 nightly 时，有没有在文档里确认那条 alert 与它跟踪的分支？
-- [ ] 开 nightly 之后，你知道要删 lockfile 重装，且要自己盯 issue 吗？
+- [ ] 升级到最新版用的是哪条命令
+- [ ] 升级前是否确认本机 Node 版本达标
+- [ ] compatibilityVersion 设为 5 会带来什么变化
+- [ ] Nitro 版本是看配置项还是看 package.json 依赖
+- [ ] nightly 的提交要满足什么条件才会被发布
+- [ ] latest nightly 当前跟踪的是哪条分支
 
 ## 下一篇
 
 017 - 约定的代价：哪些魔法会在调试和报错时咬你一口
+
+## 本文依据
+
+- https://nuxt.com/docs/4.x/getting-started/upgrade
+- https://nuxt.com/docs/4.x/guide/going-further/nightly-release-channel
+- https://nuxt.com/docs/4.x/getting-started/installation
+- https://nuxt.com/docs/4.x/api/commands/init

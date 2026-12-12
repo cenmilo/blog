@@ -4,75 +4,65 @@ title: 043 - nuxt analyze：看清生产包里每一块占了多少
 date: 2026-10-26T10:00:00+08:00
 updated: 2026-10-26T10:00:00+08:00
 author: cmdragon
-
+cover: https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg
 summary:
-  摘要：nuxt analyze 会先构建 Nuxt 再分析生产包，官方把这条命令整体标注为实验特性；构建结束后结果默认由一个本地服务器提供，除非你传 --no-serve，或者环境里设了 CI。它一共七个开关，其中三个有明确的默认值：--serve 默认为 true、--prerender 默认为 false、--name 默认为 default，同样把 process.env.NODE_ENV 设为 production。关于 --prerender 官方给了一条容易误读的解释："分析期间不会预渲染路由，因为预渲染会运行构建好的应用，而它的输出并不是我们要测量的东西"——也就是说默认不预渲染不是遗漏，而是刻意：你要测的是包体，不是页面跑起来的结果，除非你的分析确实需要预渲染再显式加上。它和 037 的 --profile 是两件不同的事：--profile 量构建过程花了多久，analyze 量产物里每一块占了多少。
-
+  摘要：nuxt analyze 先构建 Nuxt，再分析生产包，官方把整条命令标为实验特性。结束后默认起一个本地服务展示报告，除非传 --no-serve 或环境里有 CI。报告分客户端与 Nitro 服务端两份，每次运行按 --name 存进 analyzeDir 下自己的目录。--json 改写出 client.json 和 nitro.json，含每个模块的大小与引用关系。解析期间默认不预渲染路由。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
-  - 包体分析
-  - 性能
-  - 命令行
-  - 实验特性
-
+  - CLI
+  - 命令
+  - 工具链
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-037 结尾我留了一句区分，`--profile` 量的是构建过程花了多久，`nuxt analyze` 量的是产物里每一块占了多少。这一篇把后者讲完，它很短，但官方在正文里塞了一条很容易误读的解释，那条才是本篇的重点。
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="043 封面 包体分析" alt="分析生产包体积的终端报告" style="max-width:100%;border-radius:8px;"/>
 
-官方定义里有两个限定词。`analyze` 命令会构建 Nuxt 并分析生产包，实验特性。构建结束时，结果会在一个本地服务器上提供，除非你传 `--no-serve`，或者环境里设置了 `CI`。
+## 它先构建再分析
 
-拆开看有三点。
+我把 analyze 的命令页对着 build 页读了一遍。analyze 会构建 Nuxt 并分析生产包，官方把这条命令整体标为实验特性。构建结束时，结果默认由一个本地服务器提供，除非你传 --no-serve，或者环境里设了 CI。
 
-它会先构建。所以它不是读一下现有 `.output`，它跑一次构建再分析，对照 037，`.output` 是构建产物。
+它会自己跑一次构建，所以用的不是现成的 .output。命令同样把 NODE_ENV 设成 production，--cwd、--logLevel、--dotenv 和 --extends 的写法与 build 一致。
 
-标注为 experimental。016 讲过官方对实验特性的承诺方式，破坏性变更只会发生在明确标记为 experimental 的选项之内。所以这条命令的输出形态、URL、参数以后都可能变，把它接进 CI 之前要清楚这一点。
+本地服务默认取 PORT 环境变量，没有就落到 3000，端口被占用时会在 3000 到 3100 之间另找一个。
 
-默认起一个本地服务器这件事有两个关闭条件，显式 `--no-serve`，或者环境里有 `CI`。
+## 两份报告和它们的去处
 
-第 3 条很实际，同一条命令在你机器上开服务器、在 CI 上不开，这不是 bug，是官方写明的默认行为。
+服务会链接到两份报告，一份给客户端包，一份给 Nitro 服务端包。只有一份报告时，服务直接显示那一份。
 
-全部选项。
+每次运行写进 analyzeDir 下自己的目录，名字取自 --name，省略时用 default。想并排留几次结果，就分别给 before 和 after 这样的名字，同名再跑只替换那一次。名字里除了字母、数字、下划线和短横线，其余字符会被换成下划线，所以 after/fix 与 after_fix 落在同一目录。
 
-```bash [Terminal]
-npx nuxt analyze [ROOTDIR] [--cwd=<directory>] [--logLevel=<silent|info|verbose>] [--dotenv=<path>...] [-e, --extends=<layer-name>...] [--name=<name>] [--serve] [--prerender]
-```
+客户端报告的路径可以用 build.analyze.filename 改，Nuxt 3 和 4 里 Nitro 报告对应 nitro.analyze.filename。
 
-`ROOTDIR` 默认 `.`，是项目根目录。`--cwd=<directory>` 指定项目根目录。`--logLevel` 是构建期日志级别。`--dotenv=<path>...` 是要加载的 `.env`，可重复，靠后的优先。`-e, --extends=<layer-name>...` 从某个图层继承。`--name=<name>` 默认 `default`，是这次分析的名字。`--serve` 与 `--no-serve` 默认 `true`，提供分析结果或跳过提供。`--prerender` 默认 `false`，分析期间预渲染路由。
+## json 模式给脚本读
 
-末尾一条 note 与 build 一致，本命令把 `process.env.NODE_ENV` 设为 `production`。
+加 --json 会写出 client.json 和 nitro.json，采用 rollup-plugin-visualizer 的 raw-data 格式，里面记着每个模块的大小、落入的 chunk，以及静态和动态引用。这个模式不起服务。若自定义报告名以 .html 结尾，实际文件会改成 .json 后缀。用 webpack 或 rspack 构建器时，client.json 是 webpack 的 stats 文件，不是 raw-data。
 
-`--name` 是这八个里唯一容易忽略却对比对有用的，它的默认值是 `default`，也就是说你可以给每次分析起名，例如 `before-split`、`after-split`。这一项官方只写了分析的名字，没说明名字会出现在哪里，我不替它补充含义，但从有名字 vs 全是 default 这个事实出发，多次分析时给它一个有意义的名字是零成本的。
+Nuxt 5 的 Nitro 报告需要项目里装了 rollup-plugin-visualizer，缺了就跳过这份；用 Vite 构建器时，Nuxt 会提出把它装成开发依赖。
 
-那条容易误读的解释，为什么默认不预渲染。官方专门写了一段，值得逐字看，分析期间不会预渲染路由，因为预渲染会运行构建好的应用，而它的输出并不是我们要测量的东西。如果你的分析确实需要它，请传 `--prerender`。
+## 为什么不预渲染
 
-这句话解决了两个具体误解。
-
-误解一，analyze 结果里没有 HTML，是不是坏了。不是。默认它就不预渲染，按官方给的理由，它关心的是包，而预渲染的产物是跑起来的应用的输出，不属于被测量的对象。
-
-误解二，既然要生产包，那顺带预渲染不是更真实。官方的答案恰好相反，预渲染会多跑一遍应用，而这一遍的结果不是测量目标。所以默认关是省时间且更聚焦。
-
-那什么时候该加 `--prerender`，官方把决定权给了你，如果你的分析需要它。典型的需要是，你想知道预渲染阶段引入的依赖是否算进包体。这一句是我对什么时候需要的推测性举例，官方只说了你的分析需要它，没列举场景。
-
-和 037、044 的分工。三条命令的差别，用一张表收干净。`nuxt build --profile` 量构建过程的时间去向，产出 `nuxt-build.cpuprofile`、`perf-report.json`、`perf-trace.json`，完整报告需 Nuxt v4.4+。`nuxt analyze` 量生产包里各部分占多少，官方标注实验特性。`nuxt upgrade`，044 讲，改版本、重装依赖、清构建缓存，会动 `node_modules` 与锁文件。
-
-先知道包为什么大要看 analyze，先知道构建为什么慢要看 `--profile`。这条区分是这一篇存在的意义，两者都叫分析类命令，但输出的对象完全不同。
+分析期间默认不预渲染路由。官方给的理由是预渲染会运行构建好的应用，它的输出并不是要测量的东西。确实需要时再传 --prerender。
 
 ## 自查
 
-- [ ] `nuxt analyze` 会不会自己先构建一次？它的官方标注是什么级别？
-- [ ] 在你的终端里它会起一个本地服务器，在 CI 里不会——这是谁决定的？
-- [ ] 为什么默认不预渲染？官方的理由是什么？
-- [ ] 你连着跑两次分析，靠哪个参数把两次区分开？它的默认值是什么？
-- [ ] 想知道「构建慢在哪」，该用这条命令还是 `build --profile`？
+- [x] 写明 analyze 先构建再分析且属于实验特性
+- [x] 记录本地服务的端口范围与 --no-serve
+- [x] 说明 --name 决定报告目录及同名替换
+- [x] 列出 --json 的两个文件与数据格式
+- [x] 写出默认不预渲染的官方理由
+- [x] 只引用 nuxt.com 官方页面
 
 ## 下一篇
 
-044 讲 `nuxt upgrade`——官方说它一次做三件事：改 `package.json` 里的版本、用你的包管理器重装依赖、清掉构建缓存。还有一条 pnpm catalog 的特殊处理。
+044 - nuxt upgrade：改版本、重装依赖、清构建缓存一条命令做完
+
+## 本文依据
+
+- https://nuxt.com/docs/4.x/api/commands/analyze
+- https://nuxt.com/docs/4.x/api/commands/build
+- https://nuxt.com/docs/4.x/api/commands

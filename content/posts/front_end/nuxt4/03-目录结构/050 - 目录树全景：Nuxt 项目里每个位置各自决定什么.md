@@ -4,102 +4,66 @@ title: 050 - 目录树全景：Nuxt 项目里每个位置各自决定什么
 date: 2026-10-28T11:00:00+08:00
 updated: 2026-10-28T11:00:00+08:00
 author: cmdragon
-
+cover: https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg
 summary:
-  摘要：官方文档的目录结构那一节给每个目录都留了一句定义，把它们连起来读就是整个框架的骨架：根目录是"包含 nuxt.config.ts 的那个目录"；app/ 是应用的主目录，含 assets、components、composables、layouts、middleware、pages、plugins、utils 八个小目录与 app.config.ts、app.vue、error.vue 三个特定文件；public/ 里的文件在根路径提供且不被构建过程修改，适合必须保住文件名的东西（官方举 robots.txt）或大概率不会变的（favicon.ico）；server/ 放服务端代码，含 api、routes、middleware、plugins、utils；shared/ 是唯一同时被 Vue 应用与 Nitro 服务器使用的目录；test/ 是官方推荐的测试位置；content/ 由 Nuxt Content 模块启用；modules/ 放本地模块；layers/ 里的图层会被自动注册。这一节还有一句常被忽略的话——它讲的整套结构里并没有 .nuxt 与 .output，那两棵是生成物，不是源码结构。
-
+  摘要：官网按目录位置划分 Nuxt 4 项目的职责，根目录由 nuxt.config.ts 定位，app 目录集中放浏览器应用代码，server 目录交给 Nitro，shared 目录两端共用，public 目录原样提供静态文件，另外还有 nuxt.config.ts、.nuxtrc 和 .nuxtignore 三个配置文件分别承担设置。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
   - 目录结构
-  - app
-  - server
-  - shared
-
+  - 配置
+  - 约定
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-前面 49 篇把命令走完了。从这一篇起换一个问题，代码该放在哪儿。
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="050 封面 目录树全景" alt="项目目录结构的示意画面" style="max-width:100%;border-radius:8px;"/>
 
-005 讲过约定的代价，017 讲过哪些魔法会咬人。这一篇把那套约定摊成一张完整的地图，每一项都用官方在目录结构那一节给出的原话。
+## 先看根目录怎么分区
 
-官方怎么给这件事定性。Nuxt 应用有一套特定的目录结构，用来组织代码。这套结构被设计为易于理解，并以一致的方式使用。
+Nuxt 4 用位置本身表达用途。官方文档把根目录定义为放着 nuxt.config.ts 的那一层，配置文件在哪，哪就是项目根。根下面分出 app、server、shared、public 几个平级目录，各自对应应用的不同运行阶段。
 
-这一节没有给你命令，它给的是十一个位置的一句话定义。而每个目录各自决定什么这件事，正是后面 054 到 069 这一整段的目录。
+app 目录是浏览器应用的主场。assets 放构建工具要处理的资源，components 放 Vue 组件。composables 收组合式函数，utils 放通用函数。
 
-根目录，`nuxt.config.ts` 在哪儿，哪儿就是根。官方的第一条定义非常具体，Nuxt 应用的根目录，是包含 `nuxt.config.ts` 文件的那个目录。这个文件用来配置 Nuxt 应用。
+再往下，pages 走文件路由，layouts 给页面当外壳。middleware 挂在导航前，plugins 在应用创建时执行。这样切分之后，看一个目录名基本就能猜到里面装什么。
 
-注意这个定义方式的含义，根目录不是项目文件夹这个直觉，而是配置文件的所在地。051 会看到 `rootDir` 这个配置项，而 048 讲过 `nuxt ./my-app/` 会把 `rootDir` 指过去，这三句说的是同一件事的不同侧面。
+app 里还有四个单文件。app.vue 是根组件，app.config.ts 暴露响应式配置，error.vue 决定报错时显示什么，spa-loading-template.html 是关掉服务端渲染后的加载画面。目录结构页面把它们和上面的子目录列在同一层。
 
-`app/`，八个目录加三个文件。官方称它是应用的主目录，然后逐条给了定义。
+## 根目录里其余位置
 
-`assets/` 是构建工具，Vite 或 webpack，会处理的网站资源。`components/` 是应用的 Vue 组件。`composables/` 添加你的 Vue 组合式函数。`layouts/` 是包装在你页面之外、避免在页面之间重新渲染的 Vue 组件。`middleware/` 在导航到某个路由之前运行代码。`pages/` 为你的 Web 应用创建路由的基于文件的路由。`plugins/` 在你的 Nuxt 应用创建之时使用 Vue 插件及更多内容。`utils/` 添加遍布你的应用的函数，可在组件、组合式函数与页面里使用。
+public 目录里的文件按原名直接提供，构建过程不会改动它们。robots.txt 和 favicon.ico 这类必须保持文件名的东西适合放这里。
 
-这份清单里有两个定义值得停下来看。
+server 目录归 Nitro 管。api 与 routes 放服务端路由，middleware 在路由处理前运行，plugins 在服务器创建时加载，utils 放只在服务端用的函数。
 
-一，`layouts/` 的定义里带着一个性能承诺，避免在页面之间重新渲染。026 讲布局时我只说了它是页面的包装器，官方在这里给的理由还包括它不会因为换页而重渲染。
+shared 是少数两端都能引用的位置，Vue 应用和 Nitro 服务器都可以从这里取代码。test 是官方建议放测试的地方，单元测试、运行时测试和端到端测试都放这里。
 
-二，`plugins/` 的定义把时机写进了名字里，在应用创建之时。这正是 019 生命周期里那个位置，插件在应用实例创建阶段运行。
+content 目录要装了 Nuxt Content 模块才生效，它用 Markdown 文件搭出文件式内容管理。modules 放本地模块，layers 里的分层会自动注册，用来共享组件、组合式函数和配置。
 
-然后官方补了这一层里的三个特定文件。`app.config.ts` 是你应用内部的一个响应式配置。`app.vue` 是你 Nuxt 应用的根组件，025 已经把它当入口点讲过。`error.vue` 是你 Nuxt 应用的错误页。
+## 三个点文件各管一段
 
-`public/`，不被构建修改的那一批。官方原话，`public/` 目录包含 Nuxt 应用的公共文件。这里的文件在根路径提供，且不被构建过程修改。这适合那些必须保住自己名字的文件，例如 `robots.txt`，或者大概率不会变的文件，例如 `favicon.ico`。
+根目录有三个容易略过的文件。nuxt.config.ts 是主配置，扩展名可以是 js、ts 或 mjs。.nuxtrc 提供另一种写法，适合放全局设置。至于 .nuxtignore，它让构建阶段跳过根目录里指定的文件。
 
-不被构建过程修改这半句是分界线。064 会专门讲 `assets/` 与 `public/` 的差别，一处会被重写路径、一处不会，而官方在这里给的判据已经够用，名字要稳定，放 `public/`，要参与打包与哈希，放 `assets/`。
-
-`server/`，五个子目录，服务端那一侧。官方原话，`server/` 目录包含 Nuxt 应用的服务端代码。
-
-它的五个子目录，`api/` 包含应用的 API 路由。`routes/` 包含应用的服务端路由，例如动态的 `/sitemap.xml`。`middleware/` 在一个服务端路由被处理之前运行代码。`plugins/` 在你的 Nuxt 服务器创建之时使用插件及更多内容。`utils/` 添加遍布你的应用的函数，可用于你的服务端代码。
-
-这里有一个和 `app/` 层同名但完全不同的东西，`middleware` 与 `plugins`。
-
-`app/middleware/` 是导航到某个路由之前，客户端路由那一侧，033 的追踪时间线里那条叫 route middleware。`server/middleware/` 是一个服务端路由被处理之前。
-
-同理 `plugins`，`app/plugins/` 在应用创建时，`server/plugins/` 在服务器创建时。060 与 065 会分别展开，但你从这两个定义的差别就能看出它们不是同一层东西。
-
-027 那个 `render:html` 的插件文件放在 `server/plugins/`，正是这张表里的第四行。
-
-`shared/`，唯一被两侧共用的位置。官方原话，`shared/` 目录包含 Nuxt 应用与 Nuxt 服务器共享的代码。这份代码可以在 Vue 应用与 Nitro 服务器里同时使用。
-
-这句两侧同时可用是 `shared/` 存在的理由，也是它唯一的特殊性，其它目录都只归一侧，`server/` 归服务端、`app/` 归应用。066 会展开它的自动导入边界。
-
-剩下四个位置。`test/` 是应用测试，单元、Nuxt 运行时与端到端，的推荐位置。`content/` 由 Nuxt Content 模块启用，用于以 Markdown 文件为应用搭建基于文件的 CMS。`modules/` 包含 Nuxt 应用的本地模块，模块用来扩展应用的功能。`layers/` 让你组织并共享可复用的代码、组件、组合式函数与配置，这个目录里的图层会被自动注册进你的项目。
-
-这一张表里有两句要紧的话。
-
-`test/` 是推荐而不是要求，官方用的词是 recommended。而哪些测试目录会被纳入类型上下文另有规则，069 会讲。
-
-`content/` 不是框架自带的，它由模块启用。换句话说，你项目里没有 `content/` 是完全正常的，对照 045，模块要经过 `nuxt add` 才进来。
-
-`layers/` 这一句自动注册值得留意，045 讲过图层会被写进 `nuxt.config` 的 `extends`，而那句说的是这个目录下的图层自动注册，两条路并存。它们怎么合起来生效，068 讲。
-
-三个配置文件，官方最后把三样文件单列出来。`nuxt.config.ts` 是 Nuxt 应用的主配置文件。`.nuxtrc` 是另一种配置 Nuxt 应用的语法，官方注明对全局配置有用。`.nuxtignore` 是在构建阶段忽略根目录里的文件。
-
-这三条定义合起来是一条容易被漏掉的事实，配置不只有一份文件，而且三份的作用域不同，`nuxt.config` 在项目里、`.nuxtrc` 适合放全局、`.nuxtignore` 管构建阶段的忽略。018 讲第一份，074 与 078 讲后两份。
-
-那份清单没列什么，生成物不在目录结构里。这是本篇我最想让你注意到的一点，`app/`、`public/`、`server/`、`shared/`、`test/`、`content/`、`modules/`、`layers/` 里，没有 `.nuxt`，也没有 `.output`。
-
-这不是遗漏。它讲的是你写的代码放在哪儿，`.nuxt` 与 `.output` 是框架的产物，035 与 052 讲前者、053 讲后者。区分这两类位置有个直接好处。
-
-生成物可以删，`nuxt cleanup` 删得掉、`nuxt dev` 会重建，040 与 052 讲过。
-
-源码结构不能随便挪，挪了框架就不认，这份清单定义的就是认不认。
+主配置变化时 Nuxt 会做一次完整重启，.env、.nuxtignore 和 .nuxtrc 的变动也触发同样的行为。调试配置时改完不用手动重启，但要知道当前状态会被重置。
 
 ## 自查
 
-- [ ] 官方的「根目录」定义是按什么判定的？
-- [ ] `layouts/` 的定义里除了「包装页面」还带了什么承诺？
-- [ ] `app/middleware/` 与 `server/middleware/` 的时机差别是什么？`plugins` 同理吗？
-- [ ] `public/` 的判据是哪一句？`robots.txt` 该放哪、为什么？
-- [ ] 哪个目录是官方明确说「两侧共用」的？哪个目录不是框架自带的？
-- [ ] `.nuxt` 与 `.output` 为什么不出现在这份清单里？
+- [ ] 能说出根目录由 nuxt.config.ts 的位置决定
+- [ ] 能列出 app 目录下的八个子目录
+- [ ] 能区分 public 与 assets 的处理方式
+- [ ] 知道 server 与 shared 分别服务哪一端
+- [ ] 说得出三个点文件各自的用途
+- [ ] 了解配置变动会触发完整重启
 
 ## 下一篇
 
-051 讲这些位置怎么被「改名」与「引用」：`alias` 的十项默认值（`~` 到底指到哪）、`srcDir` 为什么默认是 `app`、以及 `dir` 那九个子项各自能改成什么。
+051 - 路径别名与 srcDir：~、~~、#build 各指到哪一层
+
+## 本文依据
+
+- https://nuxt.com/docs/4.x/directory-structure
+- https://nuxt.com/docs/4.x/directory-structure/nuxt-config
+- https://nuxt.com/docs/4.x/directory-structure/nuxt
+- https://nuxt.com/docs/4.x/directory-structure/output

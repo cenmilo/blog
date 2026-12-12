@@ -4,237 +4,81 @@ title: 064 - assets 与 public：一个会被构建改写，一个原样提供
 date: 2026-12-03T09:00:00+08:00
 updated: 2026-12-03T09:00:00+08:00
 author: cmdragon
-
 cover: https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80&fm=jpg
-
 summary:
-  摘要：Nuxt 用两个目录处理样式表、字体或图片这类资源，官方给的分工是：public/ 的内容按原样在服务器根路径提供，app/assets/ 则按约定存放你希望构建工具（Vite 或 webpack）去处理的文件。public 页对结果的描述是"其中的文件在根路径提供且不被构建过程修改，适合必须保住名字的文件（例如 robots.txt）或大概率不会变的（例如 favicon.ico）"；assets 那一节则说明构建工具会"转换原始文件，主要出于性能或缓存目的（例如样式表压缩或浏览器缓存失效）"，并且明确"没有自动扫描功能，你也可以给它用别的名字"，引用方式是 ~/assets/ 路径，且 Nuxt 不会把 app/assets 里的文件以 /assets/my-file.png 这样的静态 URL 提供。最有价值的一节是关于静态与动态 src 的差别：模板里写成字符串字面量的 src 会被构建工具改写成一个运行时 helper——public 路径会被包一层以便渲染时应用 app.baseURL，bundled 路径则额外变成一个解析到带哈希输出文件的 import；而用 :src 在运行时拼出来的值对构建工具是不透明的，字符串原样使用，所以 :src="`~/assets/img/${name}.png`" 不工作，运行时拼出的 /img/${name}.png 也不会被加上 app.baseURL 前缀。
-
+  摘要：Nuxt 用 public 与 app/assets 两类目录处理样式表、字体和图片。public 里的文件在服务器根路径按原样提供，文件名保持不变，适合 robots.txt 与 favicon.ico 这类文件。app/assets 里的文件交给 Vite 或 webpack 处理，转换常用于压缩与缓存失效，引用路径使用 ~/assets 前缀，并且不会获得 /assets 开头的静态 URL。模板中的静态字符串 src 会被构建工具改写，public 路径会在渲染时应用 app.baseURL，打包路径还会解析成带哈希的输出文件；运行时拼出的绑定路径不会被改写，也不会自动加 baseURL。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
-  - 静态资源
-  - public
-  - assets
-  - 构建
-
+  - 目录结构
+  - 配置
+  - 约定
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-<img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="064 封面：静态资源" alt="桌面上的开发工作区" style="max-width:100%;border-radius:8px;"/>
+<img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="064 封面 静态资源" alt="桌面上的开发工作区与资源文件" style="max-width:100%;border-radius:8px;"/>
 
-图片放哪个目录这件事，多数人是靠试出来的。官方其实给了两节判据加一节机制，读完就不必试了。而机制那一节里有一个坑，几乎每个写动态图片列表的人都会撞。
+## 两个目录的分工
 
-官方给的分工，一句话版。Nuxt 使用两个目录来处理样式表、字体或图片这类资源。`public/` 目录的内容按原样，as-is，在服务器根路径提供。`app/assets/` 目录按约定包含你希望构建工具，Vite 或 webpack，处理的每一个资源。
+我把 nuxt.com 的 `public`、`app/assets` 和入门资源页放在一起看。官方把样式表、字体和图片分成两类位置。
 
-一句是原样提供，一句是交给构建工具处理。这就是这一篇的全部主线。
+`public` 目录里的文件在服务器根路径提供，并且不被构建过程修改。官方举例说它适合必须保留文件名的 `robots.txt`，也适合大概率不会变化的 `favicon.ico`。`public/img/nuxt.png` 会对应到 `/img/nuxt.png`。
 
-`public/`，保住名字的那一批。包含在 `public/` 目录里的文件在根路径提供，且不被构建过程修改。适合必须保住自己名字的文件，例如 `robots.txt`，或者大概率不会变的文件，例如 `favicon.ico`。
+`app/assets` 目录按约定存放希望被 Vite 或 webpack 处理的文件。构建工具会通过插件或 loader 处理样式表、字体、SVG 等资源，转换通常服务于性能或缓存失效，例如样式表压缩和浏览器缓存更新。
 
-```bash [Directory structure]
--| public/
----| favicon.ico
----| og-image.png
----| robots.txt
-```
+这个目录没有自动扫描功能，官方也允许换一个名字。引用时使用 `~/assets` 前缀。Nuxt 不会把这里的文件作为 `/assets/my-file.png` 这样的静态 URL 提供，需要固定 URL 时应使用 `public`。
 
-官方给的用法就是直接按 URL 引用。
+## 静态字面量会被改写
 
-```vue [app/app.vue]
-<script setup lang="ts">
-useSeoMeta({
-  ogImage: '/og-image.png',
-})
-</script>
-```
+官方专门写了静态 `src` 与动态 `src` 的差别。模板里的 `src` 是字符串字面量时，构建工具会把它改写成运行时 helper，用来解析最终 URL。
 
-以及 Assets 页那个更完整的例子，注意路径里带着 `/img/` 这一层，它是 `public/img/` 的映射结果。
+`/img/nuxt.png` 这样的 public 路径会被包一层，渲染时应用 `app.baseURL`。`~/assets/img/nuxt.png` 这样的打包路径还会变成 import，解析到带哈希的输出文件。
 
-```vue [app/app.vue]
-<template>
-  <img
-    src="/img/nuxt.png"
-    alt="Discover Nuxt"
-  >
-</template>
-```
+因为 `app.baseURL` 在运行时应用，静态 public 路径在部署时才确定 base URL 的场景里也能工作。这个改写只发生在构建工具能看见的字面路径上。
 
-例如引用 `public/img/` 里的一张图片，它在静态 URL `/img/nuxt.png` 可用。
+## 绑定路径不会得到同样待遇
 
-tip：这在 Nuxt 2 里被称为 `static/` 目录。
-
-这一句对读旧资料有用，`static/` 就是今天的 `public/`，617 到 629 讲迁移时会再遇到这类改名。
-
-`app/assets/`，交给构建工具的那一批。官方在 Assets 页给的处理链条说得很清楚，Nuxt 使用 Vite，默认，或 webpack 来构建并打包你的应用。这些构建工具的主要功能是处理 JavaScript 文件，但它们可以通过 Vite 的 plugins 或 webpack 的 loaders 扩展，以处理其它种类的资源，例如样式表、字体或 SVG。这一步会转换原始文件，主要出于性能或缓存目的，例如样式表压缩或浏览器缓存失效。
-
-转换与缓存失效这两个词解释了为什么这类文件的名字会变，哈希进文件名了。
-
-这一节有三条容易被误读的事实。
-
-按约定，Nuxt 使用 `app/assets/` 目录来存放这些文件，但这个目录没有自动扫描功能，你也可以给它用别的名字。
-
-在你应用的代码里，你可以使用 `~/assets/` 路径来引用位于 `app/assets/` 的文件。
-
-```vue [app/app.vue]
-<template>
-  <img
-    src="~/assets/img/nuxt.png"
-    alt="Discover Nuxt"
-  >
-</template>
-```
-
-note：Nuxt 不会把 `app/assets/` 目录里的文件以 `/assets/my-file.png` 这样的静态 URL 提供。如果你需要一个静态 URL，请使用 `public/` 目录。
-
-这三条合起来是一组很有用的判据。
-
-没有自动扫描，这个目录不像 `components/`、`middleware/` 那样按文件生成什么，050 那张地图上它是唯一一个由构建工具处理而非框架扫描注册定义的目录。
-
-可以换别的名字，051 里 `dir.assets` 的默认值是 `"app/assets"`，且它被别名为 `~assets`。约定不是强制。
-
-不会以 `/assets/xxx` 提供，这是我把图片放进 `app/assets` 为什么 404 的官方答案。需要能被直接 URL 访问，放 `public/`。
-
-选哪个，一张判据表。文件名必须稳定，`robots.txt`、`favicon.ico`，放 `public/`，依据是必须保住自己名字的文件。需要能被一个固定 URL 访问到，放 `public/`，依据是不会以静态 URL 提供 assets 里的文件。想让构建工具处理，压缩、缓存失效、哈希，放 `app/assets/`，依据是转换原始文件，主要出于性能或缓存目的。样式表、字体这类要进打包图的，放 `app/assets/`，依据是该页开头那句样式表、字体或图片，且构建工具通过插件与 loaders 处理。只有运行时才知道路径的，见下面两节。
-
-核心机制，静态字面量会被改写，绑定的不会。这一节是官方专门写的 Static vs. Dynamic src，也是最值钱的一段。当模板里的 `src` 是一个静态字符串字面量时，构建工具会把它改写成一个运行时 helper，该 helper 解析出最终 URL。像 `/img/nuxt.png` 这样的 public 路径会被包上一层，以便在页面渲染时应用你的 `app.baseURL`，而像 `~/assets/img/nuxt.png` 这样的 bundled 路径还会额外变成一个 import，解析到带哈希的输出文件。
+绑定 src 的值如果在运行时组装，构建工具就看不到它，也就不会做上面的改写。字符串会按写出来的样子使用。
 
 ```vue
 <template>
-  <!-- Static paths are rewritten: app.baseURL is applied at runtime, and the bundled file is hashed. -->
-  <img src="/img/nuxt.png">
-  <img src="~/assets/img/nuxt.png">
-</template>
-```
-
-官方接着说，因为 `app.baseURL` 是在运行时应用的，所以即使 base URL 只在部署时才知道，例如通过 `NUXT_APP_BASE_URL` 设置，静态的 public 路径依然能工作，而且无论这个文件是否真的被构建处理，它都能工作。这种解析只发生在构建工具看得见的那些字面路径上。
-
-这两种路径都会被改写，但改写的结果不同，public 路径加上 `baseURL`，assets 路径除了加 `baseURL` 还变成哈希后的 import。
-
-子路径部署时静态 public 路径仍然正确，因为 `baseURL` 是运行时才套上去的，016、029 讲过的 `NUXT_APP_BASE_URL` 场景。
-
-只对构建工具看得见的路径生效，这句是下面那个坑的来源。
-
-坑在这里，一个值在运行时才组装出来的绑定 `:src`，对构建工具是不透明的，所以这些改写都不会发生。字符串会按你写的样子原样使用。
-
-```vue
-<template>
-  <!-- This does not work: the path is built at runtime, so Vite never sees it as an import. -->
   <img :src="`~/assets/img/${name}.png`">
 </template>
 ```
 
-官方接着说，因此像 `/img/${name}.png` 这样在运行时拼出的 public 路径不会被加上 `app.baseURL` 前缀。如果你的应用部署在站点根之下，请自己用 `useRuntimeConfig().app.baseURL` 给它加前缀，例如通过 `joinURL`。
+这个写法不会工作，因为 Vite 没有机会把它识别成 import。运行时拼出的 `/img/${name}.png` 虽然可以命中 `public` 里的文件，却不会被自动加上 `app.baseURL`。应用部署在站点子路径时，需要自己用 `useRuntimeConfig().app.baseURL` 拼前缀，官方举例提到 `joinURL`。
 
-这两句要连起来记，`:src` 拼出来的路径没人改写，`~/assets/...` 那种写法根本不工作，`/img/...` 虽然能命中文件，但在子路径部署时会漏掉 `baseURL`。
+## 运行时才知道路径时
 
-路径只有运行时才知道时，官方给的三条解法。
+文件不需要处理和哈希时，放进 `public`，再用 URL 访问。官方说明 `public` 文件保留原文件名，组件里可以用 `computed` 拼出 `/img/${name}.png`。
 
-解法一，不需要处理就别处理，用 `public/` 加 URL 引用。
+使用 Vite 且候选文件有限时，可以逐个写动态 import。每个 import 都带字面路径，构建期能找到文件，运行时只加载被选中的模块。
 
-```vue [app/app.vue]
-<script setup lang="ts">
-const props = defineProps<{
-  name: string
-}>()
+候选文件很多且同目录同扩展名时，可以用变量动态 import。官方限制只有文件名部分可以动态，目录和扩展名要留在 import 里，构建期才能收集可能的文件。
 
-const imageUrl = computed(() => `/img/${props.name}.png`)
-</script>
+需要更宽的模式时，`import.meta.glob` 可以一次建立映射表。官方说明 glob 导入默认懒加载，把 `eager` 设为 `true` 会同步拿到 URL，但每个匹配资源仍然进入构建输出，初始 JavaScript 可能变大，小资源也可能被内联。
 
-<template>
-  <img
-    :src="imageUrl"
-    :alt="props.name"
-  >
-</template>
-```
-
-`public/` 里的文件保留它们原本的文件名。
-
-解法二，Vite，可能的文件是有限个，显式列出 import。
-
-```vue [app/app.vue]
-<script setup lang="ts">
-const props = defineProps<{
-  theme: 'light' | 'dark'
-}>()
-
-const logos = {
-  light: () => import('./assets/img/logo-light.png?url'),
-  dark: () => import('./assets/img/logo-dark.png?url'),
-}
-
-const logoUrl = (await logos[props.theme]()).default
-</script>
-
-<template>
-  <img
-    :src="logoUrl"
-    alt="Nuxt"
-  >
-</template>
-```
-
-每一个 import 都有一个字面路径，所以 Vite 在构建期能找到这两个文件，同时在运行时只加载被选中的那个模块。
-
-解法三，Vite，一个目录里很多同扩展名的文件，用变量 dynamic import 或 glob。
-
-```ts
-async function getImageUrl (name: string) {
-  const image = await import(`./assets/img/${name}.png?url`)
-  return image.default
-}
-```
-
-在这个例子里只有文件名可以是动态的。把目录与扩展名留在 import 里，Vite 才能在构建期找到那些可能的文件。
-
-复杂模式或需要一张可用文件的映射表时，用 `import.meta.glob`。
-
-```ts
-const images = import.meta.glob<string>('./assets/img/*.{png,jpg,svg}', {
-  query: '?url',
-  import: 'default',
-})
-
-async function getImageUrl (name: string) {
-  const load = images[`./assets/img/${name}.png`]
-
-  if (!load) {
-    throw new Error(`Unknown image: ${name}`)
-  }
-
-  return await load()
-}
-```
-
-glob 导入默认是懒加载的。如果必须同步拿到这些 URL，添加 `eager: true`。
-
-```ts
-const images = import.meta.glob<string>('./assets/img/*.{png,jpg,svg}', {
-  query: '?url',
-  import: 'default',
-  eager: true,
-})
-```
-
-每一个匹配的资源仍然会被包含进构建输出。懒加载按需加载每个匹配项，而 eager 的 glob 会一次性加载所有匹配项，可能增大你的初始 JavaScript 体积，或把小资源内联进来。
-
-最后一条警告单独记一下：在服务端渲染的标记里使用某个懒导入的 URL 之前，请先 await 它。Vite 的 `new URL(..., import.meta.url)` 模式与 SSR 不兼容。
+在服务端渲染标记里使用懒导入得到的 URL 之前，要先等待导入结果。官方同时提醒 Vite 的 `new URL(..., import.meta.url)` 模式不适用于 SSR。
 
 ## 自查
 
-- [ ] `robots.txt` 与 `favicon.ico` 该放哪？官方给的理由分别是什么？
-- [ ] 把图片放进 `app/assets/img/`，能用 `/img/x.png` 访问吗？正确 URL 是什么？
-- [ ] `src="/img/a.png"` 与 `:src="`/img/${name}.png`"` 谁会被加上 `app.baseURL`？
-- [ ] `:src="`~/assets/img/${name}.png`"` 为什么不工作？
-- [ ] 六个主题图标该怎么写？六十个图标又该怎么写、`eager` 的代价是什么？
-- [ ] SSR 标记里用懒导入的 URL，官方要求先做什么？哪个 Vite 模式与 SSR 不兼容？
+- [ ] `public` 文件在构建中会不会改名
+- [ ] 哪些文件适合放进 `public`
+- [ ] `app/assets` 文件能不能用 `/assets` 静态 URL 访问
+- [ ] 静态字符串 `src` 会被怎样改写
+- [ ] 运行时拼出的路径为什么拿不到 `app.baseURL`
+- [ ] glob 导入设置 `eager` 后有什么代价
 
 ## 下一篇
 
-065 打开 `server/` 目录：`api`、`routes`、`middleware`、`plugins`、`utils`、`types` 各自什么时候被扫描、服务端中间件为什么不该返回值，以及 4.x 文档里 `server/` 这一侧到底有什么。
+065 - server 地图：api、routes、middleware、plugins、utils、types
+
+## 本文依据
+
+- https://nuxt.com/docs/4.x/directory-structure/public
+- https://nuxt.com/docs/4.x/directory-structure/app/assets
+- https://nuxt.com/docs/4.x/getting-started/assets

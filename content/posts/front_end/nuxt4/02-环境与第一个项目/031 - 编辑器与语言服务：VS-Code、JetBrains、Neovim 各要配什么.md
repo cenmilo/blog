@@ -1,81 +1,64 @@
 ---
 url: /posts/6dd5fefb26a72aff5c47ea89485ee907/
-title: 031 - 编辑器与语言服务：VS Code、JetBrains、Neovim 各要配什么
+title: 031 - 编辑器与语言服务：VS-Code、JetBrains、Neovim 各要配什么
 date: 2026-10-22T10:00:00+08:00
 updated: 2026-10-22T10:00:00+08:00
 author: cmdragon
-
+cover: https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg
 summary:
-  摘要：官方对编辑器的态度是"没有 IDE 要求"，但给了三条推荐：VS Code 加官方 Vue 扩展（marketplace 上的 Vue.volar，以前就叫 Volar）、WebStorm 与其它 JetBrains IDE（开箱提供很好的 Nuxt 支持）、其它编辑器如 Neovim 需要自己按 Vue Language Tools 指南配置 Vue Language Server，且官方专门警告：配置 Vue TypeScript 插件时 location 要指向 @vue/language-server 包的目录而不是它的二进制。另一半容易被忽略的事实是：编辑器里的类型不是插件自己变出来的，而来自 .nuxt 目录里自动生成的类型文件，它们只在跑 dev、build 或 nuxt prepare 时生成；官方还明确警告不要直接改 tsconfig.json，因为这会覆盖重要设置，应当通过 nuxt.config.ts 扩展。
-
+  摘要：Nuxt 安装页不要求指定 IDE，推荐 VS Code 加官方 Vue 扩展，也列出 WebStorm 与其他 JetBrains IDE 的 Nuxt 支持。Neovim 用户可照 Vue Language Tools 指南配置 Vue Language Server。JetBrains 文档说明 WebStorm 的 Vue 设置页能选择语言服务，Neovim 文档说明它自带 LSP 客户端，服务器由第三方提供。编辑器类型来自 .nuxt 生成的 tsconfig，项目引用按 app、node、server、shared 分开。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
-  - typescript
-  - 编辑器
-  - 语言服务
-  - tsconfig
-
+  - CLI
+  - 开发环境
+  - 命令
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-023 里我把编辑器列成了三项前置之一，这一篇展开。但我想先讲一件比装哪个插件更重要的事，编辑器里的类型是从哪来的。很多人插件装对了、类型还是不亮，原因根本不在插件。
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="031 封面 语言服务" alt="编辑器与语言服务交互的示意" style="max-width:100%;border-radius:8px;"/>
 
-先说结论，官方对编辑器的原话是，文本编辑器，没有 IDE 要求，但我们推荐 Visual Studio Code 加官方 Vue 扩展，之前称为 Volar，或者 WebStorm，它连同其它 JetBrains IDE 都开箱提供了很好的 Nuxt 支持。如果你用别的编辑器，例如 Neovim，可以按照 Vue Language Tools 设置指南配置 Vue Language Server 支持。
+## 官网先给了三种选择
 
-拆成三类。VS Code，装官方 Vue 扩展，`Vue.volar`。WebStorm 或 JetBrains 系，什么都不用装，开箱支持 Nuxt。Neovim 或其它，自己配 Vue Language Server，照 Vue Language Tools 指南。
+我把安装页和三家编辑器的官方文档放在一起看。Nuxt 安装页说没有 IDE 要求，推荐 VS Code 配官方 Vue 扩展，旧名 Volar，也把 WebStorm 和其他 JetBrains IDE 列为支持 Nuxt 的选项。
 
-没有 IDE 要求这句是真的没有。项目在终端里就能跑，024 讲过，编辑器只影响你写的时候有没有正确提示。
+WebStorm 的 Vue 文档给了更细的设置入口。TypeScript 项目可以在设置里的 Vue 页选择 Vue Language Server 或编辑器内部支持，也能勾选服务驱动的类型引擎。这个选择会影响 `.vue` 文件里的类型判断。
 
-一个搜索上的小坑，官方特意写了 previously known as Volar。你在 VS Code 市场里搜 `Volar` 和搜 Vue 都会命中同一个扩展，包名标识是 `Vue.volar`。别以为那是两个东西、装了两个。
+Neovim 的 LSP 文档把边界写得很清楚。它内置 LSP 客户端和 `vim.lsp` 框架，语言服务器由第三方提供。配置可以写在 `lsp/<config-name>.lua` 里，再用 `vim.lsp.enable()` 启用。
 
-类型不是插件变出来的，是 `.nuxt` 里生成的。官方在 TypeScript 这一页写得很明确，Nuxt 项目依赖自动生成的类型才能正常工作。这些类型存放在 `.nuxt` 目录里，在你运行开发服务器或构建应用时生成。你也可以通过运行 `nuxt prepare` 手动生成这些文件。
+安装页对 Neovim 的说法与此对齐。它让用户照 Vue Language Tools 的指南配置 Vue Language Server 支持，所以这里要装的是语言服务器，编辑器本身只负责连接它。
 
-这一句解释了那个经典现象，新建项目、编辑器打开、`useFetch` 显示找不到名称。因为 `.nuxt` 里那批类型文件还不存在，它是 `dev`、`build`、`prepare` 的产物，不是编辑器插件的产物。
+## 类型来自 .nuxt
 
-024 里我们看过脚手架的 `package.json`，它的 `postinstall` 是 `"nuxt prepare"`。所以正常流程下，`create nuxt` 会自动装依赖，这些类型在你 clone 或 install 完就已经生成过一次了。如果提示还是不亮，手动补一次即可。
+编辑器里的提示来自项目生成的类型文件。TypeScript 概念页说，Nuxt 项目依赖自动生成的类型，这些类型放在 `.nuxt` 目录里，运行开发服务器或构建时生成，也可以手动用 `nuxt prepare` 生成。
 
-```bash [Terminal]
+生成的是一组按上下文分开的配置。
+
+```sh
 npx nuxt prepare
 ```
 
-`nuxt prepare` 本身在 035 展开，这里只当手动生成一次类型的命令用。
+`.nuxt/tsconfig.app.json` 管应用代码，`.nuxt/tsconfig.node.json` 管 `nuxt.config.ts` 与其他外部文件，`.nuxt/tsconfig.server.json` 管服务端代码，`.nuxt/tsconfig.shared.json` 管应用和服务端共享的代码。官方把这些配置分成多个上下文，用来改善类型检查性能和编辑器体验。
 
-生成的不只是一份 tsconfig。官方说明了它为什么现在生成多份，Nuxt 使用 TypeScript project references 来提升类型检查性能并提供更好的 IDE 支持，这个特性让 TypeScript 可以把你的代码库拆成更小、更好管理的部分。当你运行 `nuxt dev`、`nuxt build` 或 `nuxt prepare` 时，Nuxt 会为应用的不同部分生成多个 `tsconfig.json` 文件。
+这套结构带来的后果很具体。同一个名字在页面组件里有提示，在服务端接口里没有提示，可能是两个文件落在不同的 tsconfig 上下文里。
 
-四份文件与各自负责的范围，官方列表是这样的。`.nuxt/tsconfig.app.json` 管 `app/` 目录里的应用代码。`.nuxt/tsconfig.node.json` 管你的 `nuxt.config.ts` 以及其它上下文之外的文件。`.nuxt/tsconfig.server.json` 管服务端代码，适用时。`.nuxt/tsconfig.shared.json` 管在 app 与 server 之间共享的代码，比如类型、以及与环境无关的工具函数。
+## 要不要直接改 tsconfig
 
-官方对这四份的定位是，每一份都被配置为引用其合适的依赖，为它们各自的上下文提供最优的类型检查。
+根目录的 `tsconfig.json` 由官方给出固定形态，主要通过 references 指向生成文件。TypeScript 文档把这种只列 references 的配置叫 solution-style 文件，`files` 留空可以避免重复编译。
 
-这就是同一个 `useRoute` 在 `app/pages` 里有提示、在 `server/api` 里没提示的技术根源之一，它们落在不同的 tsconfig 上下文里。自动导入的边界在 017 讲过，065、066 会接着讲 `server/` 与 `shared/`。
+Nuxt 文档不建议直接修改根 `tsconfig.json`，因为 Nuxt 和模块都可能扩展它，直接改会覆盖重要设置。要加编译选项，走 `nuxt.config.ts` 里的 `typescript.tsConfig`，或者按上下文使用 `appTsConfig`、`nodeTsConfig`、`sharedTsConfig`、`serverTsConfig`。
 
-另外官方还提到兼容性那一份，出于向后兼容，Nuxt 仍然会生成 `.nuxt/tsconfig.json`，不过我们建议使用 TypeScript project references。
+这条对编辑器用户尤其有用。重启开发服务器时生成文件会被重写，手工塞进根配置的内容可能消失，按配置入口写的内容会留下来。
 
-这些生成的 tsconfig 里包含什么，官方也列了，生成的 `tsconfig.json` 文件里包含推荐的基础 TypeScript 配置、对自动导入与 API 路由类型的引用，以及像 `#imports`、`~/file`、`#build/file` 这样的路径别名。
+## 编辑器红线与检查结果
 
-一条 warning，别直接改 tsconfig.json。这是这一篇最要记住的操作禁忌，官方用的是 warning 级别，Nuxt 依赖这份配置，而且 Nuxt 模块也可能扩展它，因此不建议直接修改你的 `tsconfig.json` 文件，因为这样做可能覆盖掉重要的设置。请改为通过 `nuxt.config.ts` 来扩展它。
+默认情况下，Nuxt 在 `nuxt dev` 和 `nuxt build` 时不检查类型，理由写在 TypeScript 页开头，是性能。要检查，可以跑 `npx nuxt typecheck`，也可以在配置里打开 `typescript.typeCheck`。
 
-为什么这条对编辑器用户特别容易撞上，因为 tsconfig 就躺在项目根目录，看得见、能改，改完编辑器立刻有反应，然后下一次 `nuxt dev` 或 `prepare` 重新生成，你的修改就没了，或者更糟，你把框架依赖的设置覆盖掉了。要加 TypeScript 设置，走 `nuxt.config` 那条路，扩展写法在 `.nuxt` 与 `tsconfig` 那两篇展开。
-
-Neovim 那条具体的坑。官方在 optimal setup 的补充说明里给了 Neovim 唯一一条，Neovim，配置 Vue TypeScript 插件时，确保 `location` 指向 `@vue/language-server` 包的目录，而不是它的二进制文件。
-
-这条的坏消息是，指错也可能不报错，只是编辑器里没有类型提示，你会以为是 Nuxt 的问题。官方还补了一句设置指南里有一份可用的配置，别自己拼路径，照抄那份。
-
-最后一类容易混淆的，编辑器亮红不等于构建会失败。官方的类型检查口径是这样的，跑 `nuxt typecheck` 才做检查。
-
-```bash [Terminal]
-npx nuxt typecheck
-```
-
-或者在构建与开发期间开启。
-
-```ts [nuxt.config.ts]
+```ts
 export default defineNuxtConfig({
   typescript: {
     typeCheck: true,
@@ -83,16 +66,26 @@ export default defineNuxtConfig({
 })
 ```
 
-这意味着，编辑器里没划红线不代表类型对，编辑器里划了红线也不代表 `nuxt build` 会失败。007 讲类型是谁给的时说过默认不检查，这一节就是它的操作含义。`vue-tsc` 与 `typescript` 怎么装，npm、pnpm、yarn、bun、deno 五种写法都有，在 035、036 讲。
+所以编辑器里没有红线，不等于类型检查已经通过。编辑器显示的是语言服务给出的诊断，构建命令默认不会替你做整体验证。
 
 ## 自查
 
-- [ ] 你用的编辑器属于官方三类里的哪一类？需要额外装什么？
-- [ ] 编辑器里类型提示不亮，第一件事是检查插件还是检查 `.nuxt` 里有没有生成物？
-- [ ] 四份生成的 tsconfig 分别覆盖哪些代码？你的 `server/api/` 文件落在哪一份？
-- [ ] 为什么官方不建议直接改 `tsconfig.json`？正确入口是哪个文件？
-- [ ] Neovim 的 `location` 应该指向包目录还是二进制？指错的症状是什么？
+- [ ] 编辑器建议取自 Nuxt 安装页
+- [ ] WebStorm 语言服务选项取自 JetBrains Vue 文档
+- [ ] Neovim 客户端与服务器边界取自 Neovim LSP 文档
+- [ ] .nuxt 生成时机取自 TypeScript 概念页
+- [ ] 四份 tsconfig 的上下文取自 TypeScript 概念页
+- [ ] 配置扩展方式取自 tsconfig 目录页
 
 ## 下一篇
 
-032 处理另一类环境不一致：官方给的 Dev Container 配置只要两个文件，把 Node 版本、包管理器、端口转发和 `node_modules` 都钉死在容器里。
+032 - 用 Dev Container 固定开发环境：两个文件与三种打开方式
+
+## 本文依据
+
+- https://nuxt.com/docs/4.x/getting-started/installation
+- https://nuxt.com/docs/4.x/guide/concepts/typescript
+- https://nuxt.com/docs/4.x/directory-structure/tsconfig
+- https://www.jetbrains.com/help/webstorm/vue-js.html
+- https://neovim.io/doc/user/lsp.html
+- https://www.typescriptlang.org/docs/handbook/project-references.html

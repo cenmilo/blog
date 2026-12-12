@@ -4,191 +4,83 @@ title: 015 - ESM 与 CommonJS 互操作：库引进来就报语法错误的真�
 date: 2026-10-17T09:00:00+08:00
 updated: 2026-10-17T09:00:00+08:00
 author: cmdragon
-
-summary: >-
-  摘要：Nuxt 使用原生 ES 模块。历史上库靠 package.json 的 module 字段暴露 ESM 构建（例如 main 指向 .cjs.js、module 指向 .esm.js），webpack 与 Rollup 认它，但官方明确提醒：module 字段是打包器的约定，Node.js 本身不认，Node 只用 exports 和 main 两个字段做模块解析。于是当某个 .esm.js 被拿到 Node 的 ESM 环境里 import，就会报 "To load an ES module, set type: module in the package.json or use the .mjs extension" 加 SyntaxError: Unexpected token 'export'；命名导入时报的是 Named export not found 并附带 CommonJS 只能通过默认导出导入的提示。官方给的自救手段有 build.transpile（把库加进去，可能还得加上它依赖的包）、alias 到手动的 CJS 版本、以及对默认导出的手工 interop（import { default as pkg }、动态 import 后取 m.default || m），更稳的做法是用 mlly 的 interopDefault 以保留命名导出。库作者侧的推荐是：把 ESM 文件改名成 .mjs 结尾（最简单）、或整体 ESM-only 并设 type: module。
-
+cover: https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg
+summary:
+  摘要：依据 Node 官方模块文档，解释 ESM 与 CommonJS 互操作时报语法错误的原因，说明两套加载器、三类文件后缀、模块语法探测、import 与 require 各自能加载什么，以及 ESM 缺失的 CommonJS 变量与独立缓存。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
-  - esm
-  - commonjs
-  - 排错
-  - 依赖
-
+  - 认知奠基
+  - 原理
+  - 构建
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-这一讲的读者画像很具体。你 `npm install` 了一个包，代码里 `import` 它，然后构建报出一个你完全看不懂的 `SyntaxError: Unexpected token 'export'`。
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="015 封面 模块互操作报错" alt="终端里的一段报错信息" style="max-width:100%;border-radius:8px;"/>
 
-先说结论，这不是你写错了，是那个包的发布方式与 Node 的解析规则没对上。
+## 两套系统各有自己的加载器
 
-前提，Nuxt 用的是原生 ES 模块。官方这一节的标题下就一句，Nuxt 使用原生 ES 模块。
+Node 官方文档开头就写明，Node.js 有两套模块系统，CommonJS 模块和 ECMAScript 模块。文档还给出一条关键规则，调用 require 总是使用 CommonJS 加载器，调用 import 总是使用 ESM 加载器。
 
-原生这个词是关键。历史上我们写的 ESM 语法，`import` 和 `export`，都会被打包器转成别的格式，所以没人关心 Node 自己怎么看这个文件。现在它要看了，因为服务端那一侧是 Node 在跑。
+这条规则是很多怪现象的源头。同一行代码写成 require 还是 import，走的是两条完全不同的加载路径，连缓存都是分开的。文档明确说 require.cache 不被 import 使用，ESM 加载器有自己独立的缓存。
 
-两种格式，官方把它们直接摆出来对照。
+## 三类后缀决定身份
 
-```js
-const a = require('./a')
+Node 靠后缀和 package.json 判断一个文件按哪套系统解析。文档列出的显式标记有三类。以 .mjs 结尾的文件保留给 ESM，以 .cjs 结尾的文件保留给 CommonJS，以 .js 结尾的文件要看最近的 package.json 里 type 字段的值。
 
-module.exports.a = a
-```
+.js 是绝大多数事故的来源。文档说，当最近的 package.json 没有 type 字段，或者父目录里根本没有 package.json，.js 文件默认按 CommonJS 处理，除非源码里出现了只有 ESM 才成立的语法。
 
-```js
-import a from './a'
+文档还给了探测规则。没有显式标记时，Node 会检查源码，若含顶层 await、静态 import、静态 export 或 import.meta，就按 ESM 运行，否则按 CommonJS。顶层用 const、let、class 声明 require、exports、module、__filename、__dirname 这些包装变量名，也会被判为 ESM。
 
-export { a }
-```
+## 语法错误是怎么来的
 
-然后讲清了历史上库是怎么同时提供两份的。一个示例库可能同时暴露 CJS 与 ESM 两个版本，让我们自己挑要哪个。
+ESM 用 import 和 export 定义模块，文档里写得很清楚。这些语法在 CommonJS 的解析上下文里不合法。当一个含 export 的文件被 Node 当成 CommonJS 解析时，解析器就会抛出 SyntaxError，报出 Unexpected token export 一类的话。反过来，import 语句只允许出现在 ESM 里，CommonJS 中要用只能写成动态的 import 表达式。
 
-```json
-{
-  "name": "sample-library",
-  "main": "dist/sample-library.cjs.js",
-  "module": "dist/sample-library.esm.js"
-}
-```
+所以报错的位置在语法层，根因在模块身份判定。文件后缀、最近的 package.json 和源码语法三者共同决定身份，任一环节和预期不符，就会走到错误的加载器里。
 
-所以在 Nuxt 2 里，打包器 webpack 会在服务端构建时拉取 CJS 文件，也就是 `main` 指的那个，并在客户端构建时使用 ESM 文件，也就是 `module` 指的那个。
+Nuxt 自己的产物也在这套规则里。官方部署文档给的启动命令是 NODE_ENV 等于 production 时运行 .output/server/index.mjs，用 .mjs 后缀就是在明确告诉 Node 把这个入口当原生 ESM 加载。
 
-接下来这一句是整篇的核心，请逐字读。`module` 字段是被 webpack 与 Rollup 这类打包器使用的约定，但 Node.js 本身并不识别它。Node.js 在做模块解析时只使用 `exports` 与 `main` 字段。
+## import 和 require 各能加载什么
 
-也就是说，那个能用的 `.esm.js`，在 Node 眼里根本没有被登记过。它只会被 `main` 指到的 `.cjs.js` 找到，而那个文件里全是 `require`。
+import 语句可以引用 ESM，也可以引用 CommonJS。文档说从 CommonJS 导入时，module.exports 对象作为默认导出提供，具名导出则由静态分析推断，作为兼容性便利提供。ESM 里没有 require、exports 和 module.exports，需要时可以用 module.createRequire 构造一个 require。
 
-三种有效后缀，Node 只认这个。Node 支持下面几类导入，以 `.mjs` 结尾的文件，它们被期望使用 ESM 语法，以 `.cjs` 结尾的文件，它们被期望使用 CJS 语法，以及以 `.js` 结尾的文件，除非它们的 `package.json` 里有 `"type": "module"`，否则被期望使用 CJS 语法。
+require 这一侧限制更多。文档说 CommonJS 的 require 目前只支持加载同步的 ESM，也就是不使用顶层 await 的模块。被 require 的模块若含顶层 await，或者它 import 的模块图里有顶层 await，就会抛出 ERR_REQUIRE_ASYNC_MODULE，这种情况要改用动态 import。
 
-第 3 条是绝大多数事故的来源，`.js` 的默认身份是 CJS。
+动态 import 是跨系统的通用方式。文档说它在 CommonJS 和 ESM 里都受支持，可以加载 CommonJS，也可以加载 ESM，是异步的。
 
-顺带这也解释了 012 和 014 讲那句我们的产物是 `.output/server/index.mjs`，官方自己的说法是，这就是我们为 Nuxt Nitro 所做的事，我们输出一个 `.output/server/index.mjs` 文件，这告诉 Node.js 把这个文件当作原生 ES 模块来对待。
+## ESM 里缺席的 CommonJS 变量
 
-你会看到的两条报错，逐字对照。
+文档用一节专门列差异。ESM 里没有 __filename 和 __dirname，这两个 CommonJS 变量不可用，对应需求可以用 import.meta.filename 和 import.meta.dirname 复现。也没有 require.main，可以用 import.meta.main 替代。没有 require.resolve，可以用 import.meta.resolve。
 
-第一条，整个文件被当成 CJS 来解析。不过，如果你试图在一个 Node.js ESM 环境里导入一个带 `.esm.js` 文件的包，它不会工作，你会得到类似这样的错误。
+还有几条容易忽略。NODE_PATH 不参与 import 说明符解析，需要类似行为就用符号链接。require.extensions 不被 import 使用。ES modules 按 URL 解析和缓存，特殊字符要转义，比如 # 写成 %23，问号写成 %3F。用 import 解析相对或绝对说明符时必须写完整扩展名，目录入口也要写全。
 
-```bash [Terminal]
-(node:22145) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
-/path/to/index.js:1
+这些差异单独看都很小，凑在一起就是迁移老库时的主要工作量。库作者若想同时兼容两端，得逐条处理。
 
-export default {}
-^^^^^^
+## 相对路径带来的重复加载
 
-SyntaxError: Unexpected token 'export'
-```
+文档提到一个不显眼但真实的行为。模块的 import 说明符若查询串或片段不同，会被加载多次。写成 import foo from 带 query 等于 1 和 query 等于 2 的同一个文件，Node 会当成两个模块各加载一次。
 
-第二条，命名导入拿不到。
-
-```bash [Terminal]
-file:///path/to/index.mjs:5
-import { named } from 'sample-library'
-         ^^^^^
-SyntaxError: Named export 'named' not found. The requested module 'sample-library' is a CommonJS module, which may not support all module.exports as named exports.
-
-CommonJS modules can always be imported via the default export, for example using:
-
-import pkg from 'sample-library';
-const { named } = pkg;
-```
-
-这两条报错的归责官方说得很直白，如果你遇到这些错误，问题几乎肯定出在上游库身上。他们需要让他们的库支持被 Node 导入。
-
-原话是 the issue is almost certainly with the upstream library。所以你多半改不了库，能改的是自己项目的解析方式。
-
-三个自救手段，按官方顺序。
-
-一，`build.transpile`。在此期间，你可以通过把 `sample-library` 加入 `build.transpile` 来告诉 Nuxt 不要尝试导入这些库。
-
-```ts
-export default defineNuxtConfig({
-  build: {
-    transpile: ['sample-library'],
-  },
-})
-```
-
-你可能发现你还需要把这些库所导入的其它包也加上。
-
-那句还要加依赖的依赖是实战里最常卡住的一步，只加最外层往往不够。
-
-二，`alias` 指向 CJS 版本。某些情况下，你可能还需要手动把该库别名到 CJS 版本。
-
-```ts
-export default defineNuxtConfig({
-  alias: {
-    'sample-library': 'sample-library/dist/sample-library.cjs.js',
-  },
-})
-```
-
-三，默认导出的手工 interop。这是另一个变种，CJS 包经 `module.exports` 提供对象时，interop 有时会失败，你拿到的多了一层 `default`。
-
-```js
-import pkg from 'cjs-pkg'
-
-console.log(pkg) // { default: { test: 123 } }
-```
-
-官方还指出一个必然如此的场景，动态导入一定会拿到这层 `default`。
-
-```js
-import('cjs-pkg').then(console.log) // [Module: null prototype] { default: { test: '123' } }
-```
-
-给的解法有两种。
-
-```js
-// 静态导入
-import { default as pkg } from 'cjs-pkg'
-
-// 动态导入
-import('cjs-pkg').then(m => m.default || m).then(console.log)
-```
-
-更稳的是官方推荐的库。为了处理更复杂的情况与更高的安全性，我们推荐 mlly，它能保留命名导出。
-
-```js
-import { interopDefault } from 'mlly'
-
-// 假设形状是 { default: { foo: 'bar' }, baz: 'qux' }
-import myModule from 'my-module'
-
-console.log(interopDefault(myModule)) // { foo: 'bar', baz: 'qux' }
-```
-
-如果你是库作者，两条路。官方给的顺序就是推荐顺序。好消息是修复 ESM 兼容问题相对简单，主要有两个选项。
-
-一，你可以把 ESM 文件改名成以 `.mjs` 结尾，这是推荐的、最简单的做法，为了最大程度的明确性，也建议把 CJS 文件改名成 `.cjs` 结尾。
-
-二，你可以选择让整个库 ESM-only，这意味着在你的 `package.json` 里设置 `"type": "module"` 并确保构建出的库使用 ESM 语法，但你可能在依赖上遇到问题，并且这种方式意味着你的库只能被用在 ESM 环境里。
-
-作者侧还有一条最佳实践值得抄。优先使用命名导出而不是默认导出，这有助于减少 CJS 冲突。尽可能避免依赖 Node.js 内置模块与 CommonJS 或仅限 Node.js 的依赖，以让你的库能在浏览器与 Edge Worker 里可用而无需 Nitro 的 polyfill。使用新的 `exports` 字段配合条件导出。
-
-```json
-{
-  "exports": {
-    ".": {
-      "import": "./dist/mymodule.mjs"
-    }
-  }
-}
-```
+这类细节在热更新和动态拼接路径时容易踩到，排查重复初始化问题时值得回头看一眼 import 说明符。
 
 ## 自查
 
-- [ ] 报错里有 `Unexpected token 'export'` 时，你会不会先怀疑那个包的 `main` 指向的是 CJS 文件？
-- [ ] 你知道 Node 只看 `exports` 和 `main`，不看 `module` 吗？
-- [ ] `.js` 文件在 Node 眼里默认是什么格式？（除非包里有 `"type": "module"`）
-- [ ] 用 `build.transpile` 时，有没有把该库依赖的包也加进去？
-- [ ] 动态 `import()` 一个 CJS 包时，有没有处理 `m.default || m` 这一层？
-- [ ] 自己发包时，是否优先选「ESM 产物改名 `.mjs`」这条，而不是「整个库 ESM-only」？
+- [ ] 报错含 Unexpected token export 时是否先检查文件后缀和最近的 package.json
+- [ ] 是否知道 require 和 import 走不同加载器且缓存不共享
+- [ ] 是否理解 .js 在默认情况下按 CommonJS 解析
+- [ ] require 加载含顶层 await 的模块会出现哪个错误
+- [ ] ESM 里如何复现 __filename 和 __dirname 的用途
+- [ ] import 相对路径时有没有写全扩展名
 
 ## 下一篇
 
 016 - Nuxt 的版本规则：发布节奏、维护期限与 nightly 频道
+
+## 本文依据
+
+- https://nodejs.org/docs/latest/api/modules.html
+- https://nodejs.org/docs/latest/api/esm.html
+- https://nuxt.com/docs/4.x/getting-started/deployment

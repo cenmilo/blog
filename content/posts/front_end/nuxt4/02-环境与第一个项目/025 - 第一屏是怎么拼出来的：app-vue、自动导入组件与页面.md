@@ -1,136 +1,122 @@
 ---
 url: /posts/30d8bd3e2fce763c4850fd422111b35a/
-title: 025 - 第一屏是怎么拼出来的：app.vue、自动导入组件与页面
+title: 025 - 第一屏是怎么拼出来的：app-vue、自动导入组件与页面
 date: 2026-10-20T10:00:00+08:00
 updated: 2026-10-20T10:00:00+08:00
 author: cmdragon
-
+cover: https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg
 summary:
-  摘要：官方的 Views 页把界面拆成四层：app.vue、components、pages、layouts。其中最关键的一句是"默认情况下，Nuxt 会把 app.vue 当作入口点，并为应用的每一个路由渲染它的内容"——它替代了你在 Vue 里熟悉的那个 main.js，官方明说"创建 Vue 应用的那件事由 Nuxt 在幕后完成"。组件放在 app/components/ 目录下就能在全应用直接使用，不需要显式 import；页面放在 app/pages/ 目录里，每个文件代表一条路由，但要让页面真的显示出来，你需要在 app.vue 里放一个 <NuxtPage />（或者干脆删掉 app.vue，用默认入口）。
-
+  摘要：Nuxt 4 的 app.vue 是应用主组件，存在 pages 目录时它可选，官方会自动提供默认入口。components 目录下的组件会被自动导入，嵌套路径会参与组件命名。pages 目录下的文件按路径生成路由，index.vue 对应根路径，app.vue 需要用 NuxtPage 显示当前页面。
 categories:
   - 前端开发
-
 tags:
   - nuxt4
-  - app-vue
-  - 组件
-  - 页面
-  - 自动导入
-
+  - CLI
+  - 开发环境
+  - 命令
 ---
 
 <img src="https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg" title="cmdragon_cn.png" alt="cmdragon_cn.png"/>
 
-
 扫描[二维码](https://api2.cmdragon.cn/upload/cmder/20250304_012821924.jpg)关注或者微信搜一搜：`编程智域 前端至全栈交流与成长`
 
-浏览器打开 `127.0.0.1:3000` 之后，你看到的是第一屏。这一篇只回答一个问题，这一屏的内容，是从哪个文件开始拼出来的。官方在 Views 页给了四层，我们从最外那层讲起。
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80&fm=jpg" title="025 封面 首屏结构" alt="组件与页面拼成首屏的结构图" style="max-width:100%;border-radius:8px;"/>
 
-先提一个阅读细节，官方文档里这些文件全都写成 `app/app.vue`、`app/components/`、`app/pages/`，带 `app/` 前缀。这是目录结构的事，050、051 会讲清楚，这一篇照文档原样写。
+## app.vue 是主组件
 
-第一层，`app.vue` 是入口点。官方的那句话值得完整抄下来，默认情况下，Nuxt 会把这个文件当作入口点，并为应用的每一个路由渲染它的内容。
+我把 app 目录页、组件页、页面页和自动导入页对照着读。第一屏的起点写在 app 目录页第一句，app.vue 是 Nuxt 应用的主组件。
 
-内容可以简单到什么程度。
+没有 pages 目录时，这个文件可以直接放内容。
 
-```vue [app/app.vue]
+```vue
 <template>
-  <div>
-    <h1>Welcome to the homepage</h1>
-  </div>
+  <h1>Hello World!</h1>
 </template>
 ```
 
-这个 `h1` 就是你第一屏看到的东西。注意为每一个路由渲染它的内容这半句，在你还没引入页面之前，不管你访问哪个路径，渲染的都是这一个文件。这是后面很多为什么我的页面不显示的根因。
+有 pages 目录时，app.vue 可以省略。官方会自动加入一个默认 app.vue，你也可以在自己的 app.vue 里加上全站共用的结构。这个文件里的 JavaScript 和 CSS 都是全局的，会出现在每个页面。
 
-你找不到的那个 `main.js`。Vue 老用户到这一步一定会问一句，官方直接把问题替你说出来了。如果你熟悉 Vue，你可能会好奇 `main.js` 在哪，那个通常用来创建 Vue 应用的文件，Nuxt 在幕后完成这件事。
-
-所以这不是约定文件名，而是根本没有这个文件。创建应用实例、挂载、注册插件这些动作被框架接管了，013 讲过同构渲染下这些代码在两端各跑一次。你在 `main.js` 里习惯写的 `app.use(...)`、`app.mount('#app')`，在 Nuxt 里对应的是插件，061 会讲，和这个 `app.vue`。
-
-第二层，组件放进目录就能用。官方的定义是，大多数组件是可复用的界面片段，比如按钮和菜单。在 Nuxt 里，你可以在 `app/components/` 目录中创建这些组件，它们会在你整个应用中自动可用，无需显式导入。
-
-文档给的例子就两个文件。
-
-```vue [app/app.vue]
+```vue
 <template>
-  <div>
-    <h1>Welcome to the homepage</h1>
-    <AppAlert>
-      This is an auto-imported component.
-    </AppAlert>
-  </div>
+  <header>
+    Header content
+  </header>
+  <NuxtPage />
+  <footer>
+    Footer content
+  </footer>
 </template>
 ```
 
-```vue [app/components/AppAlert.vue]
+## 组件靠目录自动导入
+
+components 目录里的 Vue 组件会被 Nuxt 自动导入，模块注册的组件也会一并进来。模板里写 `<AppHeader />`，对应的文件是 `components/AppHeader.vue`，不需要在 `<script setup>` 里写 import。
+
+嵌套目录会参与命名。文件放在 `components/base/foo/Button.vue` 时，生成的组件名是 `<BaseFooButton />`。重复的路径段会去掉，括号目录只用来分组，不进入名字。
+
+如果组件名要完全按文件名来，可以把 `pathPrefix` 关掉。
+
+```ts
+export default defineNuxtConfig({
+  components: [
+    {
+      path: '~/components',
+      pathPrefix: false,
+    },
+  ],
+})
+```
+
+动态组件需要显式处理。官方给的办法是用 Vue 的 `resolveComponent`，或者从 `#components` 导入后传给 `is`，让静态分析能看见名字。
+
+## 页面要接上才显示
+
+pages 目录是可选的。没有它时，Nuxt 不会把 vue-router 加进项目，适合只做一个落地页。有它时，每个页面文件按路径生成一条路由，`pages/index.vue` 对应根路径 `/`。
+
+要让页面显示出来，app.vue 里需要放 `<NuxtPage />`。
+
+```vue
 <template>
-  <span>
-    <slot />
-  </span>
+  <NuxtPage />
 </template>
 ```
 
-看第二份文件，没有 `<script>`，没有 `export default`，没有定义 `AppAlert` 这个名字。名字是从文件名来的。
+页面自己必须有一个根元素。官方说明这一点关系到路由切换时的过渡，服务端渲染能显示内容，客户端导航遇到多个根节点会渲染失败。注释也被算作元素。
 
-而 `app.vue` 里没有一行 `import { AppAlert } ...`，它直接把 `<AppAlert>` 写进模板就能用，文档在那段代码里标注的就是 This is an auto-imported component。
+## 自动导入有边界
 
-这一条是 011 讲的框架加的能力里最容易忘的一条。它的边界，哪些目录会被扫、名字怎么生成、前缀规则，在 062 逐条讲。现在只需要记住，把文件放进 `app/components/`，标签名就是文件名。
+自动导入覆盖 components、composables、utils 里的文件，也覆盖 Vue 的 `ref`、`computed` 和生命周期函数。官方强调它保留类型、编辑器补全和提示，生产代码只包含实际用到的部分。
 
-第三层，页面要显式接上去。页面这一层的规则是，页面代表每个具体路由模式的视图，`app/pages/` 目录里的每个文件代表一条不同的路由，显示它的内容。
+需要显式写法时，Nuxt 提供 `#imports` 别名。
 
-但注意下面这句，它是有条件的。要使用页面，先创建一个 `app/pages/index.vue` 文件，并在 `app/app.vue` 中添加 `<NuxtPage />` 组件，或者移除 `app/app.vue`，使用默认入口。
+```vue
+<script setup lang="ts">
+import { computed, ref } from '#imports'
 
-这句话是这一篇最实用的部分，它给了两条路。
-
-路线 A，在 `app.vue` 里放 `<NuxtPage />`。
-
-```vue [app/pages/index.vue]
-<template>
-  <div>
-    <h1>Welcome to the homepage</h1>
-    <AppAlert>
-      This is an auto-imported component
-    </AppAlert>
-  </div>
-</template>
+const count = ref(1)
+const double = computed(() => count.value * 2)
+</script>
 ```
 
-```vue [app/pages/about.vue]
-<template>
-  <section>
-    <p>This page will be displayed at the /about route.</p>
-  </section>
-</template>
-```
-
-此时 `app.vue` 变成了外壳，`index.vue` 和 `about.vue` 的内容在 `<NuxtPage />` 那个位置渲染出来。`/about` 这个路径就是文件名给的，文档原话是 This page will be displayed at the /about route。
-
-路线 B，删掉 `app.vue`。让框架用它自己的默认入口，页面直接渲染。
-
-于是就有了那个新手最容易撞上的现象，你建了 `pages/about.vue`，访问 `/about` 却还是看到首页那句 Welcome to the homepage。原因是你 `app.vue` 里没写 `<NuxtPage />`，回到开头那句为每一个路由渲染它的内容，没接上之前，`app.vue` 渲染的就是它自己。
-
-第四层，布局，下一篇。Views 页往下还有 layouts 这一层，官方给的定义是布局是页面的包装器，并且给了一个组合写法。
-
-```vue [app/app.vue]
-<template>
-  <div>
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
-  </div>
-</template>
-```
-
-这一层的规则，默认布局叫什么、怎么给某个页面换布局、只有一层布局时官方反而建议别用它，单独放下一篇。
+页面这一层还有 `<NuxtPage />` 自己的职责。它是 Vue Router 的 `<RouterView>` 包装，会照看内部状态，官方建议用它替换直接写 `<RouterView>`，否则 `useRoute()` 可能拿到错误路径。
 
 ## 自查
 
-- [ ] 在你还没引入页面之前，访问任意路径看到的是同一个内容——这个现象对应官方哪句话？
-- [ ] Nuxt 项目里为什么没有 `main.js`？那部分工作去哪了？
-- [ ] `app/components/AppAlert.vue` 这个名字是在文件的哪一行定义的？
-- [ ] 建了 `pages/about.vue` 但访问 `/about` 显示的还是首页，第一个要检查的是什么？
-- [ ] 官方给的「使用页面」的两条路分别是什么？
+- [ ] 主组件与默认入口说明取自 app 目录页
+- [ ] 组件自动导入与命名规则取自 components 页
+- [ ] 页面到路由的映射取自 pages 页
+- [ ] NuxtPage 的包装作用取自组件 API 页
+- [ ] 自动导入范围与显式导入取自概念页
+- [ ] 单一根元素要求取自 pages 页
 
 ## 下一篇
 
-026 讲布局这一层：`<NuxtLayout>` 包 `<NuxtPage />` 的写法、`default.vue` 为什么是默认，以及官方那条「只有一个布局时反而建议用 app.vue」的建议。
+026 - 页面与布局的分界：NuxtPage、NuxtLayout 与只有一层布局时的建议
+
+## 本文依据
+
+- https://nuxt.com/docs/4.x/guide/directory-structure/app
+- https://nuxt.com/docs/4.x/guide/directory-structure/components
+- https://nuxt.com/docs/4.x/guide/directory-structure/pages
+- https://nuxt.com/docs/4.x/guide/concepts/auto-imports
+- https://nuxt.com/docs/4.x/api/components/nuxt-page
