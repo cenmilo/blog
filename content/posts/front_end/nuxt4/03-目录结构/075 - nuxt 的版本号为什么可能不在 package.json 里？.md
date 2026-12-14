@@ -130,7 +130,7 @@ catalog:
 
 ## 下一篇
 
-076 接着看 `package-lock.json` 怎么把范围变成具体版本。
+076 接着看根 `tsconfig.json` 里为什么只有 `references`。
 
 ## 本文依据
 
