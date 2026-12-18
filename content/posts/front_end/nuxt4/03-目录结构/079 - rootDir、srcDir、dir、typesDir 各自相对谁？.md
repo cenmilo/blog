@@ -70,7 +70,7 @@ export default defineNuxtConfig({
 - [ ] `typesDir` 放什么文件，相对谁解析？
 - [ ] `srcDir: '.'` 会把源码目录拉回哪里？
 
-下一篇看配置合并时，谁的值会盖掉谁。
+下一篇看一个仓库放多个 Nuxt 项目，基准怎么配合。
 
 这篇依据的官方页面放在下面。
 
