@@ -66,7 +66,7 @@ export default defineNuxtConfig({
 - [ ] 管 server 代码的类型配置是哪一份，怎么单独改它？
 - [ ] 顶层的 `server` 和 `serverDir` 分别管什么？
 
-下一篇看多个配置叠在一起时，谁的值会盖掉谁。
+下一篇看把 .nuxt 挪到别处，会牵动什么？
 
 这篇依据的官方页面放在下面。
 
