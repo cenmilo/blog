@@ -1,8 +1,8 @@
 ---
 url: /posts/d92b4e7a1c8f3056b9d2e4a7f1c80635/
 title: 083 - Nuxt 的调试信息，靠哪四个开关？
-date: 2026-12-18T10:00:00+08:00
-updated: 2026-12-18T10:00:00+08:00
+date: 2026-12-21T10:00:00+08:00
+updated: 2026-12-21T10:00:00+08:00
 author: cmdragon
 
 cover: https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80&fm=jpg

@@ -1,8 +1,8 @@
 ---
 url: /posts/7c1b9e4a2d8f5036be1a7c4d9e2f608b3/
 title: 082 - ignorePrefix 到底管哪几个目录？
-date: 2026-12-18T10:00:00+08:00
-updated: 2026-12-18T10:00:00+08:00
+date: 2026-12-20T10:00:00+08:00
+updated: 2026-12-20T10:00:00+08:00
 author: cmdragon
 
 cover: https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80&fm=jpg

@@ -1,14 +1,14 @@
 ---
 url: /posts/b4e7c2a1d9f30856ae2c4b7d1e9f3058a/
 title: 088 - Vite 和 webpack，怎么切换构建器？
-date: 2026-12-18T10:00:00+08:00
-updated: 2026-12-18T10:00:00+08:00
+date: 2026-12-26T10:00:00+08:00
+updated: 2026-12-26T10:00:00+08:00
 author: cmdragon
 
 cover: https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80&fm=jpg
 
 summary:
-  摘要：切构建器靠顶层 builder，默认 @nuxt/vite-builder，也就是 Vite。换 webpack 写 builder: 'webpack'，还得显式装 @nuxt/webpack-builder。切换后 vite 那一组配置不再生效，要改写到 webpack 下面。typescript.builder 默认跟着 builder 推断，写模块的话建议设成 shared。另外顶层的 server.builder 管的是服务端 Nitro，跟前端这个不是一回事。我平时没特殊依赖就不动默认。
+  摘要：切构建器靠顶层 builder，默认 @nuxt/vite-builder，也就是 Vite。换 webpack 就把 builder 写成 webpack，还得显式装 @nuxt/webpack-builder。切换后 vite 那一组配置不再生效，要改写到 webpack 下面。typescript.builder 默认跟着 builder 推断，写模块的话建议设成 shared。另外顶层的 server.builder 管的是服务端 Nitro，跟前端这个不是一回事。我平时没特殊依赖就不动默认。
 
 categories:
   - 前端开发

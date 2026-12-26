@@ -1,8 +1,8 @@
 ---
 url: /posts/3b9e5c1a7d2f4086be9c1a5d7f3e2068b/
 title: 086 - server 目录改名了，哪些地方会跟着变？
-date: 2026-12-18T10:00:00+08:00
-updated: 2026-12-18T10:00:00+08:00
+date: 2026-12-24T10:00:00+08:00
+updated: 2026-12-24T10:00:00+08:00
 author: cmdragon
 
 cover: https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=80&fm=jpg
