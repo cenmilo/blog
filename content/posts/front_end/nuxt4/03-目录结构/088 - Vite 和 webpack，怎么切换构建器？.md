@@ -66,7 +66,7 @@ export default defineNuxtConfig({
 - [ ] `typescript.builder` 默认怎么定，写模块建议用什么？
 - [ ] 顶层 `builder` 和 `server.builder` 分别管哪一头？
 
-下一篇看多个配置叠在一起时，谁的值会盖掉谁。
+下一篇看目录约定速查表，每个目录由哪个配置项决定、基准是谁。
 
 这篇依据的官方页面放在下面。
 
