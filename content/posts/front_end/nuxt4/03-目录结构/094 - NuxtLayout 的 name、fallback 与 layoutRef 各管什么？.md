@@ -50,7 +50,7 @@ tags:
 - [ ] 想调布局里 `defineExpose` 的方法，为什么要从 `ref.value.layoutRef` 取？
 - [ ] 布局文件对根元素有什么要求，为什么不建议把 `<NuxtLayout>` 当页面根元素？
 
-下一篇看 `<NuxtLink>` 怎么跳页面，以及它跟普通 a 标签差在哪。
+下一篇看 NuxtErrorBoundary 怎么把客户端错误关在默认插槽里。
 
 这篇依据的官方页面放在下面。
 
